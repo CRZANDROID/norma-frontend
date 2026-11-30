@@ -1,10 +1,7 @@
-import { useId, useRef, useState, type FormEvent } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { fetchMe, login } from '@/features/auth/api/auth-api'
+import { useId, useState, type FormEvent } from 'react'
+import { Navigate, useNavigate } from 'react-router-dom'
 import logo from '@/features/auth/assets/norma-logo-login.svg'
-import { mapAuthError } from '@/features/auth/lib/auth-errors'
-import { previewProfile } from '@/features/auth/lib/preview-profile'
-import { designPreview, useApiMock } from '@/shared/lib/utils'
+import { designPreview } from '@/shared/lib/utils'
 import { useAuthStore } from '@/store/auth-store'
 
 const fieldClass =
@@ -12,76 +9,24 @@ const fieldClass =
 
 export function LoginPage() {
   const navigate = useNavigate()
-  const location = useLocation()
   const accessToken = useAuthStore((s) => s.accessToken)
   const loading = useAuthStore((s) => s.loading)
-  const setAccessToken = useAuthStore((s) => s.setAccessToken)
-  const setProfile = useAuthStore((s) => s.setProfile)
-  const clear = useAuthStore((s) => s.clear)
   const formId = useId()
-  const emailRef = useRef<HTMLInputElement>(null)
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [submitting, setSubmitting] = useState(false)
-
-  const from =
-    (location.state as { from?: string } | null)?.from &&
-    (location.state as { from?: string }).from !== '/login'
-      ? (location.state as { from: string }).from
-      : '/clientes'
 
   if (designPreview || (!loading && accessToken)) {
-    return <Navigate to={from} replace />
+    return <Navigate to="/inicio" replace />
   }
 
-  async function onSubmit(e: FormEvent) {
+  function onSubmit(e: FormEvent) {
     e.preventDefault()
-    setError(null)
-    setSubmitting(true)
-
-    try {
-      if (useApiMock) {
-        setAccessToken('preview-token')
-        setProfile({
-          ...previewProfile,
-          email: email.trim() || previewProfile.email,
-        })
-        navigate(from, { replace: true })
-        return
-      }
-
-      const { accessToken: token, user } = await login({
-        email: email.trim(),
-        password,
-      })
-
-      setAccessToken(token)
-      setProfile(user)
-
-      try {
-        const profile = await fetchMe()
-        setProfile(profile)
-      } catch {
-        // Login ya trajo user; /auth/me es best-effort para memberships frescos.
-      }
-
-      navigate(from, { replace: true })
-    } catch (err) {
-      clear()
-      setError(mapAuthError(err))
-      emailRef.current?.focus()
-    } finally {
-      setSubmitting(false)
-    }
+    navigate('/inicio', { replace: true })
   }
 
-  const canSubmit = Boolean(email.trim()) && Boolean(password)
   const titleId = `${formId}-title`
-  const errorId = `${formId}-error`
-  const invalid = Boolean(error)
 
   return (
     <div className="min-h-screen bg-[linear-gradient(160deg,#0D1A30_0%,#142744_36%,#3A2A73_76%,#6B2A80_100%)] text-white">
@@ -123,20 +68,15 @@ export function LoginPage() {
               Correo
             </label>
             <input
-              ref={emailRef}
               id={`${formId}-email`}
               name="email"
               className={fieldClass}
               type="email"
               autoComplete="email"
               autoFocus
-              required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nombre@norma.mx"
-              disabled={submitting}
-              aria-invalid={invalid}
-              aria-describedby={invalid ? errorId : undefined}
             />
           </div>
 
@@ -154,12 +94,8 @@ export function LoginPage() {
                 className={`${fieldClass} pr-12`}
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
-                required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                disabled={submitting}
-                aria-invalid={invalid}
-                aria-describedby={invalid ? errorId : undefined}
               />
               <button
                 type="button"
@@ -186,20 +122,9 @@ export function LoginPage() {
             </div>
           </div>
 
-          {error ? (
-            <p
-              id={errorId}
-              role="alert"
-              className="font-[Inter,Helvetica_Neue,Arial,sans-serif] text-xs font-medium leading-4 text-[#B92323]"
-            >
-              {error}
-            </p>
-          ) : null}
-
           <button
             type="submit"
-            className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-lg border-0 bg-[#26468A] font-[Inter,Helvetica_Neue,Arial,sans-serif] text-base font-semibold leading-5 text-white hover:bg-[#18336D] focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_#709AEE] disabled:cursor-not-allowed disabled:opacity-100"
-            disabled={submitting || !canSubmit}
+            className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-lg border-0 bg-[#26468A] font-[Inter,Helvetica_Neue,Arial,sans-serif] text-base font-semibold leading-5 text-white hover:bg-[#18336D] focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_#709AEE]"
           >
             Entrar
           </button>

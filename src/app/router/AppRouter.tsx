@@ -88,10 +88,10 @@ const router = createBrowserRouter([
         element: <AuthLayout />,
         children: [{ path: '/login', element: <LoginPage /> }],
       },
+      { path: '/inicio', element: <InicioPage /> },
       {
         element: <ProtectedRoute />,
         children: [
-          { path: '/inicio', element: <InicioPage /> },
           {
             element: <AppLayout />,
             children: [
@@ -184,7 +184,7 @@ const router = createBrowserRouter([
           },
         ],
       },
-      { path: '/', element: <Navigate to="/clientes" replace /> },
+      { path: '/', element: <Navigate to="/inicio" replace /> },
       { path: '*', element: <Navigate to="/clientes" replace /> },
     ],
   },
