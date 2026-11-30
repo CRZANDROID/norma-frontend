@@ -54,7 +54,7 @@ export function ClientTable({
               <th className="h-11 px-3">Razón social y RFC</th>
               <th className="h-11 px-3">Giro</th>
               <th className="h-11 px-3">Contacto principal</th>
-              <th className="h-11 px-3">Agentes</th>
+              <th className="h-11 px-3">Fuentes</th>
               <th className="h-11 px-3 text-center">Opciones</th>
             </tr>
           </thead>
@@ -106,8 +106,10 @@ export function ClientTable({
                         <span className="text-[#596679]">Sin contactos</span>
                       )}
                     </td>
-                    <td className="border-b border-[#EAEDF2] px-3 py-3 text-[#395EAD]">
-                      {client.activeAgents} activos de {client.totalAgents}
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 text-[#142744]">
+                      {client.sourceIds.length === 1
+                        ? '1 fuente'
+                        : `${client.sourceIds.length} fuentes`}
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3 text-center">
                       <Link

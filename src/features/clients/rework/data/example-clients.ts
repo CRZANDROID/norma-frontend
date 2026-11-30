@@ -19,8 +19,6 @@ export type ExampleClient = {
   address: string
   principal: number
   contacts: ExampleContact[]
-  activeAgents: number
-  totalAgents: number
   automatic: boolean
   sourceIds: string[]
   encargos: string[]
@@ -69,8 +67,6 @@ const seed: ExampleClient[] = [
         email: 'jsalinas@cliente-ejemplo.mx',
       },
     ],
-    activeAgents: 2,
-    totalAgents: 3,
     automatic: false,
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
     encargos: [
@@ -98,8 +94,6 @@ const seed: ExampleClient[] = [
         email: 'dortega@cliente-ejemplo.mx',
       },
     ],
-    activeAgents: 2,
-    totalAgents: 2,
     automatic: false,
     sourceIds: ['dof', 'cofepris'],
     encargos: [
@@ -126,8 +120,6 @@ const seed: ExampleClient[] = [
         email: 'pherrera@cliente-ejemplo.mx',
       },
     ],
-    activeAgents: 2,
-    totalAgents: 2,
     automatic: false,
     sourceIds: ['dof', 'cofepris'],
     encargos: [
@@ -193,8 +185,6 @@ export function blankClient(): ExampleClient {
     address: '',
     principal: 0,
     contacts: [{ name: '', role: '', phone: '', email: '' }],
-    activeAgents: 0,
-    totalAgents: 0,
     automatic: false,
     sourceIds: [],
     encargos: [],
