@@ -12,6 +12,7 @@ import { AuthLayout } from '@/app/layouts/AuthLayout'
 import { ProtectedRoute } from '@/app/router/ProtectedRoute'
 import { LoginPage } from '@/features/auth'
 import { DashboardPage } from '@/features/dashboard'
+import { InicioPage } from '@/features/inicio'
 
 const ClientsPage = lazy(() =>
   import('@/features/clients/pages/ClientsPage').then((m) => ({
@@ -90,6 +91,7 @@ const router = createBrowserRouter([
       {
         element: <ProtectedRoute />,
         children: [
+          { path: '/inicio', element: <InicioPage /> },
           {
             element: <AppLayout />,
             children: [
