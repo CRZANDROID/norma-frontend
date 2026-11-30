@@ -4,12 +4,13 @@ export type MenuItem = {
   id: string
   label: string
   icon: MenuIconName
+  to?: string
 }
 
 export const primaryMenu: MenuItem[] = [
   { id: 'agentes', label: 'Agentes', icon: 'agente' },
   { id: 'reportes', label: 'Reportes', icon: 'informes' },
-  { id: 'clientes', label: 'Clientes', icon: 'clientes' },
+  { id: 'clientes', label: 'Clientes', icon: 'clientes', to: '/clientes' },
   { id: 'fuentes', label: 'Fuentes', icon: 'fuentes' },
 ]
 

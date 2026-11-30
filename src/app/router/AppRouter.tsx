@@ -12,13 +12,8 @@ import { AuthLayout } from '@/app/layouts/AuthLayout'
 import { ProtectedRoute } from '@/app/router/ProtectedRoute'
 import { LoginPage } from '@/features/auth'
 import { DashboardPage } from '@/features/dashboard'
+import { ClienteFichaPage, ClientesPage } from '@/features/clients'
 import { InicioPage } from '@/features/inicio'
-
-const ClientsPage = lazy(() =>
-  import('@/features/clients/pages/ClientsPage').then((m) => ({
-    default: m.ClientsPage,
-  })),
-)
 
 const SourcesPage = lazy(() =>
   import('@/features/sources/pages/SourcesPage').then((m) => ({
@@ -89,6 +84,9 @@ const router = createBrowserRouter([
         children: [{ path: '/login', element: <LoginPage /> }],
       },
       { path: '/inicio', element: <InicioPage /> },
+      { path: '/clientes', element: <ClientesPage /> },
+      { path: '/clientes/nuevo', element: <ClienteFichaPage /> },
+      { path: '/clientes/:clienteId', element: <ClienteFichaPage /> },
       {
         element: <ProtectedRoute />,
         children: [
@@ -129,24 +127,8 @@ const router = createBrowserRouter([
                 ),
               },
               {
-                path: '/clientes',
-                element: (
-                  <SuspensePage>
-                    <ClientsPage />
-                  </SuspensePage>
-                ),
-              },
-              {
                 path: '/clientes/:clientId/semaforo',
                 element: <RedirectClientSemaphore />,
-              },
-              {
-                path: '/clientes/:clientId',
-                element: (
-                  <SuspensePage>
-                    <ClientsPage />
-                  </SuspensePage>
-                ),
               },
               {
                 path: '/fuentes',

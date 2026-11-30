@@ -13,6 +13,10 @@ const paths = {
     'M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9',
   chev: 'M9 6l6 6-6 6',
   chevl: 'M15 6l-6 6 6 6',
+  plus: 'M12 5v14M5 12h14',
+  search: 'M4 11a7 7 0 1 0 14 0a7 7 0 1 0-14 0M20 20l-4-4',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  hist: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2',
 } as const
 
 export type MenuIconName = keyof typeof paths

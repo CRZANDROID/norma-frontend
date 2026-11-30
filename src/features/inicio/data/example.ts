@@ -21,6 +21,7 @@ export type HomeModule = {
   title: string
   description: string
   icon: MenuIconName
+  to?: string
 }
 
 export const homeModules: HomeModule[] = [
@@ -44,6 +45,7 @@ export const homeModules: HomeModule[] = [
     icon: 'clientes',
     description:
       'Las empresas que atiende la consultora y quiénes reciben sus reportes.',
+    to: '/clientes',
   },
   {
     id: 'fuentes',

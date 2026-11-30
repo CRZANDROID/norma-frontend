@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import mark from '@/features/shell/assets/norma-mark.svg'
 import wordmark from '@/features/shell/assets/norma-wordmark.svg'
 import { accountMenu, primaryMenu } from '@/features/shell/menu'
@@ -9,6 +9,7 @@ export type ShellSession = {
   name: string
   role: string
   initials: string
+  clock?: string
 }
 
 type ProposalMenuProps = {
@@ -72,17 +73,43 @@ export function ProposalMenu({
       </Link>
 
       <nav className="flex flex-col gap-1 max-[900px]:flex-row max-[900px]:flex-wrap" aria-label="Módulos">
-        {primaryMenu.map((item) => (
-          <button key={item.id} type="button" className={itemClass} title={item.label}>
-            <MenuIcon
-              name={item.icon}
-              size={20}
-              strokeWidth={1.75}
-              className="shrink-0 text-[#B4BECE]"
-            />
-            <span className={hideLabel}>{item.label}</span>
-          </button>
-        ))}
+        {primaryMenu.map((item) =>
+          item.to ? (
+            <NavLink
+              key={item.id}
+              to={item.to}
+              title={item.label}
+              className={({ isActive }) =>
+                cn(itemClass, isActive && 'bg-[#1C3357] font-semibold text-white')
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <MenuIcon
+                    name={item.icon}
+                    size={20}
+                    strokeWidth={1.75}
+                    className={cn(
+                      'shrink-0',
+                      isActive ? 'text-[#FF9CC0]' : 'text-[#B4BECE]',
+                    )}
+                  />
+                  <span className={hideLabel}>{item.label}</span>
+                </>
+              )}
+            </NavLink>
+          ) : (
+            <button key={item.id} type="button" className={itemClass} title={item.label}>
+              <MenuIcon
+                name={item.icon}
+                size={20}
+                strokeWidth={1.75}
+                className="shrink-0 text-[#B4BECE]"
+              />
+              <span className={hideLabel}>{item.label}</span>
+            </button>
+          ),
+        )}
       </nav>
 
       <div className="min-[900px]:flex-1" />

@@ -1,3 +1,5 @@
 export { clientsApi } from '@/features/clients/api/clients-api'
 export { ClientsPage } from '@/features/clients/pages/ClientsPage'
+export { ClienteFichaPage } from '@/features/clients/rework/pages/cliente-ficha-page'
+export { ClientesPage } from '@/features/clients/rework/pages/clientes-page'
 export type { Client } from '@/features/clients/types/client'
