@@ -71,6 +71,28 @@ export const exampleSearch = {
   ],
   lastRound: {
     at: '12 nov 2026, 10:15',
+    read: 3,
+    total: 4,
     result: 'Recorrió 3 de 4 fuentes. Jalisco no respondió; las demás dejaron texto.',
   },
+  steps: [
+    {
+      source: 'Diario Oficial de la Federación',
+      found: 'Encontró un acuerdo de etiquetado frontal.',
+    },
+    {
+      source: 'Gaceta Parlamentaria, Cámara de Diputados',
+      found: 'Encontró una iniciativa sobre impuestos a bebidas.',
+    },
+    {
+      source: 'COFEPRIS, comunicados y guías',
+      found: 'Encontró un comunicado de publicidad.',
+      error: 'El sitio respondió incompleto.',
+    },
+    {
+      source: 'Iniciativas del Congreso de Jalisco',
+      found: 'No dejó texto utilizable.',
+      error: 'Sin conexión durante la lectura.',
+    },
+  ],
 }

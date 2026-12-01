@@ -87,7 +87,7 @@ export function TareaFichaPage() {
                 </button>
               </div>
             </section>
-            <TaskSearch />
+            <TaskSearch showRound={task.status === 'curso'} />
             <section className="flex flex-col gap-3" aria-labelledby="tarea-hallazgos">
               <h2
                 id="tarea-hallazgos"
@@ -109,14 +109,6 @@ export function TareaFichaPage() {
                 ))}
               </ul>
             </section>
-            <div>
-              <button
-                type="button"
-                className="inline-flex h-10 cursor-pointer items-center rounded-lg border-0 bg-[#26468A] px-4 text-sm font-semibold text-white hover:bg-[#18336D]"
-              >
-                Generar PDF
-              </button>
-            </div>
           </>
         )}
       </main>

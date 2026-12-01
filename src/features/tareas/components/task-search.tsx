@@ -1,6 +1,10 @@
 import { exampleSearch } from '@/features/tareas/data/example-tasks'
 
-export function TaskSearch() {
+type TaskSearchProps = {
+  showRound?: boolean
+}
+
+export function TaskSearch({ showRound = false }: TaskSearchProps) {
   return (
     <>
       <section className="flex flex-col gap-3 rounded-2xl border border-[#D5DBE4] bg-white p-6" aria-labelledby="tarea-fuentes">
@@ -65,6 +69,22 @@ export function TaskSearch() {
         <p className="m-0 text-sm leading-[22px] text-[#142744]">
           {exampleSearch.lastRound.result}
         </p>
+        {showRound ? (
+          <ol className="m-0 flex list-none flex-col gap-3 p-0">
+            {exampleSearch.steps.map((step) => (
+              <li
+                key={step.source}
+                className="rounded-lg border border-[#EAEDF2] px-3 py-2"
+              >
+                <p className="m-0 text-sm font-semibold">{step.source}</p>
+                <p className="m-0 text-sm text-[#434E5F]">{step.found}</p>
+                {step.error ? (
+                  <p className="m-0 text-[13px] text-[#950911]">{step.error}</p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        ) : null}
       </section>
     </>
   )
