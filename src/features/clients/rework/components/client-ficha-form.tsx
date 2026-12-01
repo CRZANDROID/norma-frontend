@@ -140,10 +140,6 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
           ) : null}
         </label>
         <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-          Identificador
-          <input className={`${inputClass} bg-[#F5F7F9]`} value={form.slug || 'Se arma al guardar'} readOnly />
-        </label>
-        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
           Correo
           <input
             className={inputClass}
