@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import type { ExampleTrace } from '@/features/clients/rework/data/example-clients'
+import { MenuIcon } from '@/features/shell'
 
 const statusLabel = {
   ok: 'Exitosa',
@@ -24,17 +26,11 @@ type ClientTraceProps = {
 
 export function ClientTrace({ entries }: ClientTraceProps) {
   return (
-    <section
-      className="flex flex-col gap-3 border-t-2 border-[#D5DBE4] pt-5"
-      aria-labelledby="traza"
-    >
-      <h2
-        id="traza"
-        className="m-0 font-[Montserrat,Arial,sans-serif] text-xl leading-7 font-semibold"
+    <section className="flex flex-col gap-3" aria-labelledby="fuentes-recorridas">
+      <p
+        id="fuentes-recorridas"
+        className="m-0 text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase"
       >
-        Trazabilidad
-      </h2>
-      <p className="m-0 text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
         Fuentes recorridas
       </p>
       {entries.length ? (
@@ -73,5 +69,61 @@ export function ClientTrace({ entries }: ClientTraceProps) {
         <p className="m-0 text-sm text-[#596679]">Este cliente todavía no tiene recorridos.</p>
       )}
     </section>
+  )
+}
+
+type ClientTraceDrawerProps = {
+  name: string
+  entries: ExampleTrace[]
+  onClose: () => void
+}
+
+export function ClientTraceDrawer({
+  name,
+  entries,
+  onClose,
+}: ClientTraceDrawerProps) {
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  return (
+    <div
+      className="fixed inset-0 z-40 flex justify-end bg-[rgba(13,26,48,0.45)]"
+      onClick={onClose}
+    >
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drT"
+        className="flex h-full w-full max-w-[500px] flex-col gap-5 overflow-y-auto bg-white p-6 text-[#142744] shadow-[0_18px_40px_rgba(20,39,68,0.18)]"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col gap-1">
+            <h2
+              id="drT"
+              className="m-0 font-[Montserrat,Arial,sans-serif] text-xl leading-7 font-semibold"
+            >
+              Trazabilidad
+            </h2>
+            <p className="m-0 font-semibold text-[#434E5F]">{name}</p>
+          </div>
+          <button
+            type="button"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#434E5F] hover:bg-[#E3EDFF]"
+            aria-label="Cerrar"
+            onClick={onClose}
+          >
+            <MenuIcon name="x" size={20} strokeWidth={2} />
+          </button>
+        </div>
+        <ClientTrace entries={entries} />
+      </aside>
+    </div>
   )
 }

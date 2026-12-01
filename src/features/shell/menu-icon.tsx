@@ -17,6 +17,7 @@ const paths = {
   search: 'M4 11a7 7 0 1 0 14 0a7 7 0 1 0-14 0M20 20l-4-4',
   edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   hist: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2',
+  x: 'M6 6l12 12M18 6L6 18',
 } as const
 
 export type MenuIconName = keyof typeof paths

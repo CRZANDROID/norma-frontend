@@ -1,5 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import type { ExampleClient } from '@/features/clients/rework/data/example-clients'
+import { ClientTraceDrawer } from '@/features/clients/rework/components/client-trace'
+import {
+  exampleTrace,
+  type ExampleClient,
+} from '@/features/clients/rework/data/example-clients'
 import { MenuIcon } from '@/features/shell'
 
 type ClientTableProps = {
@@ -18,6 +23,9 @@ export function ClientTable({
   query,
   onQuery,
 }: ClientTableProps) {
+  const [traceKey, setTraceKey] = useState<string | null>(null)
+  const traced = clients.find((client) => client.key === traceKey)
+
   return (
     <section
       aria-label="Catálogo de clientes"
@@ -123,14 +131,25 @@ export function ClientTable({
                       )}
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3 text-center">
-                      <Link
-                        to={`/clientes/${client.key}`}
-                        className="inline-flex size-9 items-center justify-center rounded-lg text-[#26468A] hover:bg-[#E3EDFF]"
-                        aria-label={`Abrir la ficha de ${client.name}`}
-                        title="Abrir ficha"
-                      >
-                        <MenuIcon name="edit" size={18} strokeWidth={1.75} />
-                      </Link>
+                      <span className="inline-flex justify-center gap-0.5">
+                        <Link
+                          to={`/clientes/${client.key}`}
+                          className="inline-flex size-9 items-center justify-center rounded-lg text-[#26468A] hover:bg-[#E3EDFF]"
+                          aria-label={`Abrir la ficha de ${client.name}`}
+                          title="Abrir ficha"
+                        >
+                          <MenuIcon name="edit" size={18} strokeWidth={1.75} />
+                        </Link>
+                        <button
+                          type="button"
+                          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#434E5F] hover:bg-[#E3EDFF] hover:text-[#18336D]"
+                          aria-label={`Ver trazabilidad de ${client.name}`}
+                          title="Ver trazabilidad"
+                          onClick={() => setTraceKey(client.key)}
+                        >
+                          <MenuIcon name="hist" size={18} strokeWidth={1.75} />
+                        </button>
+                      </span>
                     </td>
                   </tr>
                 )
@@ -148,6 +167,13 @@ export function ClientTable({
       <div className="border-t border-[#D5DBE4] bg-[#F5F7F9] px-5 py-3 text-[13px] text-[#596679]">
         Mostrando {clients.length} de {total} clientes
       </div>
+      {traced ? (
+        <ClientTraceDrawer
+          name={traced.name}
+          entries={exampleTrace[traced.key] ?? []}
+          onClose={() => setTraceKey(null)}
+        />
+      ) : null}
     </section>
   )
 }
