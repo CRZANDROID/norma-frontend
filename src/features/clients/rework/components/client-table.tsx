@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ClientTraceDrawer } from '@/features/clients/rework/components/client-trace'
 import {
-  exampleTrace,
+  exampleClientLogs,
   type ExampleClient,
 } from '@/features/clients/rework/data/example-clients'
 import { MenuIcon } from '@/features/shell'
@@ -170,7 +170,7 @@ export function ClientTable({
       {traced ? (
         <ClientTraceDrawer
           name={traced.name}
-          entries={exampleTrace[traced.key] ?? []}
+          entries={exampleClientLogs[traced.key] ?? []}
           onClose={() => setTraceKey(null)}
         />
       ) : null}

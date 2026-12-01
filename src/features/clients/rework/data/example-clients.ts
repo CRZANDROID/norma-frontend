@@ -27,70 +27,42 @@ export type ExampleClient = {
   tasks: string[]
 }
 
-export type ExampleTrace = {
+export type ExampleClientLog = {
   at: string
-  source: string
-  found: string
-  status: 'ok' | 'al' | 'er'
-  error?: string
+  who: string
+  change: string
 }
 
-export const exampleTrace: Record<string, ExampleTrace[]> = {
+export const exampleClientLogs: Record<string, ExampleClientLog[]> = {
   coca: [
     {
-      at: '12 nov 2026, 10:02',
-      source: 'Diario Oficial de la Federación',
-      found: 'Encontró un acuerdo de etiquetado frontal.',
-      status: 'ok',
+      at: '15 ago 2026, 10:00',
+      who: 'Ricardo Ibarra',
+      change: 'dio de alta el cliente.',
     },
     {
-      at: '12 nov 2026, 10:04',
-      source: 'Gaceta Parlamentaria, Cámara de Diputados',
-      found: 'Encontró una iniciativa sobre impuestos a bebidas.',
-      status: 'ok',
-    },
-    {
-      at: '12 nov 2026, 10:08',
-      source: 'COFEPRIS, comunicados y guías',
-      found: 'Encontró un comunicado de publicidad.',
-      status: 'al',
-      error: 'El sitio respondió incompleto; se usaron las páginas que sí cargaron.',
-    },
-    {
-      at: '12 nov 2026, 10:15',
-      source: 'Iniciativas del Congreso de Jalisco',
-      found: 'No dejó texto utilizable.',
-      status: 'er',
-      error: 'Sin conexión durante la lectura; se reintentará en el siguiente horario.',
+      at: '03 nov 2026, 12:40',
+      who: 'Alejandra Mota',
+      change: 'agregó a Jorge Salinas como contacto.',
     },
   ],
   meli: [
     {
-      at: '12 nov 2026, 10:02',
-      source: 'Diario Oficial de la Federación',
-      found: 'Encontró lineamientos de venta en línea.',
-      status: 'ok',
-    },
-    {
-      at: '12 nov 2026, 10:08',
-      source: 'COFEPRIS, comunicados y guías',
-      found: 'Encontró una guía de productos de salud.',
-      status: 'al',
-      error: 'Parte de los PDF no traía texto.',
+      at: '10 sep 2026, 09:30',
+      who: 'Ricardo Ibarra',
+      change: 'dio de alta el cliente.',
     },
   ],
   gnc: [
     {
-      at: '12 nov 2026, 10:02',
-      source: 'Diario Oficial de la Federación',
-      found: 'Encontró reglas de etiquetado de suplementos.',
-      status: 'ok',
+      at: '18 sep 2026, 11:15',
+      who: 'Ricardo Ibarra',
+      change: 'dio de alta el cliente.',
     },
     {
-      at: '12 nov 2026, 10:08',
-      source: 'COFEPRIS, comunicados y guías',
-      found: 'Encontró un aviso de retiro de producto.',
-      status: 'ok',
+      at: '01 oct 2026, 08:50',
+      who: 'Silvia Rojas',
+      change: 'actualizó el giro del cliente.',
     },
   ],
 }
