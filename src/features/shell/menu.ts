@@ -8,7 +8,7 @@ export type MenuItem = {
 }
 
 export const primaryMenu: MenuItem[] = [
-  { id: 'agentes', label: 'Agentes', icon: 'agente' },
+  { id: 'agentes', label: 'Tareas', icon: 'agente', to: '/tareas' },
   { id: 'reportes', label: 'Reportes', icon: 'informes' },
   { id: 'clientes', label: 'Clientes', icon: 'clientes', to: '/clientes' },
   { id: 'fuentes', label: 'Fuentes', icon: 'fuentes' },
