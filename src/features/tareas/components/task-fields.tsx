@@ -22,6 +22,31 @@ export type TaskDraft = {
 const inputClass =
   'h-10 w-full rounded-lg border border-[#738095] bg-white px-3 text-sm font-normal text-[#142744] outline-none focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]'
 
+function SuggestionLine({ label, value }: { label: string; value: string }) {
+  const items = value
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
+
+  return (
+    <p className="m-0 flex flex-wrap items-center gap-1.5 text-xs leading-4 text-[#596679]">
+      <span>{label}</span>
+      {items.length === 0 ? (
+        <span className="text-[#919FB4]">sin sugerencia todavía</span>
+      ) : (
+        items.map((item) => (
+          <span
+            key={item}
+            className="rounded-full bg-[#F5F7F9] px-2 py-0.5 text-xs font-normal text-[#434E5F]"
+          >
+            {item}
+          </span>
+        ))
+      )}
+    </p>
+  )
+}
+
 type TaskFieldsProps = {
   draft: TaskDraft
   onChange: (next: TaskDraft) => void
@@ -82,26 +107,12 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
           onChange={(event) => patch({ objective: event.target.value })}
         />
       </label>
-      <div className="flex flex-col gap-3">
-        <p className="m-0 text-sm leading-[22px] text-[#434E5F]">
-          Las palabras y los temas se arman a partir de ese texto. La persona los confirma.
+      <div className="flex flex-col gap-2">
+        <p className="m-0 text-xs leading-4 text-[#596679]">
+          Se llenan solas a partir del objetivo. La persona las confirma.
         </p>
-        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-          Palabras confirmadas
-          <input
-            className={inputClass}
-            value={draft.words}
-            onChange={(event) => patch({ words: event.target.value })}
-          />
-        </label>
-        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-          Temas confirmados
-          <input
-            className={inputClass}
-            value={draft.topics}
-            onChange={(event) => patch({ topics: event.target.value })}
-          />
-        </label>
+        <SuggestionLine label="Palabras" value={draft.words} />
+        <SuggestionLine label="Temas" value={draft.topics} />
       </div>
       <label className="flex flex-col gap-1.5 text-[13px] font-semibold" htmlFor={`${idPrefix}-instrucciones`}>
         Instrucciones
