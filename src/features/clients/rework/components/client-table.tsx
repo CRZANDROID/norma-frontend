@@ -124,9 +124,18 @@ export function ClientTable({
                               ? '1 tarea'
                               : `${client.tasks.length} tareas`}
                           </span>
-                          <span className="block truncate text-[13px] text-[#596679]">
-                            {client.tasks[0]}
-                          </span>
+                          {client.key === 'coca' ? (
+                            <Link
+                              to="/clientes/coca/tarea"
+                              className="block truncate text-[13px] text-[#395EAD] no-underline hover:underline"
+                            >
+                              {client.tasks[0]}
+                            </Link>
+                          ) : (
+                            <span className="block truncate text-[13px] text-[#596679]">
+                              {client.tasks[0]}
+                            </span>
+                          )}
                         </>
                       )}
                     </td>

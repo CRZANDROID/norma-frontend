@@ -38,7 +38,17 @@ export function ClienteFichaPage() {
             </Link>
           </div>
         ) : (
-          <ClientFichaForm key={client?.key ?? 'nuevo'} client={client} />
+          <>
+            {client?.key === 'coca' ? (
+              <Link
+                to="/clientes/coca/tarea"
+                className="text-sm font-semibold text-[#395EAD] no-underline hover:underline"
+              >
+                Tarea · etiquetado
+              </Link>
+            ) : null}
+            <ClientFichaForm key={client?.key ?? 'nuevo'} client={client} />
+          </>
         )}
       </main>
     </ProposalShell>

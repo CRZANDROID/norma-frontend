@@ -12,7 +12,7 @@ import { AuthLayout } from '@/app/layouts/AuthLayout'
 import { ProtectedRoute } from '@/app/router/ProtectedRoute'
 import { LoginPage } from '@/features/auth'
 import { DashboardPage } from '@/features/dashboard'
-import { ClienteFichaPage, ClientesPage } from '@/features/clients'
+import { ClienteFichaPage, ClientesPage, TareaPage } from '@/features/clients'
 import { InicioPage } from '@/features/inicio'
 
 const SourcesPage = lazy(() =>
@@ -87,6 +87,7 @@ const router = createBrowserRouter([
       { path: '/clientes', element: <ClientesPage /> },
       { path: '/clientes/nuevo', element: <ClienteFichaPage /> },
       { path: '/clientes/:clienteId', element: <ClienteFichaPage /> },
+      { path: '/clientes/coca/tarea', element: <TareaPage /> },
       {
         element: <ProtectedRoute />,
         children: [
