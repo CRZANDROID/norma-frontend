@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { TaskSearch } from '@/features/tareas/components/task-search'
 import {
+  TaskFields,
+  type TaskDraft,
+} from '@/features/tareas/components/task-fields'
+import {
   exampleTasks,
   type TaskStatus,
 } from '@/features/tareas/data/example-tasks'
@@ -15,7 +19,24 @@ export function TareaFichaPage() {
   const clear = useAuthStore((state) => state.clear)
   const task = exampleTasks.find((item) => item.theme === tema) ?? null
   const [status, setStatus] = useState<TaskStatus>(task?.status ?? 'curso')
-  const [instructions, setInstructions] = useState(task?.instructions ?? '')
+  const [draft, setDraft] = useState<TaskDraft | null>(
+    task
+      ? {
+          name: task.name,
+          client: task.client,
+          theme: task.theme,
+          pdfTitle: task.pdfTitle,
+          objective: task.objective,
+          instructions: task.instructions,
+          from: task.from,
+          to: task.to,
+          words: task.words.join(', '),
+          topics: task.topics.join(', '),
+          sourceIds: task.sourceIds,
+          recipientIds: task.recipientIds,
+        }
+      : null,
+  )
 
   function salir() {
     clear()
@@ -44,26 +65,21 @@ export function TareaFichaPage() {
             <div>
               <p className="m-0 text-[13px] text-[#596679]">{task.client}</p>
               <h1 className="m-0 font-[Montserrat,Arial,sans-serif] text-[30px] leading-[38px] font-bold">
-                {task.theme}
+                {task.name}
               </h1>
             </div>
-            <section className="flex flex-col gap-3 rounded-2xl border border-[#D5DBE4] bg-white p-6">
-              <label
-                className="flex flex-col gap-1.5 text-[13px] font-semibold"
-                htmlFor="tarea-instrucciones"
-              >
-                Instrucciones
-                <textarea
-                  id="tarea-instrucciones"
-                  className="min-h-28 w-full rounded-lg border border-[#738095] bg-white px-3 py-2.5 text-sm leading-[22px] font-normal text-[#142744] outline-none focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]"
-                  value={instructions}
-                  onChange={(event) => setInstructions(event.target.value)}
+            {draft ? (
+              <section className="rounded-2xl border border-[#D5DBE4] bg-white p-6">
+                <TaskFields
+                  draft={draft}
+                  onChange={setDraft}
+                  idPrefix={task.theme}
                 />
-              </label>
-              <p className="m-0 text-xs text-[#596679]">
-                En lenguaje natural. Nada se guarda solo.
-              </p>
-            </section>
+                <p className="mt-3 text-xs text-[#596679]">
+                  En la maqueta se puede ver y editar. Nada se guarda solo. El horario no cambia por tarea.
+                </p>
+              </section>
+            ) : null}
             <section className="flex flex-col gap-2" aria-labelledby="tarea-estado">
               <p id="tarea-estado" className="m-0 text-[13px] font-semibold">
                 Estado
@@ -87,7 +103,7 @@ export function TareaFichaPage() {
                 </button>
               </div>
             </section>
-            <TaskSearch showRound={task.status === 'curso'} />
+            <TaskSearch onlyRound showRound={task.status === 'curso'} />
             <section className="flex flex-col gap-3" aria-labelledby="tarea-hallazgos">
               <h2
                 id="tarea-hallazgos"

@@ -2,11 +2,13 @@ import { exampleSearch } from '@/features/tareas/data/example-tasks'
 
 type TaskSearchProps = {
   showRound?: boolean
+  onlyRound?: boolean
 }
 
-export function TaskSearch({ showRound = false }: TaskSearchProps) {
+export function TaskSearch({ showRound = false, onlyRound = false }: TaskSearchProps) {
   return (
     <>
+      {onlyRound ? null : (
       <section className="flex flex-col gap-3 rounded-2xl border border-[#D5DBE4] bg-white p-6" aria-labelledby="tarea-fuentes">
         <h2
           id="tarea-fuentes"
@@ -28,7 +30,9 @@ export function TaskSearch({ showRound = false }: TaskSearchProps) {
           ))}
         </ul>
       </section>
+      )}
 
+      {onlyRound ? null : (
       <section className="flex flex-col gap-3 rounded-2xl border border-[#D5DBE4] bg-white p-6" aria-labelledby="tarea-horario">
         <h2
           id="tarea-horario"
@@ -55,6 +59,7 @@ export function TaskSearch({ showRound = false }: TaskSearchProps) {
           Hora {exampleSearch.hour}
         </p>
       </section>
+      )}
 
       <section className="flex flex-col gap-2 rounded-2xl border border-[#D5DBE4] bg-white p-6" aria-labelledby="tarea-ronda">
         <h2

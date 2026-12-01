@@ -7,18 +7,53 @@ export type ExampleFinding = {
 
 export type ExampleTask = {
   theme: string
+  name: string
   client: string
+  pdfTitle: string
+  objective: string
   instructions: string
+  from: string
+  to: string
+  words: string[]
+  topics: string[]
+  sourceIds: string[]
+  recipientIds: string[]
   status: TaskStatus
   findings: ExampleFinding[]
 }
 
+export const taskSources = [
+  { id: 'dof', name: 'Diario Oficial de la Federación' },
+  { id: 'gaceta', name: 'Gaceta Parlamentaria, Cámara de Diputados' },
+  { id: 'cofepris', name: 'COFEPRIS, comunicados y guías' },
+  { id: 'jal', name: 'Iniciativas del Congreso de Jalisco' },
+] as const
+
+export const taskRecipients = [
+  {
+    id: 'mariana',
+    name: 'Mariana Treviño',
+    role: 'Directora de Asuntos Regulatorios',
+  },
+  { id: 'jorge', name: 'Jorge Salinas', role: 'Gerente Legal' },
+] as const
+
 export const exampleTasks: ExampleTask[] = [
   {
     theme: 'etiquetado',
+    name: 'Etiquetado frontal',
     client: 'Coca-Cola México',
+    pdfTitle: 'Riesgo regulatorio · etiquetado frontal',
+    objective:
+      'Enterarse a tiempo de las normas que obliguen a cambiar el etiquetado de las bebidas.',
     instructions:
       'Vigilar cambios de etiquetado frontal en bebidas: normas, iniciativas y comunicados que obliguen a declarar azúcares o advertencias.',
+    from: '2026-01-01',
+    to: '2026-12-31',
+    words: ['NOM-051', 'sello', 'azúcares'],
+    topics: ['etiquetado', 'bebidas'],
+    sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
+    recipientIds: ['mariana', 'jorge'],
     status: 'curso',
     findings: [
       {
@@ -33,9 +68,19 @@ export const exampleTasks: ExampleTask[] = [
   },
   {
     theme: 'impuestos',
+    name: 'Impuestos a bebidas',
     client: 'Coca-Cola México',
+    pdfTitle: 'Riesgo regulatorio · impuestos a bebidas',
+    objective:
+      'Saber si cambia la cuota o la base del impuesto a las bebidas saborizadas.',
     instructions:
       'Vigilar cambios de impuestos a bebidas saborizadas en el paquete económico y en las iniciativas que los modifiquen.',
+    from: '2026-09-01',
+    to: '2026-12-15',
+    words: ['IEPS', 'cuota', 'litro'],
+    topics: ['impuestos', 'bebidas saborizadas'],
+    sourceIds: ['dof', 'gaceta'],
+    recipientIds: ['mariana'],
     status: 'listo',
     findings: [
       {
