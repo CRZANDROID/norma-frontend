@@ -54,7 +54,7 @@ export function ClientTable({
               <th className="h-11 px-3">Razón social y RFC</th>
               <th className="h-11 px-3">Giro</th>
               <th className="h-11 px-3">Contacto principal</th>
-              <th className="h-11 px-3">Fuentes</th>
+              <th className="h-11 px-3">Tareas</th>
               <th className="h-11 px-3 text-center">Opciones</th>
             </tr>
           </thead>
@@ -106,10 +106,21 @@ export function ClientTable({
                         <span className="text-[#596679]">Sin contactos</span>
                       )}
                     </td>
-                    <td className="border-b border-[#EAEDF2] px-3 py-3 text-[#142744]">
-                      {client.sourceIds.length === 1
-                        ? '1 fuente'
-                        : `${client.sourceIds.length} fuentes`}
+                    <td className="max-w-[160px] border-b border-[#EAEDF2] px-3 py-3 text-[#142744]">
+                      {client.tasks.length === 0 ? (
+                        <span className="text-[#596679]">Sin tareas</span>
+                      ) : (
+                        <>
+                          <span className="block">
+                            {client.tasks.length === 1
+                              ? '1 tarea'
+                              : `${client.tasks.length} tareas`}
+                          </span>
+                          <span className="block truncate text-[13px] text-[#596679]">
+                            {client.tasks[0]}
+                          </span>
+                        </>
+                      )}
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3 text-center">
                       <Link

@@ -40,7 +40,7 @@ export function ClientesPage() {
             </h1>
             <p className="mt-1 text-[#434E5F]">
               Las empresas que atiende la consultora, quiénes reciben sus reportes
-              y cuántas fuentes tiene ligadas cada una.
+              y cuántas tareas tiene cada una.
             </p>
           </div>
           <Link

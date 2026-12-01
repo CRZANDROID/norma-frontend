@@ -24,6 +24,7 @@ export type ExampleClient = {
   contacts: ExampleContact[]
   automatic: boolean
   sourceIds: string[]
+  tasks: string[]
 }
 
 export const exampleSources = [
@@ -67,6 +68,7 @@ const seed: ExampleClient[] = [
     ],
     automatic: false,
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
+    tasks: ['etiquetado', 'impuestos', 'publicidad'],
   },
   {
     key: 'meli',
@@ -92,6 +94,7 @@ const seed: ExampleClient[] = [
     ],
     automatic: false,
     sourceIds: ['dof', 'cofepris'],
+    tasks: ['comercio electrónico', 'publicidad'],
   },
   {
     key: 'gnc',
@@ -117,6 +120,7 @@ const seed: ExampleClient[] = [
     ],
     automatic: false,
     sourceIds: ['dof', 'cofepris'],
+    tasks: ['etiquetado', 'suplementos'],
   },
 ]
 
@@ -124,6 +128,7 @@ function copyClient(client: ExampleClient): ExampleClient {
   return {
     ...client,
     sourceIds: [...client.sourceIds],
+    tasks: [...client.tasks],
     contacts: client.contacts.map((contact) => ({ ...contact })),
   }
 }
@@ -180,5 +185,6 @@ export function blankClient(): ExampleClient {
     contacts: [{ name: '', role: '', phone: '', email: '' }],
     automatic: false,
     sourceIds: [],
+    tasks: [],
   }
 }
