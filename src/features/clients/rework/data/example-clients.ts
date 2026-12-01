@@ -18,6 +18,7 @@ export type ExampleClient = {
   rfc: string
   taxRegime: string
   postalCode: string
+  cfdi: string
   address: string
   principal: number
   contacts: ExampleContact[]
@@ -34,13 +35,6 @@ export const exampleSources = [
   { id: 'jal', name: 'Iniciativas del Congreso de Jalisco' },
 ] as const
 
-export const taxRegimes = [
-  ['601', '601 · General de Ley Personas Morales'],
-  ['603', '603 · Personas Morales con Fines no Lucrativos'],
-  ['612', '612 · Personas Físicas con Actividades Empresariales'],
-  ['626', '626 · Régimen Simplificado de Confianza'],
-] as const
-
 const seed: ExampleClient[] = [
   {
     key: 'coca',
@@ -53,6 +47,7 @@ const seed: ExampleClient[] = [
     rfc: 'CCM000101AB1',
     taxRegime: '601',
     postalCode: '11000',
+    cfdi: 'G03',
     address:
       'Calle de Ejemplo 100, Lomas de Chapultepec, Miguel Hidalgo, Ciudad de México',
     principal: 0,
@@ -84,6 +79,7 @@ const seed: ExampleClient[] = [
     rfc: 'MLM000101CD2',
     taxRegime: '601',
     postalCode: '06600',
+    cfdi: 'G03',
     address: 'Avenida de Ejemplo 200, Juárez, Cuauhtémoc, Ciudad de México',
     principal: 0,
     contacts: [
@@ -108,6 +104,7 @@ const seed: ExampleClient[] = [
     rfc: 'GME000101EF3',
     taxRegime: '601',
     postalCode: '03100',
+    cfdi: 'G03',
     address: 'Calle de Ejemplo 300, Del Valle, Benito Juárez, Ciudad de México',
     principal: 0,
     contacts: [
@@ -177,6 +174,7 @@ export function blankClient(): ExampleClient {
     rfc: '',
     taxRegime: '601',
     postalCode: '',
+    cfdi: '',
     address: '',
     principal: 0,
     contacts: [{ name: '', role: '', phone: '', email: '' }],

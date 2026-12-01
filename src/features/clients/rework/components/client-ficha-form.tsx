@@ -4,7 +4,6 @@ import {
   blankClient,
   exampleSources,
   saveExampleClient,
-  taxRegimes,
   type ExampleClient,
   type ExampleContact,
 } from '@/features/clients/rework/data/example-clients'
@@ -18,7 +17,6 @@ type FieldError =
   | 'rs'
   | 'rfc'
   | 'cp'
-  | 'dom'
   | 'contactos'
   | 'incompleto'
   | null
@@ -66,7 +64,6 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
     const rfc = form.rfc.trim()
     if (rfc.length !== 12 && rfc.length !== 13) return 'rfc'
     if (!/^\d{5}$/.test(form.postalCode.trim())) return 'cp'
-    if (!form.address.trim()) return 'dom'
     if (!form.contacts.length) return 'contactos'
     if (form.contacts.some((contact) => !contact.name.trim() || !contact.email.trim())) {
       return 'incompleto'
@@ -197,18 +194,18 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
 
       <section className="flex flex-col gap-3 rounded-xl border border-[#D5DBE4] p-4">
         <p className="m-0 text-[13px] font-semibold">Datos fiscales</p>
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
-          <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-            Razón social
-            <input
-              className={`${inputClass} ${invalidClass(error === 'rs')}`}
-              value={form.legalName}
-              onChange={(event) => patch({ legalName: event.target.value })}
-            />
-            {error === 'rs' ? (
-              <span className="text-xs font-medium text-[#B92323]">Escribe la razón social.</span>
-            ) : null}
-          </label>
+        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
+          Razón social
+          <input
+            className={`${inputClass} ${invalidClass(error === 'rs')}`}
+            value={form.legalName}
+            onChange={(event) => patch({ legalName: event.target.value })}
+          />
+          {error === 'rs' ? (
+            <span className="text-xs font-medium text-[#B92323]">Escribe la razón social.</span>
+          ) : null}
+        </label>
+        <div className="grid gap-3 md:grid-cols-2">
           <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
             RFC
             <input
@@ -223,46 +220,53 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
               </span>
             ) : null}
           </label>
-        </div>
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
-          <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-            Régimen fiscal
-            <select
-              className={inputClass}
-              value={form.taxRegime}
-              onChange={(event) => patch({ taxRegime: event.target.value })}
-            >
-              {taxRegimes.map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
           <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
             Código postal
             <input
               className={`${inputClass} font-[JetBrains_Mono,Menlo,Consolas,monospace] ${invalidClass(error === 'cp')}`}
               inputMode="numeric"
               maxLength={5}
+              placeholder="64000"
               value={form.postalCode}
-              onChange={(event) => patch({ postalCode: event.target.value })}
+              onChange={(event) =>
+                patch({ postalCode: event.target.value.replace(/\D/g, '').slice(0, 5) })
+              }
             />
             {error === 'cp' ? (
               <span className="text-xs font-medium text-[#B92323]">5 dígitos.</span>
             ) : null}
           </label>
         </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
+            Uso CFDI
+            <input
+              className={`${inputClass} font-[JetBrains_Mono,Menlo,Consolas,monospace]`}
+              spellCheck={false}
+              placeholder="G03"
+              value={form.cfdi}
+              onChange={(event) => patch({ cfdi: event.target.value })}
+            />
+          </label>
+          <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
+            Régimen fiscal
+            <input
+              className={`${inputClass} font-[JetBrains_Mono,Menlo,Consolas,monospace]`}
+              spellCheck={false}
+              placeholder="601"
+                value={form.taxRegime}
+              onChange={(event) => patch({ taxRegime: event.target.value })}
+            />
+          </label>
+        </div>
         <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-          Domicilio fiscal
+          Domicilio
           <input
-            className={`${inputClass} ${invalidClass(error === 'dom')}`}
+            className={inputClass}
             value={form.address}
+            placeholder="Calle, número, colonia, municipio y estado"
             onChange={(event) => patch({ address: event.target.value })}
           />
-          {error === 'dom' ? (
-            <span className="text-xs font-medium text-[#B92323]">Escribe el domicilio fiscal.</span>
-          ) : null}
         </label>
       </section>
 
