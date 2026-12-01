@@ -27,6 +27,74 @@ export type ExampleClient = {
   tasks: string[]
 }
 
+export type ExampleTrace = {
+  at: string
+  source: string
+  found: string
+  status: 'ok' | 'al' | 'er'
+  error?: string
+}
+
+export const exampleTrace: Record<string, ExampleTrace[]> = {
+  coca: [
+    {
+      at: '12 nov 2026, 10:02',
+      source: 'Diario Oficial de la Federación',
+      found: 'Encontró un acuerdo de etiquetado frontal.',
+      status: 'ok',
+    },
+    {
+      at: '12 nov 2026, 10:04',
+      source: 'Gaceta Parlamentaria, Cámara de Diputados',
+      found: 'Encontró una iniciativa sobre impuestos a bebidas.',
+      status: 'ok',
+    },
+    {
+      at: '12 nov 2026, 10:08',
+      source: 'COFEPRIS, comunicados y guías',
+      found: 'Encontró un comunicado de publicidad.',
+      status: 'al',
+      error: 'El sitio respondió incompleto; se usaron las páginas que sí cargaron.',
+    },
+    {
+      at: '12 nov 2026, 10:15',
+      source: 'Iniciativas del Congreso de Jalisco',
+      found: 'No dejó texto utilizable.',
+      status: 'er',
+      error: 'Sin conexión durante la lectura; se reintentará en el siguiente horario.',
+    },
+  ],
+  meli: [
+    {
+      at: '12 nov 2026, 10:02',
+      source: 'Diario Oficial de la Federación',
+      found: 'Encontró lineamientos de venta en línea.',
+      status: 'ok',
+    },
+    {
+      at: '12 nov 2026, 10:08',
+      source: 'COFEPRIS, comunicados y guías',
+      found: 'Encontró una guía de productos de salud.',
+      status: 'al',
+      error: 'Parte de los PDF no traía texto.',
+    },
+  ],
+  gnc: [
+    {
+      at: '12 nov 2026, 10:02',
+      source: 'Diario Oficial de la Federación',
+      found: 'Encontró reglas de etiquetado de suplementos.',
+      status: 'ok',
+    },
+    {
+      at: '12 nov 2026, 10:08',
+      source: 'COFEPRIS, comunicados y guías',
+      found: 'Encontró un aviso de retiro de producto.',
+      status: 'ok',
+    },
+  ],
+}
+
 export const exampleSources = [
   { id: 'dof', name: 'Diario Oficial de la Federación' },
   { id: 'gaceta', name: 'Gaceta Parlamentaria, Cámara de Diputados' },

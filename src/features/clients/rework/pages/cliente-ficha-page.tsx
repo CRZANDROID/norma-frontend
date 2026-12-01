@@ -1,6 +1,10 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ClientFichaForm } from '@/features/clients/rework/components/client-ficha-form'
-import { useExampleClients } from '@/features/clients/rework/data/example-clients'
+import { ClientTrace } from '@/features/clients/rework/components/client-trace'
+import {
+  exampleTrace,
+  useExampleClients,
+} from '@/features/clients/rework/data/example-clients'
 import { exampleSession } from '@/features/inicio'
 import { ProposalShell } from '@/features/shell'
 import { useAuthStore } from '@/store/auth-store'
@@ -38,7 +42,12 @@ export function ClienteFichaPage() {
             </Link>
           </div>
         ) : (
-          <ClientFichaForm key={client?.key ?? 'nuevo'} client={client} />
+          <>
+            <ClientFichaForm key={client?.key ?? 'nuevo'} client={client} />
+            {client ? (
+              <ClientTrace entries={exampleTrace[client.key] ?? []} />
+            ) : null}
+          </>
         )}
       </main>
     </ProposalShell>
