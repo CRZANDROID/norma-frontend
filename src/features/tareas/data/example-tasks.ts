@@ -49,3 +49,28 @@ export const exampleTasks: ExampleTask[] = [
 export function taskStatusLabel(status: TaskStatus) {
   return status === 'curso' ? 'En curso' : 'Listo'
 }
+
+/** Un solo horario de búsqueda para las tareas de Coca-Cola. No hay uno por tema. */
+export const exampleSearch = {
+  client: 'Coca-Cola México',
+  days: [
+    { label: 'L', name: 'lunes', on: true },
+    { label: 'M', name: 'martes', on: false },
+    { label: 'M', name: 'miércoles', on: true },
+    { label: 'J', name: 'jueves', on: false },
+    { label: 'V', name: 'viernes', on: true },
+    { label: 'S', name: 'sábado', on: false },
+    { label: 'D', name: 'domingo', on: false },
+  ],
+  hour: '10:00',
+  sources: [
+    'Diario Oficial de la Federación',
+    'Gaceta Parlamentaria, Cámara de Diputados',
+    'COFEPRIS, comunicados y guías',
+    'Iniciativas del Congreso de Jalisco',
+  ],
+  lastRound: {
+    at: '12 nov 2026, 10:15',
+    result: 'Recorrió 3 de 4 fuentes. Jalisco no respondió; las demás dejaron texto.',
+  },
+}

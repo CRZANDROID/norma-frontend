@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { TaskSearch } from '@/features/tareas/components/task-search'
 import {
   exampleTasks,
   type TaskStatus,
@@ -86,6 +87,7 @@ export function TareaFichaPage() {
                 </button>
               </div>
             </section>
+            <TaskSearch />
             <section className="flex flex-col gap-3" aria-labelledby="tarea-hallazgos">
               <h2
                 id="tarea-hallazgos"
