@@ -1,8 +1,14 @@
+import type { ReactNode } from 'react'
 import {
   exampleSearch,
   taskRecipients,
   taskSources,
 } from '@/features/tareas/data/example-tasks'
+import { Badge } from '@/shared/ui/badge'
+import { EntityLinkPicker } from '@/shared/ui/entity-link-picker'
+import { Input } from '@/shared/ui/input'
+import { Label } from '@/shared/ui/label'
+import { Textarea } from '@/shared/ui/textarea'
 
 export type TaskDraft = {
   name: string
@@ -19,9 +25,6 @@ export type TaskDraft = {
   recipientIds: string[]
 }
 
-const inputClass =
-  'h-10 w-full rounded-lg border border-[#738095] bg-white px-3 text-sm font-normal text-[#142744] outline-none focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]'
-
 function chipsOf(value: string) {
   return value
     .split(',')
@@ -29,21 +32,42 @@ function chipsOf(value: string) {
     .filter(Boolean)
 }
 
-function WordChips({ label, value }: { label: string; value: string }) {
-  const items = chipsOf(value)
-
+function Field({
+  id,
+  label,
+  children,
+}: {
+  id: string
+  label: string
+  children: ReactNode
+}) {
   return (
-    <div className="flex flex-col gap-2">
-      <p className="m-0 text-xs leading-4 text-[#596679]">{label}</p>
-      <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
-        {items.map((item) => (
-          <li key={item}>
-            <span className="inline-flex h-8 items-center rounded-full bg-[#E3EDFF] px-3 font-[Inter,Arial,sans-serif] text-[13px] leading-5 font-medium whitespace-nowrap text-[#18336D]">
-              {item}
-            </span>
-          </li>
+    <div className="space-y-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      {children}
+    </div>
+  )
+}
+
+function SuggestionChips({
+  label,
+  value,
+  tone,
+}: {
+  label: string
+  value: string
+  tone: 'signal' | 'accent'
+}) {
+  return (
+    <div className="space-y-1.5">
+      <p className="text-xs text-norma-subtle">{label}</p>
+      <div className="flex flex-wrap gap-1.5">
+        {chipsOf(value).map((item) => (
+          <Badge key={item} variant={tone}>
+            {item}
+          </Badge>
         ))}
-      </ul>
+      </div>
     </div>
   )
 }
@@ -59,142 +83,117 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
     onChange({ ...draft, ...partial })
   }
 
-  function toggle(list: string[], id: string) {
-    return list.includes(id) ? list.filter((item) => item !== id) : [...list, id]
-  }
-
   return (
     <div className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-        Nombre de la tarea
-        <input
+      <Field id={`${idPrefix}-nombre`} label="Nombre de la tarea">
+        <Input
           id={`${idPrefix}-nombre`}
-          className={inputClass}
           value={draft.name}
           onChange={(event) => patch({ name: event.target.value })}
         />
-      </label>
+      </Field>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-          Cliente
-          <input
-            className={inputClass}
+        <Field id={`${idPrefix}-cliente`} label="Cliente">
+          <Input
+            id={`${idPrefix}-cliente`}
             value={draft.client}
             onChange={(event) => patch({ client: event.target.value })}
           />
-        </label>
-        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-          Tema
-          <input
-            className={inputClass}
+        </Field>
+        <Field id={`${idPrefix}-tema`} label="Tema">
+          <Input
+            id={`${idPrefix}-tema`}
             value={draft.theme}
             onChange={(event) => patch({ theme: event.target.value })}
           />
-        </label>
+        </Field>
       </div>
-      <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-        Título del PDF
-        <input
-          className={inputClass}
+      <Field id={`${idPrefix}-pdf`} label="Título del PDF">
+        <Input
+          id={`${idPrefix}-pdf`}
           value={draft.pdfTitle}
           onChange={(event) => patch({ pdfTitle: event.target.value })}
         />
-      </label>
-      <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-        Objetivo
-        <textarea
-          className="min-h-20 w-full rounded-lg border border-[#738095] px-3 py-2.5 text-sm leading-[22px] font-normal"
+      </Field>
+      <Field id={`${idPrefix}-objetivo`} label="Objetivo">
+        <Textarea
+          id={`${idPrefix}-objetivo`}
+          className="min-h-20"
           value={draft.objective}
           onChange={(event) => patch({ objective: event.target.value })}
         />
-      </label>
-      <div className="flex flex-col gap-3">
-        <p className="m-0 text-xs leading-4 text-[#596679]">Salen de ese texto.</p>
-        <WordChips label="Palabras" value={draft.words} />
-        <WordChips label="Temas" value={draft.topics} />
+      </Field>
+      <div className="space-y-3">
+        <p className="text-xs text-norma-subtle">Salen de ese texto.</p>
+        <SuggestionChips label="Palabras" value={draft.words} tone="signal" />
+        <SuggestionChips label="Temas" value={draft.topics} tone="accent" />
       </div>
-      <label className="flex flex-col gap-1.5 text-[13px] font-semibold" htmlFor={`${idPrefix}-instrucciones`}>
-        Instrucciones
-        <textarea
+      <Field id={`${idPrefix}-instrucciones`} label="Instrucciones">
+        <Textarea
           id={`${idPrefix}-instrucciones`}
-          className="min-h-28 w-full rounded-lg border border-[#738095] px-3 py-2.5 text-sm leading-[22px] font-normal"
           value={draft.instructions}
           onChange={(event) => patch({ instructions: event.target.value })}
         />
-      </label>
-      <fieldset className="flex flex-col gap-2 border-0 p-0">
-        <legend className="text-[13px] font-semibold">Fuentes del cliente</legend>
-        {taskSources.map((source) => (
-          <label key={source.id} className="flex min-h-11 items-center gap-3 rounded-lg border border-[#D5DBE4] px-3 text-sm font-normal">
-            <input
-              type="checkbox"
-              className="size-4 accent-[#26468A]"
-              checked={draft.sourceIds.includes(source.id)}
-              onChange={() => patch({ sourceIds: toggle(draft.sourceIds, source.id) })}
-            />
-            {source.name}
-          </label>
-        ))}
-      </fieldset>
+      </Field>
+      <EntityLinkPicker
+        label="Fuentes del cliente"
+        options={taskSources.map((source) => ({
+          id: source.id,
+          title: source.name,
+        }))}
+        selectedIds={draft.sourceIds}
+        onChange={(sourceIds) => patch({ sourceIds })}
+        searchPlaceholder="Buscar fuente"
+        compact
+        defaultOpen
+      />
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-          Vigencia desde
-          <input
+        <Field id={`${idPrefix}-desde`} label="Vigencia desde">
+          <Input
+            id={`${idPrefix}-desde`}
             type="date"
-            className={`${inputClass} font-[JetBrains_Mono,Menlo,Consolas,monospace]`}
             value={draft.from}
             onChange={(event) => patch({ from: event.target.value })}
           />
-        </label>
-        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-          Vigencia hasta
-          <input
+        </Field>
+        <Field id={`${idPrefix}-hasta`} label="Vigencia hasta">
+          <Input
+            id={`${idPrefix}-hasta`}
             type="date"
-            className={`${inputClass} font-[JetBrains_Mono,Menlo,Consolas,monospace]`}
             value={draft.to}
             onChange={(event) => patch({ to: event.target.value })}
           />
-        </label>
+        </Field>
       </div>
-      <fieldset className="flex flex-col gap-2 border-0 p-0">
-        <legend className="text-[13px] font-semibold">Destinatarios del cliente</legend>
-        {taskRecipients.map((person) => (
-          <label key={person.id} className="flex min-h-11 items-center gap-3 rounded-lg border border-[#D5DBE4] px-3 text-sm font-normal">
-            <input
-              type="checkbox"
-              className="size-4 accent-[#26468A]"
-              checked={draft.recipientIds.includes(person.id)}
-              onChange={() =>
-                patch({ recipientIds: toggle(draft.recipientIds, person.id) })
-              }
-            />
-            <span>
-              {person.name}
-              <span className="text-[#596679]"> · {person.role}</span>
-            </span>
-          </label>
-        ))}
-      </fieldset>
-      <section className="flex flex-col gap-3 rounded-xl border border-[#D5DBE4] bg-[#F5F7F9] p-4" aria-label="Horario de búsqueda">
-        <p className="m-0 text-[13px] font-semibold">Horario de búsqueda</p>
-        <p className="m-0 text-sm text-[#434E5F]">
-          Es el horario del agente para {exampleSearch.client}. No se edita en cada tarea.
+      <EntityLinkPicker
+        label="Destinatarios del cliente"
+        options={taskRecipients.map((person) => ({
+          id: person.id,
+          title: person.name,
+          subtitle: person.role,
+        }))}
+        selectedIds={draft.recipientIds}
+        onChange={(recipientIds) => patch({ recipientIds })}
+        searchPlaceholder="Buscar destinatario"
+        compact
+        defaultOpen
+      />
+      <div className="space-y-2" aria-label="Horario de búsqueda">
+        <Label>Horario de búsqueda</Label>
+        <p className="text-xs text-norma-subtle">
+          Es el horario del agente para {exampleSearch.client}. No se edita en
+          cada tarea.
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {exampleSearch.days.map((day) => (
-            <span
-              key={day.name}
-              className={`inline-flex size-11 items-center justify-center rounded-lg text-sm font-semibold ${day.on ? 'bg-[#26468A] text-white' : 'border border-[#738095] bg-white text-[#434E5F]'}`}
-            >
+            <Badge key={day.name} variant={day.on ? 'accent' : 'inactive'}>
               <span className="sr-only">{day.name}</span>
               <span aria-hidden>{day.label}</span>
-            </span>
+            </Badge>
           ))}
+          <Badge variant="inactive">Hora {exampleSearch.hour}</Badge>
         </div>
-        <p className="m-0 font-[JetBrains_Mono,Menlo,Consolas,monospace] text-sm">
-          Hora {exampleSearch.hour}
-        </p>
-      </section>
+      </div>
     </div>
   )
 }
