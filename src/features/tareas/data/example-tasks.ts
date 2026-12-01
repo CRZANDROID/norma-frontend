@@ -1,10 +1,16 @@
 export type TaskStatus = 'curso' | 'listo'
 
+export type ExampleFinding = {
+  title: string
+  detail: string
+}
+
 export type ExampleTask = {
   theme: string
   client: string
   instructions: string
   status: TaskStatus
+  findings: ExampleFinding[]
 }
 
 export const exampleTasks: ExampleTask[] = [
@@ -14,6 +20,16 @@ export const exampleTasks: ExampleTask[] = [
     instructions:
       'Vigilar cambios de etiquetado frontal en bebidas: normas, iniciativas y comunicados que obliguen a declarar azúcares o advertencias.',
     status: 'curso',
+    findings: [
+      {
+        title: 'Advertencia de azúcares en la cara principal',
+        detail: 'El Diario Oficial publica el acuerdo que exige el sello en bebidas con azúcares añadidos.',
+      },
+      {
+        title: 'Iniciativa para ampliar el sello',
+        detail: 'La Gaceta trae una propuesta que agranda el espacio del etiquetado frontal.',
+      },
+    ],
   },
   {
     theme: 'impuestos',
@@ -21,6 +37,12 @@ export const exampleTasks: ExampleTask[] = [
     instructions:
       'Vigilar cambios de impuestos a bebidas saborizadas en el paquete económico y en las iniciativas que los modifiquen.',
     status: 'listo',
+    findings: [
+      {
+        title: 'Cuota del IEPS a bebidas saborizadas',
+        detail: 'El paquete económico propone ajustar la cuota por litro.',
+      },
+    ],
   },
 ]
 

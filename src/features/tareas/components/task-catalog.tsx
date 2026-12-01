@@ -1,0 +1,138 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import {
+  exampleTasks,
+  taskStatusLabel,
+  type TaskStatus,
+} from '@/features/tareas/data/example-tasks'
+import { MenuIcon } from '@/features/shell'
+
+const statusClass: Record<TaskStatus, string> = {
+  curso: 'bg-[#FFE3ED] text-[#911152]',
+  listo: 'bg-[#E0F2E7] text-[#005F38]',
+}
+
+export function TaskCatalog() {
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<'todos' | TaskStatus>('todos')
+  const needle = query.trim().toLowerCase()
+  const visible = exampleTasks.filter((task) => {
+    if (filter !== 'todos' && task.status !== filter) return false
+    if (!needle) return true
+    return `${task.client} ${task.theme}`.toLowerCase().includes(needle)
+  })
+  const count = (status: TaskStatus) =>
+    exampleTasks.filter((task) => task.status === status).length
+
+  return (
+    <>
+      <div className="grid gap-4 sm:grid-cols-2" role="group" aria-label="Filtrar por estado">
+        {(
+          [
+            ['curso', 'En curso', '#B4286A'],
+            ['listo', 'Listo', '#0E794C'],
+          ] as const
+        ).map(([key, label, color]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={filter === key}
+            className={`flex flex-col gap-0.5 rounded-xl border bg-white px-5 py-4 text-left ${filter === key ? 'border-[#26468A] shadow-[inset_0_0_0_1px_#26468A]' : 'border-[#D5DBE4] hover:border-[#738095]'}`}
+            onClick={() => setFilter((current) => (current === key ? 'todos' : key))}
+          >
+            <span className="inline-flex items-center gap-2 text-[13px] text-[#596679]">
+              <span className="size-2 rotate-45" style={{ background: color }} />
+              {label}
+            </span>
+            <b className="font-[Montserrat,Arial,sans-serif] text-[30px] leading-[38px]">
+              {count(key)}
+            </b>
+          </button>
+        ))}
+      </div>
+
+      <section
+        aria-label="Catálogo de tareas"
+        className="overflow-hidden rounded-2xl border border-[#D5DBE4] bg-white"
+      >
+        <div className="flex flex-wrap items-center gap-3 border-b border-[#D5DBE4] px-5 py-4">
+          <div className="relative min-w-[220px] flex-1">
+            <span className="pointer-events-none absolute top-2.5 left-3 text-[#596679]">
+              <MenuIcon name="search" size={18} strokeWidth={1.75} />
+            </span>
+            <label htmlFor="buscar-tareas" className="sr-only">
+              Buscar tareas
+            </label>
+            <input
+              id="buscar-tareas"
+              className="h-10 w-full rounded-lg border border-[#738095] bg-white pr-3 pl-10 text-sm outline-none placeholder:text-[#738095] focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]"
+              value={query}
+              placeholder="Buscar por cliente o tema"
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </div>
+        </div>
+        <div className="overflow-auto">
+          <table className="w-full min-w-[720px] border-separate border-spacing-0 text-sm">
+            <caption className="sr-only">Tareas</caption>
+            <thead>
+              <tr className="bg-[#F5F7F9] text-left text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
+                <th className="h-11 w-12 px-3 text-center">#</th>
+                <th className="h-11 px-3">Cliente</th>
+                <th className="h-11 px-3">Tema</th>
+                <th className="h-11 px-3">Estado</th>
+                <th className="h-11 px-3 text-center">Opciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.length ? (
+                visible.map((task, index) => (
+                  <tr key={task.theme} className="hover:bg-[#F2F7FF]">
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 text-center font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#596679]">
+                      {index + 1}
+                    </td>
+                    <td className="border-b border-[#EAEDF2] px-3 py-3">{task.client}</td>
+                    <td className="border-b border-[#EAEDF2] px-3 py-3">
+                      <Link
+                        to={`/tareas/${task.theme}`}
+                        className="font-semibold text-[#142744] underline decoration-[#B4BECE] underline-offset-3 hover:text-[#26468A]"
+                      >
+                        {task.theme}
+                      </Link>
+                    </td>
+                    <td className="border-b border-[#EAEDF2] px-3 py-3">
+                      <span
+                        className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-semibold ${statusClass[task.status]}`}
+                      >
+                        {taskStatusLabel(task.status)}
+                      </span>
+                    </td>
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 text-center">
+                      <Link
+                        to={`/tareas/${task.theme}`}
+                        className="inline-flex size-9 items-center justify-center rounded-lg text-[#26468A] hover:bg-[#E3EDFF]"
+                        aria-label={`Abrir la tarea ${task.theme}`}
+                        title="Abrir tarea"
+                      >
+                        <MenuIcon name="edit" size={18} strokeWidth={1.75} />
+                      </Link>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={5} className="px-8 py-8 text-center font-semibold">
+                    No hay tareas con estos filtros.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="border-t border-[#D5DBE4] bg-[#F5F7F9] px-5 py-3 text-[13px] text-[#596679]">
+          Mostrando {visible.length} de {exampleTasks.length} tareas
+        </div>
+      </section>
+    </>
+  )
+}

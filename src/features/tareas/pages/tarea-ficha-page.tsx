@@ -86,6 +86,35 @@ export function TareaFichaPage() {
                 </button>
               </div>
             </section>
+            <section className="flex flex-col gap-3" aria-labelledby="tarea-hallazgos">
+              <h2
+                id="tarea-hallazgos"
+                className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold"
+              >
+                Hallazgos
+              </h2>
+              <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                {task.findings.map((finding) => (
+                  <li
+                    key={finding.title}
+                    className="rounded-xl border border-[#D5DBE4] bg-white px-4 py-3"
+                  >
+                    <p className="m-0 font-semibold">{finding.title}</p>
+                    <p className="mt-1 text-sm leading-[22px] text-[#434E5F]">
+                      {finding.detail}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <div>
+              <button
+                type="button"
+                className="inline-flex h-10 cursor-pointer items-center rounded-lg border-0 bg-[#26468A] px-4 text-sm font-semibold text-white hover:bg-[#18336D]"
+              >
+                Generar PDF
+              </button>
+            </div>
           </>
         )}
       </main>
