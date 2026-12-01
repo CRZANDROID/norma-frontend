@@ -82,6 +82,27 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
           onChange={(event) => patch({ objective: event.target.value })}
         />
       </label>
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-sm leading-[22px] text-[#434E5F]">
+          Las palabras y los temas se arman a partir de ese texto. La persona los confirma.
+        </p>
+        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
+          Palabras confirmadas
+          <input
+            className={inputClass}
+            value={draft.words}
+            onChange={(event) => patch({ words: event.target.value })}
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
+          Temas confirmados
+          <input
+            className={inputClass}
+            value={draft.topics}
+            onChange={(event) => patch({ topics: event.target.value })}
+          />
+        </label>
+      </div>
       <label className="flex flex-col gap-1.5 text-[13px] font-semibold" htmlFor={`${idPrefix}-instrucciones`}>
         Instrucciones
         <textarea
@@ -125,22 +146,6 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
           />
         </label>
       </div>
-      <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-        Palabras confirmadas
-        <input
-          className={inputClass}
-          value={draft.words}
-          onChange={(event) => patch({ words: event.target.value })}
-        />
-      </label>
-      <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
-        Temas confirmados
-        <input
-          className={inputClass}
-          value={draft.topics}
-          onChange={(event) => patch({ topics: event.target.value })}
-        />
-      </label>
       <fieldset className="flex flex-col gap-2 border-0 p-0">
         <legend className="text-[13px] font-semibold">Destinatarios del cliente</legend>
         {taskRecipients.map((person) => (
