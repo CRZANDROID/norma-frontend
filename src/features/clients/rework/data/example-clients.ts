@@ -11,6 +11,8 @@ export type ExampleClient = {
   key: string
   name: string
   slug: string
+  email: string
+  phone: string
   giro: string
   legalName: string
   rfc: string
@@ -21,7 +23,6 @@ export type ExampleClient = {
   contacts: ExampleContact[]
   automatic: boolean
   sourceIds: string[]
-  encargos: string[]
 }
 
 export const exampleSources = [
@@ -45,6 +46,8 @@ const seed: ExampleClient[] = [
     key: 'coca',
     name: 'Coca-Cola México',
     slug: 'coca-cola-mexico',
+    email: 'mtrevino@cliente-ejemplo.mx',
+    phone: '+52 81 8151 1400',
     giro: 'Bebidas no alcohólicas. Cobertura federal y 32 estados.',
     legalName: 'Coca-Cola México, S. de R.L. de C.V. (ejemplo)',
     rfc: 'CCM000101AB1',
@@ -69,16 +72,13 @@ const seed: ExampleClient[] = [
     ],
     automatic: false,
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
-    encargos: [
-      'Etiquetado y bebidas azucaradas',
-      'Impuestos IEPS, Paquete Económico 2027',
-      'Venta en escuelas',
-    ],
   },
   {
     key: 'meli',
     name: 'Mercado Libre',
     slug: 'mercado-libre',
+    email: 'dortega@cliente-ejemplo.mx',
+    phone: '+52 55 4737 2900',
     giro: 'Comercio electrónico. Venta de productos de salud y cuidado personal.',
     legalName: 'Mercado Libre México, S. de R.L. de C.V. (ejemplo)',
     rfc: 'MLM000101CD2',
@@ -96,15 +96,13 @@ const seed: ExampleClient[] = [
     ],
     automatic: false,
     sourceIds: ['dof', 'cofepris'],
-    encargos: [
-      'Venta en línea de medicamentos',
-      'Publicidad de productos de salud',
-    ],
   },
   {
     key: 'gnc',
     name: 'GNC',
     slug: 'gnc',
+    email: 'pherrera@cliente-ejemplo.mx',
+    phone: '+52 55 5093 1100',
     giro: 'Suplementos alimenticios y productos de nutrición.',
     legalName: 'GNC México, S.A. de C.V. (ejemplo)',
     rfc: 'GME000101EF3',
@@ -122,10 +120,6 @@ const seed: ExampleClient[] = [
     ],
     automatic: false,
     sourceIds: ['dof', 'cofepris'],
-    encargos: [
-      'Suplementos alimenticios, COFEPRIS',
-      'Etiquetado de suplementos NOM-051',
-    ],
   },
 ]
 
@@ -133,7 +127,6 @@ function copyClient(client: ExampleClient): ExampleClient {
   return {
     ...client,
     sourceIds: [...client.sourceIds],
-    encargos: [...client.encargos],
     contacts: client.contacts.map((contact) => ({ ...contact })),
   }
 }
@@ -177,6 +170,8 @@ export function blankClient(): ExampleClient {
     key: `c${Date.now()}`,
     name: '',
     slug: '',
+    email: '',
+    phone: '',
     giro: '',
     legalName: '',
     rfc: '',
@@ -187,6 +182,5 @@ export function blankClient(): ExampleClient {
     contacts: [{ name: '', role: '', phone: '', email: '' }],
     automatic: false,
     sourceIds: [],
-    encargos: [],
   }
 }

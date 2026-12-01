@@ -82,6 +82,8 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
       ...form,
       name: form.name.trim(),
       slug: form.slug || slugify(form.name),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
       rfc: form.rfc.trim().toUpperCase(),
       postalCode: form.postalCode.trim(),
     }
@@ -89,7 +91,9 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
     navigate('/clientes')
   }
 
-  const principal = form.contacts[form.principal] ?? form.contacts[0]
+  const linkedSources = exampleSources.filter((source) =>
+    form.sourceIds.includes(source.id),
+  )
 
   return (
     <form
@@ -144,11 +148,23 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
         </label>
         <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
           Correo
-          <input className={`${inputClass} bg-[#F5F7F9]`} value={principal?.email ?? ''} readOnly />
+          <input
+            className={inputClass}
+            type="email"
+            value={form.email}
+            placeholder="contacto@empresa.mx"
+            onChange={(event) => patch({ email: event.target.value })}
+          />
         </label>
         <label className="flex flex-col gap-1.5 text-[13px] font-semibold">
           Teléfono
-          <input className={`${inputClass} bg-[#F5F7F9]`} value={principal?.phone ?? ''} readOnly />
+          <input
+            className={inputClass}
+            type="tel"
+            value={form.phone}
+            placeholder="+52 55 1234 5678"
+            onChange={(event) => patch({ phone: event.target.value })}
+          />
         </label>
         <label className="flex flex-col gap-1.5 text-[13px] font-semibold md:col-span-2">
           Giro
@@ -341,7 +357,17 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
       </section>
 
       <section className="flex flex-col gap-3">
-        <p className="m-0 text-[13px] font-semibold">Fuentes de monitoreo</p>
+        <div>
+          <p className="m-0 text-[13px] font-semibold">Fuentes ligadas</p>
+          <p className="m-0 text-sm text-[#434E5F]">
+            {linkedSources.length === 1
+              ? '1 fuente ligada'
+              : `${linkedSources.length} fuentes ligadas`}
+            {linkedSources.length
+              ? `: ${linkedSources.map((source) => source.name).join(', ')}.`
+              : '.'}
+          </p>
+        </div>
         <div className="grid gap-2 sm:grid-cols-2">
           {exampleSources.map((source) => {
             const checked = form.sourceIds.includes(source.id)
@@ -368,26 +394,6 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
           })}
         </div>
       </section>
-
-      {!creating ? (
-        <section className="flex flex-col gap-2">
-          <p className="m-0 text-[13px] font-semibold">Encargos</p>
-          {form.encargos.length ? (
-            <ul className="m-0 list-none p-0">
-              {form.encargos.map((encargo) => (
-                <li
-                  key={encargo}
-                  className="border-b border-[#EAEDF2] py-2 text-sm text-[#142744]"
-                >
-                  {encargo}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="m-0 text-sm text-[#596679]">Este cliente todavía no tiene encargos.</p>
-          )}
-        </section>
-      ) : null}
     </form>
   )
 }
