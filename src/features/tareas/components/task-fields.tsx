@@ -22,28 +22,29 @@ export type TaskDraft = {
 const inputClass =
   'h-10 w-full rounded-lg border border-[#738095] bg-white px-3 text-sm font-normal text-[#142744] outline-none focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]'
 
-function SuggestionLine({ label, value }: { label: string; value: string }) {
-  const items = value
+function chipsOf(value: string) {
+  return value
     .split(',')
     .map((item) => item.trim())
     .filter(Boolean)
+}
+
+function WordChips({ label, value }: { label: string; value: string }) {
+  const items = chipsOf(value)
 
   return (
-    <p className="m-0 flex flex-wrap items-center gap-1.5 text-xs leading-4 text-[#596679]">
-      <span>{label}</span>
-      {items.length === 0 ? (
-        <span className="text-[#919FB4]">sin sugerencia todavía</span>
-      ) : (
-        items.map((item) => (
-          <span
-            key={item}
-            className="rounded-full bg-[#F5F7F9] px-2 py-0.5 text-xs font-normal text-[#434E5F]"
-          >
-            {item}
-          </span>
-        ))
-      )}
-    </p>
+    <div className="flex flex-col gap-2">
+      <p className="m-0 text-xs leading-4 text-[#596679]">{label}</p>
+      <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+        {items.map((item) => (
+          <li key={item}>
+            <span className="inline-flex h-8 items-center rounded-full bg-[#E3EDFF] px-3 font-[Inter,Arial,sans-serif] text-[13px] leading-5 font-medium whitespace-nowrap text-[#18336D]">
+              {item}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -107,12 +108,10 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
           onChange={(event) => patch({ objective: event.target.value })}
         />
       </label>
-      <div className="flex flex-col gap-2">
-        <p className="m-0 text-xs leading-4 text-[#596679]">
-          Se llenan solas a partir del objetivo. La persona las confirma.
-        </p>
-        <SuggestionLine label="Palabras" value={draft.words} />
-        <SuggestionLine label="Temas" value={draft.topics} />
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-xs leading-4 text-[#596679]">Salen de ese texto.</p>
+        <WordChips label="Palabras" value={draft.words} />
+        <WordChips label="Temas" value={draft.topics} />
       </div>
       <label className="flex flex-col gap-1.5 text-[13px] font-semibold" htmlFor={`${idPrefix}-instrucciones`}>
         Instrucciones
