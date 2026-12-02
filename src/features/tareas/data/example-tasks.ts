@@ -11,8 +11,8 @@ export type ExampleTask = {
   client: string
   pdfTitle: string
   objective: string
-  from: string
-  to: string
+  reportDays: string[]
+  reportHour: string
   words: string[]
   topics: string[]
   sourceIds: string[]
@@ -47,8 +47,8 @@ export const exampleTasks: ExampleTask[] = [
     pdfTitle: 'Riesgo regulatorio · etiquetado frontal',
     objective:
       'Enterarse a tiempo de las normas que obliguen a cambiar el etiquetado de las bebidas.',
-    from: '2026-01-01',
-    to: '2026-12-31',
+    reportDays: ['vie'],
+    reportHour: '18:00',
     words: ['NOM-051', 'sello', 'azúcares'],
     topics: ['etiquetado', 'bebidas'],
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
@@ -72,8 +72,8 @@ export const exampleTasks: ExampleTask[] = [
     pdfTitle: 'Riesgo regulatorio · impuestos a bebidas',
     objective:
       'Saber si cambia la cuota o la base del impuesto a las bebidas saborizadas.',
-    from: '2026-09-01',
-    to: '2026-12-15',
+    reportDays: ['lun', 'jue'],
+    reportHour: '09:00',
     words: ['IEPS', 'cuota', 'litro'],
     topics: ['impuestos', 'bebidas saborizadas'],
     sourceIds: [...allTaskSourceIds],

@@ -5,6 +5,7 @@ import {
   taskSources,
 } from '@/features/tareas/data/example-tasks'
 import { Badge } from '@/shared/ui/badge'
+import { Button } from '@/shared/ui/button'
 import { EntityLinkPicker } from '@/shared/ui/entity-link-picker'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
@@ -16,8 +17,8 @@ export type TaskDraft = {
   theme: string
   pdfTitle: string
   objective: string
-  from: string
-  to: string
+  reportDays: string[]
+  reportHour: string
   words: string
   topics: string
   sourceIds: string[]
@@ -69,6 +70,25 @@ function SuggestionChips({
       </div>
     </div>
   )
+}
+
+const reportWeek = [
+  { id: 'lun', label: 'Lun' },
+  { id: 'mar', label: 'Mar' },
+  { id: 'mie', label: 'Mié' },
+  { id: 'jue', label: 'Jue' },
+  { id: 'vie', label: 'Vie' },
+  { id: 'sab', label: 'Sáb' },
+  { id: 'dom', label: 'Dom' },
+]
+
+function searchScheduleText() {
+  const names = exampleSearch.days.filter((day) => day.on).map((day) => day.name)
+  const when =
+    names.length <= 1
+      ? (names[0] ?? '')
+      : `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`
+  return `${when} a las ${exampleSearch.hour}`
 }
 
 type TaskFieldsProps = {
@@ -139,21 +159,48 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
         compact
         defaultOpen
       />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Field id={`${idPrefix}-desde`} label="Vigencia desde">
+      <div className="space-y-2" aria-label="Horario de búsqueda">
+        <Label>Horario de búsqueda</Label>
+        <p className="text-sm text-norma-fg">
+          Es el horario de búsqueda de {exampleSearch.client}: {searchScheduleText()}.
+          Lo comparten sus tareas y no se edita en la tarea.
+        </p>
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor={`${idPrefix}-corte`}>Pre-reporte</Label>
+        <p className="text-xs text-norma-subtle">
+          Días y hora en que se arma. Junta los hallazgos de las rondas hasta ese
+          corte. No genera el PDF ni envía nada.
+        </p>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Días del pre-reporte">
+          {reportWeek.map((day) => {
+            const on = draft.reportDays.includes(day.id)
+            return (
+              <Button
+                key={day.id}
+                type="button"
+                size="sm"
+                variant={on ? 'default' : 'outline'}
+                aria-pressed={on}
+                onClick={() =>
+                  patch({
+                    reportDays: on
+                      ? draft.reportDays.filter((item) => item !== day.id)
+                      : [...draft.reportDays, day.id],
+                  })
+                }
+              >
+                {day.label}
+              </Button>
+            )
+          })}
+        </div>
+        <Field id={`${idPrefix}-corte`} label="Hora del pre-reporte">
           <Input
-            id={`${idPrefix}-desde`}
-            type="date"
-            value={draft.from}
-            onChange={(event) => patch({ from: event.target.value })}
-          />
-        </Field>
-        <Field id={`${idPrefix}-hasta`} label="Vigencia hasta">
-          <Input
-            id={`${idPrefix}-hasta`}
-            type="date"
-            value={draft.to}
-            onChange={(event) => patch({ to: event.target.value })}
+            id={`${idPrefix}-corte`}
+            type="time"
+            value={draft.reportHour}
+            onChange={(event) => patch({ reportHour: event.target.value })}
           />
         </Field>
       </div>
@@ -170,22 +217,6 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
         compact
         defaultOpen
       />
-      <div className="space-y-2" aria-label="Horario de búsqueda">
-        <Label>Horario de búsqueda</Label>
-        <p className="text-xs text-norma-subtle">
-          Es el horario del agente para {exampleSearch.client}. No se edita en
-          cada tarea.
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {exampleSearch.days.map((day) => (
-            <Badge key={day.name} variant={day.on ? 'accent' : 'inactive'}>
-              <span className="sr-only">{day.name}</span>
-              <span aria-hidden>{day.label}</span>
-            </Badge>
-          ))}
-          <Badge variant="inactive">Hora {exampleSearch.hour}</Badge>
-        </div>
-      </div>
     </div>
   )
 }
