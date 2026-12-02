@@ -1,3 +1,5 @@
+import { getClients } from '@/features/clients/rework/data/example-clients'
+
 export type TaskStatus = 'curso' | 'listo'
 
 export type ExampleFinding = {
@@ -52,8 +54,18 @@ export const taskClients = [
   },
 ]
 
+const searchWeekIds = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab', 'dom']
+
 export function taskClientByName(name: string) {
-  return taskClients.find((client) => client.name === name) ?? taskClients[0]
+  const fallback = taskClients.find((client) => client.name === name) ?? taskClients[0]
+  const saved = getClients().find((client) => client.name === name)
+  if (!saved) return fallback
+  return {
+    name: saved.name,
+    sourceIds: saved.sourceIds.length ? saved.sourceIds : fallback.sourceIds,
+    days: searchWeekIds.map((id) => (saved.searchDays ?? []).includes(id)),
+    hour: saved.searchHour || fallback.hour,
+  }
 }
 
 export const taskRecipients = [

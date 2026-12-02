@@ -7,6 +7,8 @@ import {
   type ExampleClient,
   type ExampleContact,
 } from '@/features/clients/rework/data/example-clients'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
 
 type ClientFichaFormProps = {
   client: ExampleClient | null
@@ -20,6 +22,16 @@ type FieldError =
   | 'contactos'
   | 'incompleto'
   | null
+
+const searchWeek = [
+  { id: 'lun', label: 'Lun' },
+  { id: 'mar', label: 'Mar' },
+  { id: 'mie', label: 'Mié' },
+  { id: 'jue', label: 'Jue' },
+  { id: 'vie', label: 'Vie' },
+  { id: 'sab', label: 'Sáb' },
+  { id: 'dom', label: 'Dom' },
+]
 
 const inputClass =
   'h-10 w-full rounded-lg border border-[#738095] bg-white px-3 text-sm text-[#142744] outline-none placeholder:text-[#738095] focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]'
@@ -393,6 +405,46 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
             )
           })}
         </div>
+      </section>
+
+      <section className="flex flex-col gap-3 rounded-2xl border border-[#D5DBE4] bg-white p-6">
+        <p className="m-0 text-[13px] font-semibold">Horario de rastreo</p>
+        <p className="m-0 text-xs text-[#596679]">
+          Días y hora en que se recorren las fuentes de este cliente.
+        </p>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Días de rastreo">
+          {searchWeek.map((day) => {
+            const days = form.searchDays ?? []
+            const on = days.includes(day.id)
+            return (
+              <Button
+                key={day.id}
+                type="button"
+                size="sm"
+                variant={on ? 'default' : 'outline'}
+                aria-pressed={on}
+                onClick={() =>
+                  patch({
+                    searchDays: on
+                      ? days.filter((item) => item !== day.id)
+                      : [...days, day.id],
+                  })
+                }
+              >
+                {day.label}
+              </Button>
+            )
+          })}
+        </div>
+        <label className="flex max-w-xs flex-col gap-1.5 text-[13px] font-semibold" htmlFor="cliente-rastreo">
+          Hora de rastreo
+          <Input
+            id="cliente-rastreo"
+            type="time"
+            value={form.searchHour}
+            onChange={(event) => patch({ searchHour: event.target.value })}
+          />
+        </label>
       </section>
     </form>
   )

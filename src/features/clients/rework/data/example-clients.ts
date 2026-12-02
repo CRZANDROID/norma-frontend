@@ -25,6 +25,8 @@ export type ExampleClient = {
   automatic: boolean
   sourceIds: string[]
   tasks: string[]
+  searchDays: string[]
+  searchHour: string
 }
 
 export type ExampleClientLog = {
@@ -109,6 +111,8 @@ const seed: ExampleClient[] = [
     automatic: false,
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
     tasks: ['etiquetado', 'impuestos', 'publicidad'],
+    searchDays: ['lun', 'mie', 'vie'],
+    searchHour: '10:00',
   },
   {
     key: 'meli',
@@ -135,6 +139,8 @@ const seed: ExampleClient[] = [
     automatic: false,
     sourceIds: ['dof', 'cofepris'],
     tasks: ['comercio electrónico', 'publicidad'],
+    searchDays: ['lun', 'mar', 'mie', 'jue', 'vie'],
+    searchHour: '07:00',
   },
   {
     key: 'gnc',
@@ -161,6 +167,8 @@ const seed: ExampleClient[] = [
     automatic: false,
     sourceIds: ['dof', 'cofepris'],
     tasks: ['etiquetado', 'suplementos'],
+    searchDays: ['mar', 'jue'],
+    searchHour: '08:00',
   },
 ]
 
@@ -169,6 +177,7 @@ function copyClient(client: ExampleClient): ExampleClient {
     ...client,
     sourceIds: [...client.sourceIds],
     tasks: [...client.tasks],
+    searchDays: [...(client.searchDays ?? [])],
     contacts: client.contacts.map((contact) => ({ ...contact })),
   }
 }
@@ -226,5 +235,7 @@ export function blankClient(): ExampleClient {
     automatic: false,
     sourceIds: [],
     tasks: [],
+    searchDays: [],
+    searchHour: '',
   }
 }
