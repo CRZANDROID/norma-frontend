@@ -82,15 +82,6 @@ const reportWeek = [
   { id: 'dom', label: 'Dom' },
 ]
 
-function searchScheduleText() {
-  const names = exampleSearch.days.filter((day) => day.on).map((day) => day.name)
-  const when =
-    names.length <= 1
-      ? (names[0] ?? '')
-      : `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`
-  return `${when} a las ${exampleSearch.hour}`
-}
-
 type TaskFieldsProps = {
   draft: TaskDraft
   onChange: (next: TaskDraft) => void
@@ -98,6 +89,8 @@ type TaskFieldsProps = {
 }
 
 export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
+  const reportDays = draft.reportDays ?? []
+
   function patch(partial: Partial<TaskDraft>) {
     onChange({ ...draft, ...partial })
   }
@@ -153,18 +146,43 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
           id: source.id,
           title: source.name,
         }))}
-        selectedIds={draft.sourceIds}
+        selectedIds={draft.sourceIds ?? []}
         onChange={(sourceIds) => patch({ sourceIds })}
         searchPlaceholder="Buscar fuente"
         compact
         defaultOpen
       />
-      <div className="space-y-2" aria-label="Horario de búsqueda">
-        <Label>Horario de búsqueda</Label>
-        <p className="text-sm text-norma-fg">
-          Es el horario de búsqueda de {exampleSearch.client}: {searchScheduleText()}.
-          Lo comparten sus tareas y no se edita en la tarea.
+      <div className="space-y-2">
+        <Label htmlFor={`${idPrefix}-busqueda`}>Horario de búsqueda</Label>
+        <p className="text-xs text-norma-subtle">
+          De {exampleSearch.client}. Lo comparten sus tareas y no se edita en la tarea.
         </p>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Días de búsqueda">
+          {reportWeek.map((day, index) => {
+            const on = exampleSearch.days[index]?.on ?? false
+            return (
+              <Button
+                key={day.id}
+                type="button"
+                size="sm"
+                variant={on ? 'default' : 'outline'}
+                aria-pressed={on}
+                disabled
+              >
+                {day.label}
+              </Button>
+            )
+          })}
+        </div>
+        <Field id={`${idPrefix}-busqueda`} label="Hora de búsqueda">
+          <Input
+            id={`${idPrefix}-busqueda`}
+            type="time"
+            value={exampleSearch.hour}
+            disabled
+            readOnly
+          />
+        </Field>
       </div>
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-corte`}>Pre-reporte</Label>
@@ -174,7 +192,7 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
         </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Días del pre-reporte">
           {reportWeek.map((day) => {
-            const on = draft.reportDays.includes(day.id)
+            const on = reportDays.includes(day.id)
             return (
               <Button
                 key={day.id}
@@ -185,8 +203,8 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
                 onClick={() =>
                   patch({
                     reportDays: on
-                      ? draft.reportDays.filter((item) => item !== day.id)
-                      : [...draft.reportDays, day.id],
+                      ? reportDays.filter((item) => item !== day.id)
+                      : [...reportDays, day.id],
                   })
                 }
               >
@@ -211,7 +229,7 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
           title: person.name,
           subtitle: person.role,
         }))}
-        selectedIds={draft.recipientIds}
+        selectedIds={draft.recipientIds ?? []}
         onChange={(recipientIds) => patch({ recipientIds })}
         searchPlaceholder="Buscar destinatario"
         compact
