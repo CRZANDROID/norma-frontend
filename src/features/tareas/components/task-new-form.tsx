@@ -3,7 +3,7 @@ import {
   TaskFields,
   type TaskDraft,
 } from '@/features/tareas/components/task-fields'
-import { allTaskSourceIds } from '@/features/tareas/data/example-tasks'
+import { taskClients } from '@/features/tareas/data/example-tasks'
 import { Button } from '@/shared/ui/button'
 import { Modal } from '@/shared/ui/modal'
 
@@ -13,7 +13,7 @@ type TaskNewFormProps = {
 
 const emptyDraft: TaskDraft = {
   name: '',
-  client: 'Coca-Cola México',
+  client: taskClients[0].name,
   theme: '',
   pdfTitle: '',
   objective: '',
@@ -21,7 +21,7 @@ const emptyDraft: TaskDraft = {
   reportHour: '18:00',
   words: '',
   topics: '',
-  sourceIds: [...allTaskSourceIds],
+  sourceIds: [...taskClients[0].sourceIds],
   recipientIds: [],
 }
 

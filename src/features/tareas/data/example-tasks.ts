@@ -30,6 +30,32 @@ export const taskSources = [
 
 export const allTaskSourceIds = taskSources.map((source) => source.id)
 
+/** Fuentes y horario de búsqueda de cada cliente de ejemplo. El horario no se edita en la tarea. */
+export const taskClients = [
+  {
+    name: 'Coca-Cola México',
+    sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
+    days: [true, false, true, false, true, false, false],
+    hour: '10:00',
+  },
+  {
+    name: 'Mercado Libre',
+    sourceIds: ['dof', 'cofepris'],
+    days: [true, true, true, true, true, false, false],
+    hour: '07:00',
+  },
+  {
+    name: 'GNC',
+    sourceIds: ['dof', 'cofepris'],
+    days: [false, true, false, true, false, false, false],
+    hour: '08:00',
+  },
+]
+
+export function taskClientByName(name: string) {
+  return taskClients.find((client) => client.name === name) ?? taskClients[0]
+}
+
 export const taskRecipients = [
   {
     id: 'mariana',

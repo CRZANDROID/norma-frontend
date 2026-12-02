@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import {
-  exampleSearch,
+  taskClientByName,
+  taskClients,
   taskRecipients,
   taskSources,
 } from '@/features/tareas/data/example-tasks'
@@ -9,6 +10,7 @@ import { Button } from '@/shared/ui/button'
 import { EntityLinkPicker } from '@/shared/ui/entity-link-picker'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
+import { Select } from '@/shared/ui/select'
 import { Textarea } from '@/shared/ui/textarea'
 
 export type TaskDraft = {
@@ -86,13 +88,28 @@ type TaskFieldsProps = {
   draft: TaskDraft
   onChange: (next: TaskDraft) => void
   idPrefix: string
+  clientLocked?: boolean
 }
 
-export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
+export function TaskFields({
+  draft,
+  onChange,
+  idPrefix,
+  clientLocked = false,
+}: TaskFieldsProps) {
   const reportDays = draft.reportDays ?? []
+  const clientRecord = taskClientByName(draft.client)
+  const clientSources = taskSources.filter((source) =>
+    clientRecord.sourceIds.includes(source.id),
+  )
 
   function patch(partial: Partial<TaskDraft>) {
     onChange({ ...draft, ...partial })
+  }
+
+  function chooseClient(name: string) {
+    const next = taskClientByName(name)
+    patch({ client: next.name, sourceIds: [...next.sourceIds] })
   }
 
   return (
@@ -106,10 +123,15 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field id={`${idPrefix}-cliente`} label="Cliente">
-          <Input
+          <Select
             id={`${idPrefix}-cliente`}
             value={draft.client}
-            onChange={(event) => patch({ client: event.target.value })}
+            disabled={clientLocked}
+            options={taskClients.map((item) => ({
+              value: item.name,
+              label: item.name,
+            }))}
+            onValueChange={chooseClient}
           />
         </Field>
         <Field id={`${idPrefix}-tema`} label="Tema">
@@ -142,7 +164,7 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
       </div>
       <EntityLinkPicker
         label="Fuentes del cliente"
-        options={taskSources.map((source) => ({
+        options={clientSources.map((source) => ({
           id: source.id,
           title: source.name,
         }))}
@@ -155,11 +177,11 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-busqueda`}>Horario de búsqueda</Label>
         <p className="text-xs text-norma-subtle">
-          De {exampleSearch.client}. Lo comparten sus tareas y no se edita en la tarea.
+          De {clientRecord.name}. Lo comparten sus tareas y no se edita en la tarea.
         </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Días de búsqueda">
           {reportWeek.map((day, index) => {
-            const on = exampleSearch.days[index]?.on ?? false
+            const on = clientRecord.days[index] ?? false
             return (
               <Button
                 key={day.id}
@@ -178,7 +200,7 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
           <Input
             id={`${idPrefix}-busqueda`}
             type="time"
-            value={exampleSearch.hour}
+            value={clientRecord.hour}
             disabled
             readOnly
           />

@@ -80,6 +80,7 @@ export function TareaFichaPage() {
                     draft={draft}
                     onChange={setDraft}
                     idPrefix={task.theme}
+                    clientLocked
                   />
                   {draft.sourceIds.length > 0 ? null : (
                     <p className="text-xs text-norma-subtle">
