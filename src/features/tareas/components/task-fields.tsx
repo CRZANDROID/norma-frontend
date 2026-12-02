@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react'
 import {
+  updateClientSearch,
+  useExampleClients,
+} from '@/features/clients/rework/data/example-clients'
+import {
   taskClientByName,
   taskClients,
   taskRecipients,
@@ -97,7 +101,15 @@ export function TaskFields({
   clientLocked = false,
 }: TaskFieldsProps) {
   const reportDays = draft.reportDays ?? []
+  useExampleClients()
   const clientRecord = taskClientByName(draft.client)
+  const searchDayIds = reportWeek
+    .filter((_, index) => clientRecord.days[index])
+    .map((day) => day.id)
+
+  function setClientSearch(partial: { searchDays?: string[]; searchHour?: string }) {
+    updateClientSearch(clientRecord.name, partial)
+  }
   const clientSources = taskSources.filter((source) =>
     clientRecord.sourceIds.includes(source.id),
   )
@@ -167,7 +179,7 @@ export function TaskFields({
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-busqueda`}>Horario de búsqueda</Label>
         <p className="text-xs text-norma-subtle">
-          De {clientRecord.name}. Lo comparten sus tareas y no se edita en la tarea.
+          Este horario es del cliente y el cambio vale para todas sus tareas.
         </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Días de búsqueda">
           {reportWeek.map((day, index) => {
@@ -179,7 +191,13 @@ export function TaskFields({
                 size="sm"
                 variant={on ? 'default' : 'outline'}
                 aria-pressed={on}
-                disabled
+                onClick={() =>
+                  setClientSearch({
+                    searchDays: on
+                      ? searchDayIds.filter((item) => item !== day.id)
+                      : [...searchDayIds, day.id],
+                  })
+                }
               >
                 {day.label}
               </Button>
@@ -191,15 +209,14 @@ export function TaskFields({
             id={`${idPrefix}-busqueda`}
             type="time"
             value={clientRecord.hour}
-            disabled
-            readOnly
+            onChange={(event) => setClientSearch({ searchHour: event.target.value })}
           />
         </Field>
       </div>
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-corte`}>Pre-reporte</Label>
         <p className="text-xs text-norma-subtle">
-          Días y hora en que se arma. Junta los hallazgos de las rondas hasta ese
+          Es solo de esta tarea. Junta los hallazgos de las rondas hasta ese
           corte. No genera el PDF ni envía nada.
         </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Días del pre-reporte">

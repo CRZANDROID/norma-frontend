@@ -206,6 +206,15 @@ export function getExampleClient(key: string) {
   return clients.find((client) => client.key === key)
 }
 
+export function updateClientSearch(
+  name: string,
+  partial: { searchDays?: string[]; searchHour?: string },
+) {
+  const current = clients.find((client) => client.name === name)
+  if (!current) return
+  saveExampleClient({ ...current, ...partial })
+}
+
 export function saveExampleClient(client: ExampleClient) {
   const next = copyClient(client)
   const index = clients.findIndex((item) => item.key === next.key)
