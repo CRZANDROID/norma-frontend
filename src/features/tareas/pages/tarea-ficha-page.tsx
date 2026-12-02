@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { TaskSearch } from '@/features/tareas/components/task-search'
 import {
@@ -11,6 +11,7 @@ import {
 } from '@/features/tareas/data/example-tasks'
 import { exampleSession } from '@/features/inicio'
 import { ProposalShell } from '@/features/shell'
+import { Button } from '@/shared/ui/button'
 import { useAuthStore } from '@/store/auth-store'
 
 export function TareaFichaPage() {
@@ -69,11 +70,31 @@ export function TareaFichaPage() {
             </div>
             {draft ? (
               <section className="rounded-2xl border border-[#D5DBE4] bg-white p-6">
-                <TaskFields
-                  draft={draft}
-                  onChange={setDraft}
-                  idPrefix={task.theme}
-                />
+                <form
+                  className="flex flex-col gap-4"
+                  onSubmit={(event: FormEvent) => {
+                    event.preventDefault()
+                  }}
+                >
+                  <TaskFields
+                    draft={draft}
+                    onChange={setDraft}
+                    idPrefix={task.theme}
+                  />
+                  {draft.sourceIds.length > 0 ? null : (
+                    <p className="text-xs text-norma-subtle">
+                      Marca al menos una fuente para guardar.
+                    </p>
+                  )}
+                  <div className="flex justify-end">
+                    <Button
+                      type="submit"
+                      disabled={draft.sourceIds.length === 0}
+                    >
+                      Guardar
+                    </Button>
+                  </div>
+                </form>
                 <p className="mt-3 text-xs text-[#596679]">
                   En la maqueta se puede ver y editar. Nada se guarda solo. El horario no cambia por tarea.
                 </p>

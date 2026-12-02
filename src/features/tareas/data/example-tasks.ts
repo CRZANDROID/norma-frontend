@@ -28,6 +28,8 @@ export const taskSources = [
   { id: 'jal', name: 'Iniciativas del Congreso de Jalisco' },
 ] as const
 
+export const allTaskSourceIds = taskSources.map((source) => source.id)
+
 export const taskRecipients = [
   {
     id: 'mariana',
@@ -74,7 +76,7 @@ export const exampleTasks: ExampleTask[] = [
     to: '2026-12-15',
     words: ['IEPS', 'cuota', 'litro'],
     topics: ['impuestos', 'bebidas saborizadas'],
-    sourceIds: ['dof', 'gaceta'],
+    sourceIds: [...allTaskSourceIds],
     recipientIds: ['mariana'],
     status: 'listo',
     findings: [

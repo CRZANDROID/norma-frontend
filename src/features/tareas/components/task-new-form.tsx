@@ -3,6 +3,7 @@ import {
   TaskFields,
   type TaskDraft,
 } from '@/features/tareas/components/task-fields'
+import { allTaskSourceIds } from '@/features/tareas/data/example-tasks'
 import { Button } from '@/shared/ui/button'
 import { Modal } from '@/shared/ui/modal'
 
@@ -20,15 +21,18 @@ const emptyDraft: TaskDraft = {
   to: '',
   words: '',
   topics: '',
-  sourceIds: [],
+  sourceIds: [...allTaskSourceIds],
   recipientIds: [],
 }
 
 export function TaskNewForm({ onClose }: TaskNewFormProps) {
   const [draft, setDraft] = useState<TaskDraft>(emptyDraft)
 
+  const canSave = draft.sourceIds.length > 0
+
   function onSubmit(event: FormEvent) {
     event.preventDefault()
+    if (!canSave) return
     onClose()
   }
 
@@ -44,11 +48,18 @@ export function TaskNewForm({ onClose }: TaskNewFormProps) {
     >
       <form className="flex flex-col gap-4" onSubmit={onSubmit}>
         <TaskFields draft={draft} onChange={setDraft} idPrefix="nueva" />
+        {canSave ? null : (
+          <p className="text-xs text-norma-subtle">
+            Marca al menos una fuente para guardar.
+          </p>
+        )}
         <div className="flex justify-end gap-2">
           <Button type="button" variant="outline" onClick={onClose}>
             Cancelar
           </Button>
-          <Button type="submit">Agregar tarea</Button>
+          <Button type="submit" disabled={!canSave}>
+            Agregar tarea
+          </Button>
         </div>
       </form>
     </Modal>
