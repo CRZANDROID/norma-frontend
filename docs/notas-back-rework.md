@@ -1,0 +1,35 @@
+# Notas de back del rework
+
+## 1. Entrar
+
+No necesita back.
+
+La pantalla pide correo y contraseña, nada más. Entrar abre `/inicio` sin cuenta ni API. No hay contrato nuevo.
+
+## 2. Inicio
+
+No necesita back.
+
+Es la bienvenida del prototipo: reloj, logotipo, saludo y las cuatro opciones al centro. No lleva barra lateral. La barra queda para cuando se abre un módulo. Salir solo cierra la sesión que ya existe.
+
+## 3. Clientes
+
+No necesita back.
+
+La lista y la ficha son un mock con datos de ejemplo. No hay API ni sesión real. La lista no muestra agentes ni el identificador; el giro sí. La columna es Tareas: cuántas tiene el cliente y, si cabe, el nombre. Desde la lista se abre `/clientes/:id`. Al entrar desde Inicio aparece el menú lateral.
+
+Una tarea es el perfil de hoy. El hallazgo se marcará con esa tarea. El PDF del cliente se podrá filtrar por tarea. No hay un agente por tema. En el menú, ese apartado se llama Tareas y no vive dentro de la ficha del cliente. Un cliente puede tener varias. La lista está en `/tareas` y sigue el catálogo del prototipo: Nueva tarea (no guarda), la en curso se ve como la ronda en turno (etiquetado) e impuestos se ve listo. Generar PDF está solo en la lista y no llama a nada. La ficha en curso (`/tareas/etiquetado`) muestra el recorrido de esa misma ronda (fuentes, qué encontró, error si hay) y sus hallazgos. Impuestos está en `/tareas/impuestos`. No hay agente por tema, rastreo distinto ni envío automático. Nueva tarea y las fichas muestran: nombre de la tarea, título del PDF, objetivo, fuentes del cliente (elegibles), palabras y temas confirmados, y destinatarios del cliente. No hay vigencia ni una fecha que programe el rastreo. Instrucciones no se guarda y no entra al clasificador. El objetivo es el único texto libre. Tema no existe. El nombre es solo la etiqueta de la lista. La tarea nace con todas las fuentes del cliente; la elección sirve para excluir. Al clasificar, un hallazgo solo se etiqueta a la tarea si su fuente sigue marcada. El horario de búsqueda es del cliente; el corte del pre-reporte es días y hora por tarea y no crea otro cron ni enciende el agente. Generar PDF no llama a nada.
+
+## 4. Ficha del cliente
+
+No necesita back.
+
+La ficha de ejemplo muestra nombre, correo, teléfono, contactos, cliente automático apagado y las fuentes ligadas (cuántas y cuáles). El identificador no se muestra ni se llena; el slug solo vive en los datos de ejemplo. En fiscales quedan razón social, RFC, código postal, uso de CFDI, régimen y domicilio. No hay agentes investigadores.
+
+Domicilio será un campo nuevo del cliente cuando se conecte. Hoy solo vive en el ejemplo de la ficha; el alta actual no lo guarda.
+
+El horario de rastreo (días y hora) se guarda en el cliente. El alta y la ficha lo editan. No hay palabras ni temas en el cliente.
+
+El día y la hora de rastreo del cliente encienden el rastreo de ese cliente. Hoy es una sola corrida a las 7:00. Coca-Cola lunes 7 corre a las 7 y GNC lunes 10 corre a las 10. La hora del pre-reporte no enciende el agente.
+
+La trazabilidad del cliente es el alta y los cambios: cuándo se creó, cuándo se modificó, quién y qué cambió. Se abre desde la fila de la lista. El recorrido de fuentes queda en la pantalla del agente. Todavía no hay un contrato para ese trazo.
