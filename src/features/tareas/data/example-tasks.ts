@@ -11,7 +11,6 @@ export type ExampleTask = {
   client: string
   pdfTitle: string
   objective: string
-  instructions: string
   from: string
   to: string
   words: string[]
@@ -46,8 +45,6 @@ export const exampleTasks: ExampleTask[] = [
     pdfTitle: 'Riesgo regulatorio · etiquetado frontal',
     objective:
       'Enterarse a tiempo de las normas que obliguen a cambiar el etiquetado de las bebidas.',
-    instructions:
-      'Vigilar cambios de etiquetado frontal en bebidas: normas, iniciativas y comunicados que obliguen a declarar azúcares o advertencias.',
     from: '2026-01-01',
     to: '2026-12-31',
     words: ['NOM-051', 'sello', 'azúcares'],
@@ -73,8 +70,6 @@ export const exampleTasks: ExampleTask[] = [
     pdfTitle: 'Riesgo regulatorio · impuestos a bebidas',
     objective:
       'Saber si cambia la cuota o la base del impuesto a las bebidas saborizadas.',
-    instructions:
-      'Vigilar cambios de impuestos a bebidas saborizadas en el paquete económico y en las iniciativas que los modifiquen.',
     from: '2026-09-01',
     to: '2026-12-15',
     words: ['IEPS', 'cuota', 'litro'],

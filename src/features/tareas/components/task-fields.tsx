@@ -16,7 +16,6 @@ export type TaskDraft = {
   theme: string
   pdfTitle: string
   objective: string
-  instructions: string
   from: string
   to: string
   words: string
@@ -128,13 +127,6 @@ export function TaskFields({ draft, onChange, idPrefix }: TaskFieldsProps) {
         <SuggestionChips label="Palabras" value={draft.words} tone="signal" />
         <SuggestionChips label="Temas" value={draft.topics} tone="accent" />
       </div>
-      <Field id={`${idPrefix}-instrucciones`} label="Instrucciones">
-        <Textarea
-          id={`${idPrefix}-instrucciones`}
-          value={draft.instructions}
-          onChange={(event) => patch({ instructions: event.target.value })}
-        />
-      </Field>
       <EntityLinkPicker
         label="Fuentes del cliente"
         options={taskSources.map((source) => ({

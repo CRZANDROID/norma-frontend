@@ -16,7 +16,6 @@ const emptyDraft: TaskDraft = {
   theme: '',
   pdfTitle: '',
   objective: '',
-  instructions: '',
   from: '',
   to: '',
   words: '',

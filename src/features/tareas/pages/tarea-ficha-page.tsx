@@ -27,7 +27,6 @@ export function TareaFichaPage() {
           theme: task.theme,
           pdfTitle: task.pdfTitle,
           objective: task.objective,
-          instructions: task.instructions,
           from: task.from,
           to: task.to,
           words: task.words.join(', '),
