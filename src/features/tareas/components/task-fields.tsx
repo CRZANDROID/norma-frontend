@@ -16,7 +16,6 @@ import { Textarea } from '@/shared/ui/textarea'
 export type TaskDraft = {
   name: string
   client: string
-  theme: string
   pdfTitle: string
   objective: string
   reportDays: string[]
@@ -121,27 +120,18 @@ export function TaskFields({
           onChange={(event) => patch({ name: event.target.value })}
         />
       </Field>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Field id={`${idPrefix}-cliente`} label="Cliente">
-          <Select
-            id={`${idPrefix}-cliente`}
-            value={draft.client}
-            disabled={clientLocked}
-            options={taskClients.map((item) => ({
-              value: item.name,
-              label: item.name,
-            }))}
-            onValueChange={chooseClient}
-          />
-        </Field>
-        <Field id={`${idPrefix}-tema`} label="Tema">
-          <Input
-            id={`${idPrefix}-tema`}
-            value={draft.theme}
-            onChange={(event) => patch({ theme: event.target.value })}
-          />
-        </Field>
-      </div>
+      <Field id={`${idPrefix}-cliente`} label="Cliente">
+        <Select
+          id={`${idPrefix}-cliente`}
+          value={draft.client}
+          disabled={clientLocked}
+          options={taskClients.map((item) => ({
+            value: item.name,
+            label: item.name,
+          }))}
+          onValueChange={chooseClient}
+        />
+      </Field>
       <Field id={`${idPrefix}-pdf`} label="Título del PDF">
         <Input
           id={`${idPrefix}-pdf`}

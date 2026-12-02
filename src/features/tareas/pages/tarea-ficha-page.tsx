@@ -25,7 +25,6 @@ export function TareaFichaPage() {
       ? {
           name: task.name,
           client: task.client,
-          theme: task.theme,
           pdfTitle: task.pdfTitle,
           objective: task.objective,
           reportDays: task.reportDays ?? [],

@@ -19,7 +19,7 @@ export function TaskCatalog() {
   const visible = exampleTasks.filter((task) => {
     if (filter !== 'todos' && task.status !== filter) return false
     if (!needle) return true
-    return `${task.client} ${task.theme}`.toLowerCase().includes(needle)
+    return `${task.client} ${task.name}`.toLowerCase().includes(needle)
   })
   const count = (status: TaskStatus) =>
     exampleTasks.filter((task) => task.status === status).length
@@ -67,7 +67,7 @@ export function TaskCatalog() {
               id="buscar-tareas"
               className="h-10 w-full rounded-lg border border-[#738095] bg-white pr-3 pl-10 text-sm outline-none placeholder:text-[#738095] focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]"
               value={query}
-              placeholder="Buscar por cliente o tema"
+              placeholder="Buscar por cliente o nombre"
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
@@ -79,7 +79,7 @@ export function TaskCatalog() {
               <tr className="bg-[#F5F7F9] text-left text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
                 <th className="h-11 w-12 px-3 text-center">#</th>
                 <th className="h-11 px-3">Cliente</th>
-                <th className="h-11 px-3">Tema</th>
+                <th className="h-11 px-3">Nombre</th>
                 <th className="h-11 px-3">Estado</th>
                 <th className="h-11 px-3 text-center">Opciones</th>
               </tr>
@@ -97,7 +97,7 @@ export function TaskCatalog() {
                         to={`/tareas/${task.theme}`}
                         className="font-semibold text-[#142744] underline decoration-[#B4BECE] underline-offset-3 hover:text-[#26468A]"
                       >
-                        {task.theme}
+                        {task.name}
                       </Link>
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3">
@@ -111,7 +111,7 @@ export function TaskCatalog() {
                       <Link
                         to={`/tareas/${task.theme}`}
                         className="inline-flex size-9 items-center justify-center rounded-lg text-[#26468A] hover:bg-[#E3EDFF]"
-                        aria-label={`Abrir la tarea ${task.theme}`}
+                        aria-label={`Abrir la tarea ${task.name}`}
                         title="Abrir tarea"
                       >
                         <MenuIcon name="edit" size={18} strokeWidth={1.75} />

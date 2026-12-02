@@ -32,8 +32,8 @@ export function TareasPage() {
               Tareas
             </h1>
             <p className="mt-1 text-[#434E5F]">
-              Lo que hay que vigilar para cada cliente. El tema y si sigue en curso
-              o ya está listo.
+              Lo que hay que vigilar para cada cliente, y si sigue en curso o ya está
+              listo.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

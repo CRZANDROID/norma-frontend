@@ -14,7 +14,6 @@ type TaskNewFormProps = {
 const emptyDraft: TaskDraft = {
   name: '',
   client: taskClients[0].name,
-  theme: '',
   pdfTitle: '',
   objective: '',
   reportDays: ['vie'],
