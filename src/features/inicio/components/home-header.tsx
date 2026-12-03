@@ -1,5 +1,6 @@
 import type { ExampleSession } from '@/features/inicio/data/example'
 import { MenuIcon } from '@/features/shell'
+import { BrowserClock } from '@/features/shell/browser-clock'
 
 type HomeHeaderProps = {
   session: ExampleSession
@@ -10,7 +11,7 @@ export function HomeHeader({ session, onLogout }: HomeHeaderProps) {
   return (
     <div className="flex flex-wrap items-center justify-end gap-4">
       <p className="font-[JetBrains_Mono,Menlo,Consolas,monospace] text-[13px] leading-5 font-medium text-[#C8DBFF] tabular-nums">
-        <time>{session.clock}</time>
+        <BrowserClock />
       </p>
       <div className="flex items-center gap-2.5 rounded-full border border-white/20 p-1.5">
         <span

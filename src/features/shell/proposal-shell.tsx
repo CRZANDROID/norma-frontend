@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { BrowserClock } from '@/features/shell/browser-clock'
 import {
   ProposalMenu,
   type ShellSession,
@@ -52,11 +53,7 @@ export function ProposalShell({
             <nav aria-label="Ruta" className="text-sm font-semibold">
               {crumb}
             </nav>
-            {session.clock ? (
-              <span className="ml-auto font-[JetBrains_Mono,Menlo,Consolas,monospace] text-[13px] font-medium text-[#C8DBFF]">
-                {session.clock}
-              </span>
-            ) : null}
+            <BrowserClock className="ml-auto font-[JetBrains_Mono,Menlo,Consolas,monospace] text-[13px] font-medium text-[#C8DBFF]" />
           </header>
         ) : null}
         {children}

@@ -5,7 +5,6 @@ export type ExampleSession = {
   givenName: string
   role: string
   initials: string
-  clock: string
 }
 
 export const exampleSession: ExampleSession = {
@@ -13,7 +12,6 @@ export const exampleSession: ExampleSession = {
   givenName: 'Alejandra',
   role: 'Especialista en Regulación Sanitaria',
   initials: 'AM',
-  clock: '14 nov 2026, 2:10 p.m.',
 }
 
 export type HomeModule = {
@@ -29,28 +27,31 @@ export const homeModules: HomeModule[] = [
     id: 'agentes',
     title: 'Tareas',
     icon: 'agente',
-    description: 'Qué buscar y cuándo armar el reporte.',
+    description:
+      'Defines qué buscar, en qué fuentes y cuándo se arma el reporte.',
     to: '/tareas',
   },
   {
     id: 'reportes',
     title: 'Reportes',
     icon: 'informes',
-    description: 'Ver, descargar y enviar.',
+    description: 'Ves los hallazgos, descargas el PDF y lo envías.',
     to: '/reportes',
   },
   {
     id: 'clientes',
     title: 'Clientes',
     icon: 'clientes',
-    description: 'La empresa, sus contactos y su horario.',
+    description:
+      'Das de alta la empresa, sus contactos y el horario de búsqueda.',
     to: '/clientes',
   },
   {
     id: 'fuentes',
     title: 'Fuentes',
     icon: 'fuentes',
-    description: 'Páginas y documentos que se leen.',
+    description:
+      'Registras las páginas y los documentos que el agente lee.',
     to: '/fuentes',
   },
 ]

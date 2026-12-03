@@ -9,7 +9,6 @@ export type ShellSession = {
   name: string
   role: string
   initials: string
-  clock?: string
 }
 
 type ProposalMenuProps = {
