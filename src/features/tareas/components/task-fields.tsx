@@ -3,10 +3,11 @@ import {
   updateClientSearch,
   useExampleClients,
 } from '@/features/clients/rework/data/example-clients'
+import { exampleSession } from '@/features/inicio'
 import {
+  taskAnalysts,
   taskClientByName,
   taskClients,
-  taskRecipients,
   taskSources,
 } from '@/features/tareas/data/example-tasks'
 import { Badge } from '@/shared/ui/badge'
@@ -27,8 +28,17 @@ export type TaskDraft = {
   words: string
   topics: string
   sourceIds: string[]
-  recipientIds: string[]
+  format: 'ejecutivo' | 'detallado' | 'corto'
+  directedTo: string
+  clientRecipients: string[]
+  analystRecipients: string[]
 }
+
+const reportFormats = [
+  { id: 'ejecutivo', label: 'Ejecutivo' },
+  { id: 'detallado', label: 'Detallado' },
+  { id: 'corto', label: 'Corto' },
+] as const
 
 function chipsOf(value: string) {
   return value
@@ -102,7 +112,9 @@ export function TaskFields({
 }: TaskFieldsProps) {
   const reportDays = draft.reportDays ?? []
   const [editingSearch, setEditingSearch] = useState(false)
-  useExampleClients()
+  const clients = useExampleClients()
+  const clientContacts =
+    clients.find((item) => item.name === draft.client)?.contacts ?? []
   const clientRecord = taskClientByName(draft.client)
   const searchDayIds = reportWeek
     .filter((_, index) => clientRecord.days[index])
@@ -122,7 +134,17 @@ export function TaskFields({
   function chooseClient(name: string) {
     setEditingSearch(false)
     const next = taskClientByName(name)
-    patch({ client: next.name, sourceIds: [...next.sourceIds] })
+    const people = clients.find((item) => item.name === name)?.contacts ?? []
+    patch({
+      client: next.name,
+      sourceIds: [...next.sourceIds],
+      directedTo: people[0]?.name ?? '',
+      clientRecipients: people.map((person) => person.name),
+    })
+  }
+
+  function toggleName(list: string[], name: string) {
+    return list.includes(name) ? list.filter((item) => item !== name) : [...list, name]
   }
 
   return (
@@ -261,19 +283,99 @@ export function TaskFields({
           />
         </Field>
       </div>
-      <EntityLinkPicker
-        label="Destinatarios del cliente"
-        options={taskRecipients.map((person) => ({
-          id: person.id,
-          title: person.name,
-          subtitle: person.role,
-        }))}
-        selectedIds={draft.recipientIds ?? []}
-        onChange={(recipientIds) => patch({ recipientIds })}
-        searchPlaceholder="Buscar destinatario"
-        compact
-        defaultOpen
-      />
+      <section className="flex flex-col gap-4" aria-label="Reporte">
+        <h2 className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold">
+          Reporte
+        </h2>
+        <div className="space-y-2">
+          <Label>Formato</Label>
+          <p className="text-xs text-norma-subtle">Una sola elección para toda la tarea.</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Formato del reporte">
+            {reportFormats.map((item) => (
+              <Button
+                key={item.id}
+                type="button"
+                size="sm"
+                variant={draft.format === item.id ? 'default' : 'outline'}
+                aria-pressed={draft.format === item.id}
+                onClick={() => patch({ format: item.id })}
+              >
+                {item.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <Label>Responsable</Label>
+          <p className="m-0 text-sm text-norma-fg">{exampleSession.name}</p>
+        </div>
+        <Field id={`${idPrefix}-dirigido`} label="Dirigido a">
+          <Select
+            id={`${idPrefix}-dirigido`}
+            value={draft.directedTo}
+            options={clientContacts.map((person) => ({
+              value: person.name,
+              label: person.name,
+            }))}
+            onValueChange={(directedTo) => patch({ directedTo })}
+          />
+        </Field>
+        <fieldset className="flex flex-col gap-2 border-0 p-0">
+          <legend className="text-[11px] font-medium tracking-[0.14em] text-norma-subtle uppercase">
+            Contactos del cliente que lo reciben
+          </legend>
+          {clientContacts.map((person) => (
+            <label
+              key={person.name}
+              className="flex min-h-11 items-center gap-3 rounded-lg border border-norma-border px-3 text-sm font-normal"
+            >
+              <input
+                type="checkbox"
+                className="size-4 accent-[#26468A]"
+                checked={(draft.clientRecipients ?? []).includes(person.name)}
+                onChange={() =>
+                  patch({
+                    clientRecipients: toggleName(draft.clientRecipients ?? [], person.name),
+                  })
+                }
+              />
+              <span>
+                {person.name}
+                <span className="text-norma-subtle"> · {person.role}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        <fieldset className="flex flex-col gap-2 border-0 p-0">
+          <legend className="text-[11px] font-medium tracking-[0.14em] text-norma-subtle uppercase">
+            Analistas que también lo reciben
+          </legend>
+          <p className="m-0 text-xs text-norma-subtle">
+            Incluido el responsable. Solo reciben. No autorizan.
+          </p>
+          {taskAnalysts.map((name) => (
+            <label
+              key={name}
+              className="flex min-h-11 items-center gap-3 rounded-lg border border-norma-border px-3 text-sm font-normal"
+            >
+              <input
+                type="checkbox"
+                className="size-4 accent-[#26468A]"
+                checked={(draft.analystRecipients ?? []).includes(name)}
+                onChange={() =>
+                  patch({
+                    analystRecipients: toggleName(draft.analystRecipients ?? [], name),
+                  })
+                }
+              />
+              {name}
+              {name === exampleSession.name ? (
+                <span className="text-norma-subtle"> · responsable</span>
+              ) : null}
+            </label>
+          ))}
+        </fieldset>
+      </section>
     </div>
   )
 }

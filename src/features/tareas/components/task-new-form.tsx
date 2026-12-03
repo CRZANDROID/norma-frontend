@@ -21,7 +21,10 @@ const emptyDraft: TaskDraft = {
   words: '',
   topics: '',
   sourceIds: [...taskClients[0].sourceIds],
-  recipientIds: [],
+  format: 'ejecutivo',
+  directedTo: 'Mariana Treviño',
+  clientRecipients: ['Mariana Treviño', 'Jorge Salinas'],
+  analystRecipients: ['Alejandra Mota'],
 }
 
 export function TaskNewForm({ onClose }: TaskNewFormProps) {

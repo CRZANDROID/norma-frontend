@@ -26,7 +26,10 @@ export type ExampleTask = {
   words: string[]
   topics: string[]
   sourceIds: string[]
-  recipientIds: string[]
+  format: 'ejecutivo' | 'detallado' | 'corto'
+  directedTo: string
+  clientRecipients: string[]
+  analystRecipients: string[]
   status: TaskStatus
   active: boolean
   archived: boolean
@@ -79,6 +82,13 @@ export function taskClientByName(name: string) {
   }
 }
 
+export const taskAnalysts = [
+  'Alejandra Mota',
+  'Ricardo Ibarra',
+  'Esteban Nuñez',
+  'Silvia Rojas',
+]
+
 export const taskRecipients = [
   {
     id: 'mariana',
@@ -101,7 +111,10 @@ export const exampleTasks: ExampleTask[] = [
     words: ['NOM-051', 'sello', 'azúcares'],
     topics: ['etiquetado', 'bebidas'],
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
-    recipientIds: ['mariana', 'jorge'],
+    format: 'ejecutivo',
+    directedTo: 'Mariana Treviño',
+    clientRecipients: ['Mariana Treviño', 'Jorge Salinas'],
+    analystRecipients: ['Alejandra Mota', 'Ricardo Ibarra'],
     status: 'curso',
     active: true,
     archived: false,
@@ -147,7 +160,10 @@ export const exampleTasks: ExampleTask[] = [
     words: ['IEPS', 'cuota', 'litro'],
     topics: ['impuestos', 'bebidas saborizadas'],
     sourceIds: [...allTaskSourceIds],
-    recipientIds: ['mariana'],
+    format: 'detallado',
+    directedTo: 'Mariana Treviño',
+    clientRecipients: ['Mariana Treviño'],
+    analystRecipients: ['Alejandra Mota'],
     status: 'listo',
     active: true,
     archived: false,

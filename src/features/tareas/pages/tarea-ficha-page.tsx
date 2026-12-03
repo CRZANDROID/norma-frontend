@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { TaskSearch } from '@/features/tareas/components/task-search'
 import {
   TaskFields,
   type TaskDraft,
@@ -32,7 +31,10 @@ export function TareaFichaPage() {
           words: task.words.join(', '),
           topics: task.topics.join(', '),
           sourceIds: task.sourceIds,
-          recipientIds: task.recipientIds,
+          format: task.format,
+          directedTo: task.directedTo,
+          clientRecipients: task.clientRecipients,
+          analystRecipients: task.analystRecipients,
         }
       : null,
   )
@@ -122,28 +124,6 @@ export function TareaFichaPage() {
                   Listo
                 </button>
               </div>
-            </section>
-            <TaskSearch onlyRound showRound={task.status === 'curso'} />
-            <section className="flex flex-col gap-3" aria-labelledby="tarea-hallazgos">
-              <h2
-                id="tarea-hallazgos"
-                className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold"
-              >
-                Hallazgos
-              </h2>
-              <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                {task.findings.map((finding) => (
-                  <li
-                    key={finding.title}
-                    className="rounded-xl border border-[#D5DBE4] bg-white px-4 py-3"
-                  >
-                    <p className="m-0 font-semibold">{finding.title}</p>
-                    <p className="mt-1 text-sm leading-[22px] text-[#434E5F]">
-                      {finding.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
             </section>
           </>
         )}
