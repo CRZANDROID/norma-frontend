@@ -42,7 +42,7 @@ export function TaskNewForm({ onClose }: TaskNewFormProps) {
     <Modal
       open
       title="Nueva tarea"
-      className="max-h-[min(92vh,960px)] w-[min(96vw,1200px)] overflow-y-auto border-0 bg-transparent shadow-none"
+      className="max-h-[min(92vh,960px)] w-[min(96vw,1200px)] overflow-y-auto"
       onOpenChange={(open) => {
         if (!open) onClose()
       }}
