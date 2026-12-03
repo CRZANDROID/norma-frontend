@@ -75,8 +75,8 @@ export function ReportePage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button type="button" variant="outline" onClick={() => setPreview((value) => !value)}>
-                  {preview ? 'Cerrar vista previa' : 'Previsualizar PDF'}
+                <Button type="button" variant="outline" onClick={() => setPreview(true)}>
+                  Previsualizar PDF
                 </Button>
                 <Button type="button" variant="outline" onClick={() => setDownload(true)}>
                   Descargar
@@ -106,13 +106,23 @@ export function ReportePage() {
               </p>
             )}
             <ReportOrigin report={report} />
-            {preview ? <ReportLetter report={report} /> : null}
             <div className="grid items-start gap-6 min-[1100px]:grid-cols-[minmax(0,1fr)_360px]">
               <ReportFindings report={report} />
               <div className="min-[1100px]:sticky min-[1100px]:top-20">
                 <ReportChat reportTitle={report.title} />
               </div>
             </div>
+            <Modal
+              open={preview}
+              title="Vista previa del PDF"
+              description="Simulación. No es un archivo."
+              className="max-h-[min(92vh,980px)] w-[min(96vw,960px)] overflow-y-auto"
+              onOpenChange={(open) => {
+                if (!open) setPreview(false)
+              }}
+            >
+              <ReportLetter report={report} />
+            </Modal>
             <Modal
               open={download}
               title="Descargar"
