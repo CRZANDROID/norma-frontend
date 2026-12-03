@@ -42,6 +42,6 @@ La trazabilidad del cliente es el alta y los cambios: cuándo se creó, cuándo 
 
 No necesita back.
 
-El menú abre `/reportes`. La lista de ejemplo muestra tarea, cliente, periodo, formato y estado: espera autorización o enviado. Hay dos de Coca-Cola. Etiquetado frontal espera. Impuestos a bebidas ya se envió. Abrir uno muestra sus hallazgos: título, qué dice, fuente, fecha y enlace. No hay PDF real ni botón de buscar. No se crea una tarea, no se rastrea y no hay “investigar ahora”.
+El menú abre `/reportes`. La hoja de ejemplo sigue el maquetado: Cómo funciona, cuatro conteos (por autorizar, programados, enviados, envío fallido), buscador y filtro de cliente. La tabla muestra el reporte y debajo el nombre de la tarea, cliente, riesgo, periodo, hallazgos, nuevos, generado, responsable, quién autorizó y envió, estatus y opciones. Las opciones son abrir, previsualizar, descargar, trazabilidad y, si el envío falló, reintentar. No hay chat, ni descarga masiva, ni PDF real. Previsualizar muestra los hallazgos. Descargar avisa que no hay archivo.
 
-Si el reporte espera, Autorizar solo cambia ese ejemplo a enviado. Si ya se envió, no se vuelve a mandar. Cuando se conecte, el back guarda ese estado en el reporte de esa tarea. Las tareas no se mezclan.
+Etiquetado frontal está por autorizar. Impuestos a bebidas ya se envió. Comercio electrónico está programado. Suplementos falló el envío. Autorizar solo cambia el que espera a enviado. Reintentar solo cambia el que falló. Si ya se envió, no se vuelve a mandar. Cuando se conecte, el back guarda ese estado en el reporte de esa tarea. Las tareas no se mezclan.

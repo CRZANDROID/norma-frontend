@@ -11,7 +11,9 @@ import { useAuthStore } from '@/store/auth-store'
 
 const statusClass = {
   espera: 'bg-[#FAEAD6] text-[#704300]',
+  programado: 'bg-[#E3EDFF] text-[#18336D]',
   enviado: 'bg-[#E0F2E7] text-[#005F38]',
+  fallido: 'bg-[#FFE3DF] text-[#950911]',
 } as const
 
 export function ReportePage() {
@@ -47,9 +49,11 @@ export function ReportePage() {
           <>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="m-0 text-[13px] text-[#596679]">{report.client}</p>
+                <p className="m-0 text-[13px] text-[#596679]">
+                  {report.client} · {report.task}
+                </p>
                 <h1 className="m-0 font-[Montserrat,Arial,sans-serif] text-[30px] leading-[38px] font-bold">
-                  {report.task}
+                  {report.title}
                 </h1>
                 <p className="mt-1 text-sm text-[#434E5F]">
                   {report.period} · {report.format}
@@ -72,8 +76,12 @@ export function ReportePage() {
                 </Button>
               </div>
             ) : (
-              <p className="m-0 rounded-xl border border-[#E0F2E7] bg-[#F3FBF6] px-4 py-3 text-sm text-[#142744]">
-                Ya se envió. No se vuelve a mandar.
+              <p className="m-0 rounded-xl border border-[#D5DBE4] bg-[#F5F7F9] px-4 py-3 text-sm text-[#142744]">
+                {report.status === 'programado'
+                  ? `Sale el ${report.sentAt}. No se vuelve a mandar.`
+                  : report.status === 'fallido'
+                    ? 'El envío falló. Desde la lista se puede reintentar.'
+                    : 'Ya se envió. No se vuelve a mandar.'}
               </p>
             )}
 
