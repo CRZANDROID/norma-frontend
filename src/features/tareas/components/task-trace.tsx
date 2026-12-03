@@ -2,6 +2,27 @@ import { useEffect } from 'react'
 import type { TaskRound } from '@/features/tareas/data/example-tasks'
 import { MenuIcon } from '@/features/shell'
 
+const outcomeLabel = {
+  bien: 'Salió bien',
+  fallas: 'Con fallas',
+  no: 'No pudo leer',
+  curso: 'En curso',
+} as const
+
+const outcomeClass = {
+  bien: 'bg-[#E0F2E7] text-[#005F38]',
+  fallas: 'bg-[#FAEAD6] text-[#704300]',
+  no: 'bg-[#FFE3DF] text-[#950911]',
+  curso: 'bg-[#FFE3ED] text-[#911152]',
+} as const
+
+const outcomeMark = {
+  bien: 'bg-[#0E794C]',
+  fallas: 'bg-[#D28F0E]',
+  no: 'bg-[#B92323]',
+  curso: 'bg-[#B4286A]',
+} as const
+
 type TaskTraceDrawerProps = {
   name: string
   client: string
@@ -22,6 +43,9 @@ export function TaskTraceDrawer({
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [onClose])
+
+  const count = (outcome: TaskRound['outcome']) =>
+    rounds.filter((round) => round.outcome === outcome).length
 
   return (
     <div
@@ -56,32 +80,78 @@ export function TaskTraceDrawer({
             <MenuIcon name="x" size={20} strokeWidth={2} />
           </button>
         </div>
-        <section className="flex flex-col gap-3" aria-labelledby="rondas-tarea">
-          <p
-            id="rondas-tarea"
-            className="m-0 text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase"
-          >
-            Rondas
-          </p>
+        <section
+          className="flex flex-col gap-3 border-t-2 border-[#D5DBE4] pt-5"
+          aria-labelledby="rondas-tarea"
+        >
+          <div className="flex items-end justify-between gap-3">
+            <h3
+              id="rondas-tarea"
+              className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold"
+            >
+              Historial de rondas
+            </h3>
+            <span className="text-[13px] text-[#596679]">
+              {rounds.length} {rounds.length === 1 ? 'reciente' : 'recientes'}
+            </span>
+          </div>
           {rounds.length ? (
-            <ol className="m-0 flex list-none flex-col gap-3.5 p-0">
-              {rounds.map((round) => (
-                <li key={round.at} className="flex gap-3">
-                  <span
-                    className="mt-[7px] size-2 shrink-0 rotate-45 bg-[#26468A]"
-                    aria-hidden
-                  />
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#596679]">
-                      {round.at}
+            <>
+              <div className="flex flex-wrap gap-2">
+                {(['bien', 'fallas', 'no', 'curso'] as const).map((outcome) =>
+                  count(outcome) ? (
+                    <span
+                      key={outcome}
+                      className={`inline-flex h-7 items-center gap-2 rounded-full px-3 text-[13px] font-semibold ${outcomeClass[outcome]}`}
+                    >
+                      <span
+                        className={`size-2 rotate-45 ${outcomeMark[outcome]}`}
+                        aria-hidden
+                      />
+                      {count(outcome)} {outcomeLabel[outcome].toLowerCase()}
                     </span>
-                    <span className="text-sm text-[#142744]">{round.summary}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
+                  ) : null,
+                )}
+              </div>
+              <ol className="m-0 flex list-none flex-col p-0">
+                {rounds.map((round) => (
+                  <li
+                    key={round.at}
+                    className="flex items-start justify-between gap-3 border-b border-[#EAEDF2] py-2.5"
+                  >
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <span className="font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#596679]">
+                        {round.at}
+                      </span>
+                      <p className="m-0 text-[13px] leading-5 text-[#434E5F]">
+                        {round.searched}
+                      </p>
+                      <p className="m-0 text-[13px] leading-5 text-[#434E5F]">
+                        {round.found}
+                      </p>
+                      {round.failed ? (
+                        <p className="m-0 text-[13px] leading-5 text-[#704300]">
+                          {round.failed}
+                        </p>
+                      ) : null}
+                    </div>
+                    <span
+                      className={`inline-flex h-7 shrink-0 items-center gap-2 rounded-full px-3 text-[13px] font-semibold whitespace-nowrap ${outcomeClass[round.outcome]}`}
+                    >
+                      <span
+                        className={`size-2 rotate-45 ${outcomeMark[round.outcome]}`}
+                        aria-hidden
+                      />
+                      {outcomeLabel[round.outcome]}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </>
           ) : (
-            <p className="m-0 text-sm text-[#596679]">Esta tarea todavía no ha corrido.</p>
+            <p className="m-0 text-[13px] text-[#596679]">
+              Esta tarea todavía no ha salido a buscar.
+            </p>
           )}
         </section>
       </aside>
