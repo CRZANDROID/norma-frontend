@@ -211,6 +211,12 @@ export function ReportFindings({ report }: { report: ExampleReport }) {
               </span>
             ) : null}
             <p className="m-0 text-sm leading-5 text-[#434E5F]">{finding.detail}</p>
+            <div className="flex flex-col gap-1 rounded-lg bg-[#F5F7F9] px-4 py-3">
+              <p className="m-0 text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
+                Qué significa para {report.client}
+              </p>
+              <p className="m-0 text-sm leading-5 text-[#434E5F]">{finding.meaning}</p>
+            </div>
             <div className="flex flex-col gap-2">
               <p className="m-0 text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
                 Fuentes de este hallazgo

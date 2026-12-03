@@ -17,6 +17,7 @@ export type ExampleFinding = {
   nuevo: boolean
   included: boolean
   example: boolean
+  meaning: string
 }
 
 export type ReportRun = {
@@ -87,6 +88,8 @@ const seed: ExampleReport[] = [
         nuevo: true,
         included: true,
         example: false,
+        meaning:
+          'Coca-Cola vende bebidas no alcohólicas en todo el país. Este sello la obliga a cambiar la etiqueta de esos productos.',
       },
       {
         id: 'iniciativa',
@@ -99,6 +102,8 @@ const seed: ExampleReport[] = [
         nuevo: true,
         included: true,
         example: false,
+        meaning:
+          'Si la iniciativa avanza, Coca-Cola tendría que rehacer el empaque de sus bebidas.',
       },
       {
         id: 'foro',
@@ -111,6 +116,8 @@ const seed: ExampleReport[] = [
         nuevo: false,
         included: false,
         example: false,
+        meaning:
+          'Es un comentario de la industria, no una norma. Hoy no cambia la venta de bebidas de Coca-Cola.',
       },
     ],
     trace: [
@@ -151,6 +158,8 @@ const seed: ExampleReport[] = [
         nuevo: false,
         included: true,
         example: false,
+        meaning:
+          'Subir la cuota por litro pega al precio de las bebidas no alcohólicas de Coca-Cola.',
       },
       {
         id: 'base',
@@ -163,6 +172,8 @@ const seed: ExampleReport[] = [
         nuevo: true,
         included: false,
         example: false,
+        meaning:
+          'Habla de la base del impuesto sin un texto oficial. Conviene seguirlo; todavía no cambia el giro de bebidas.',
       },
     ],
     trace: [
@@ -208,6 +219,8 @@ const seed: ExampleReport[] = [
         nuevo: false,
         included: true,
         example: false,
+        meaning:
+          'Mercado Libre vende productos de salud en línea. Esta consulta puede cambiar cómo se anuncian.',
       },
     ],
     trace: [
@@ -253,6 +266,8 @@ const seed: ExampleReport[] = [
         nuevo: true,
         included: true,
         example: false,
+        meaning:
+          'GNC vende suplementos alimenticios. Declarar el contenido en la etiqueta le toca a esos productos.',
       },
     ],
     trace: [
