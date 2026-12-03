@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import {
+  askFindingExample,
+  setFindingCategory,
   setFindingsIncluded,
   type ExampleReport,
   type FindingCategory,
@@ -202,22 +204,61 @@ export function ReportFindings({ report }: { report: ExampleReport }) {
                 {finding.source} · {finding.date}
               </p>
             </div>
+            {finding.example ? (
+              <span className="inline-flex h-6 w-fit items-center rounded-full bg-[#F7E6FD] px-2 text-xs font-semibold text-[#6B2A80]">
+                Ejemplo
+              </span>
+            ) : null}
             <p className="m-0 text-sm leading-5 text-[#434E5F]">{finding.detail}</p>
-            <a
-              href={finding.link}
-              className="w-fit text-[13px] font-semibold text-[#26468A] underline decoration-[#B4BECE] underline-offset-3"
-            >
-              {finding.link}
-            </a>
-            {locked ? null : (
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={finding.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 items-center rounded-lg border border-[#738095] bg-white px-3 text-[13px] font-semibold text-[#142744] no-underline hover:bg-[#F5F7F9]"
+              >
+                Ver la fuente
+              </a>
               <button
                 type="button"
-                className="w-fit cursor-pointer border-0 bg-transparent text-[13px] font-semibold text-[#26468A]"
+                className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-[#738095] bg-white px-3 text-[13px] font-semibold text-[#142744] hover:bg-[#F5F7F9] disabled:opacity-40"
+                disabled={finding.example}
+                onClick={() => askFindingExample(report.id, finding.id)}
+              >
+                Preguntarle a Norma
+              </button>
+              <button
+                type="button"
+                className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-[#738095] bg-white px-3 text-[13px] font-semibold text-[#26468A] hover:bg-[#F5F7F9] disabled:cursor-not-allowed disabled:opacity-40"
+                disabled={locked}
                 onClick={() => setFindingsIncluded(report.id, [finding.id], !finding.included)}
               >
                 {finding.included ? 'Sacar del reporte' : 'Incluir en el reporte'}
               </button>
-            )}
+              <label className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#142744]">
+                Clasificación
+                <select
+                  className="h-8 rounded-lg border border-[#738095] bg-white px-2 text-[13px] font-medium disabled:opacity-40"
+                  value={finding.category}
+                  disabled={locked}
+                  aria-label={`Clasificación de ${finding.title}`}
+                  onChange={(event) =>
+                    setFindingCategory(
+                      report.id,
+                      finding.id,
+                      event.target.value as FindingCategory,
+                    )
+                  }
+                >
+                  <option value="critico">Crítico</option>
+                  <option value="importante">Importante</option>
+                  <option value="posible">Posible interés</option>
+                  {finding.category === 'contexto' ? (
+                    <option value="contexto">Contexto</option>
+                  ) : null}
+                </select>
+              </label>
+            </div>
           </article>
         ))
       ) : (

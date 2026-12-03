@@ -16,6 +16,7 @@ export type ExampleFinding = {
   category: FindingCategory
   nuevo: boolean
   included: boolean
+  example: boolean
 }
 
 export type ReportRun = {
@@ -85,6 +86,7 @@ const seed: ExampleReport[] = [
         category: 'critico',
         nuevo: true,
         included: true,
+        example: false,
       },
       {
         id: 'iniciativa',
@@ -96,6 +98,7 @@ const seed: ExampleReport[] = [
         category: 'importante',
         nuevo: true,
         included: true,
+        example: false,
       },
       {
         id: 'foro',
@@ -107,6 +110,7 @@ const seed: ExampleReport[] = [
         category: 'contexto',
         nuevo: false,
         included: false,
+        example: false,
       },
     ],
     trace: [
@@ -146,6 +150,7 @@ const seed: ExampleReport[] = [
         category: 'importante',
         nuevo: false,
         included: true,
+        example: false,
       },
       {
         id: 'base',
@@ -157,6 +162,7 @@ const seed: ExampleReport[] = [
         category: 'posible',
         nuevo: true,
         included: false,
+        example: false,
       },
     ],
     trace: [
@@ -201,6 +207,7 @@ const seed: ExampleReport[] = [
         category: 'posible',
         nuevo: false,
         included: true,
+        example: false,
       },
     ],
     trace: [
@@ -245,6 +252,7 @@ const seed: ExampleReport[] = [
         category: 'importante',
         nuevo: true,
         included: true,
+        example: false,
       },
     ],
     trace: [
@@ -334,6 +342,37 @@ export function authorizeReport(id: string) {
         change: 'lo autorizó y se envió.',
       },
     ],
+  }))
+}
+
+/** Solo mientras espera se cambia la clasificación. */
+export function setFindingCategory(
+  reportId: string,
+  findingId: string,
+  category: FindingCategory,
+) {
+  const current = reports.find((report) => report.id === reportId)
+  if (!current || current.status !== 'espera') return
+  patchReport(reportId, (report) => ({
+    ...report,
+    findings: report.findings.map((finding) =>
+      finding.id === findingId ? { ...finding, category } : finding,
+    ),
+  }))
+}
+
+/** Deja una versión nueva del texto y la marca como ejemplo. No consulta nada. */
+export function askFindingExample(reportId: string, findingId: string) {
+  patchReport(reportId, (report) => ({
+    ...report,
+    findings: report.findings.map((finding) => {
+      if (finding.id !== findingId || finding.example) return finding
+      return {
+        ...finding,
+        example: true,
+        detail: `${finding.detail} Versión de ejemplo: el texto se reescribió solo para mostrar cómo quedaría.`,
+      }
+    }),
   }))
 }
 
