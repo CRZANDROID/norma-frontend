@@ -27,10 +27,11 @@ export type HomeModule = {
 export const homeModules: HomeModule[] = [
   {
     id: 'agentes',
-    title: 'Agentes',
+    title: 'Tareas',
     icon: 'agente',
     description:
       'Catálogo de agentes investigadores: qué buscan, en qué fuentes y periodo, cuándo corren y si están activos.',
+    to: '/tareas',
   },
   {
     id: 'reportes',
