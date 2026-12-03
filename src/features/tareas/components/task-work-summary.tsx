@@ -4,19 +4,19 @@ import { taskClientByName } from '@/features/tareas/data/example-tasks'
 import type { TaskDraft } from '@/features/tareas/components/task-fields'
 
 const week = [
-  { id: 'lun', name: 'lunes' },
-  { id: 'mar', name: 'martes' },
-  { id: 'mie', name: 'miércoles' },
-  { id: 'jue', name: 'jueves' },
-  { id: 'vie', name: 'viernes' },
-  { id: 'sab', name: 'sábado' },
-  { id: 'dom', name: 'domingo' },
+  { id: 'lun', short: 'lun' },
+  { id: 'mar', short: 'mar' },
+  { id: 'mie', short: 'mié' },
+  { id: 'jue', short: 'jue' },
+  { id: 'vie', short: 'vie' },
+  { id: 'sab', short: 'sáb' },
+  { id: 'dom', short: 'dom' },
 ] as const
 
 const formats: Record<TaskDraft['format'], string> = {
-  ejecutivo: 'ejecutivo',
-  detallado: 'detallado',
-  corto: 'corto',
+  ejecutivo: 'Ejecutivo',
+  detallado: 'Detallado',
+  corto: 'Corto',
 }
 
 const months = [
@@ -34,6 +34,9 @@ const months = [
   'dic',
 ]
 
+/** Reloj de la maqueta: 14 nov 2026, 2:10 p.m. */
+const now = new Date(2026, 10, 14, 14, 10)
+
 function joinNames(names: string[]) {
   if (names.length === 0) return ''
   if (names.length === 1) return names[0]
@@ -47,27 +50,63 @@ function shortDate(value: string) {
   return `${Number(day)} ${monthName} ${year}`
 }
 
-function periodSentence(draft: TaskDraft) {
-  if (draft.period === 'anio') return 'Junta lo publicado desde hace un año.'
-  if (draft.period === 'mes') return 'Junta lo publicado desde hace un mes.'
-  if (draft.period === 'hoy') return 'Junta lo publicado a partir de hoy.'
-  if (draft.period === 'historia') return 'Junta lo publicado en toda la historia.'
-  if (draft.periodFrom && draft.periodTo) {
-    return `Junta lo publicado del ${shortDate(draft.periodFrom)} al ${shortDate(draft.periodTo)}.`
-  }
-  return 'Junta lo publicado en el rango que elijas.'
+function weekIndex(date: Date) {
+  const day = date.getDay()
+  return day === 0 ? 6 : day - 1
 }
 
-export function taskWorkSummary(draft: TaskDraft, days: boolean[], hour: string) {
-  const names = week.filter((_, index) => days[index]).map((day) => day.name)
-  const schedule = names.length
-    ? `Busca el ${joinNames(names)} a las ${hour || '—'}.`
-    : 'Todavía no tiene horario de búsqueda.'
-  const objective = draft.objective.trim() || 'Falta el objetivo.'
-  const sending = draft.requiresAuth
-    ? 'Espera autorización.'
-    : 'Se envía al armarse.'
-  return `Para ${draft.client}. ${objective} ${schedule} ${periodSentence(draft)} El reporte es ${formats[draft.format]}. ${sending}`
+function nextSearches(days: boolean[], hour: string) {
+  const [hours, minutes] = (hour || '00:00').split(':').map(Number)
+  const found: Date[] = []
+  const cursor = new Date(now)
+  cursor.setHours(0, 0, 0, 0)
+  for (let step = 0; step < 28 && found.length < 3; step += 1) {
+    if (days[weekIndex(cursor)]) {
+      const when = new Date(cursor)
+      when.setHours(hours || 0, minutes || 0, 0, 0)
+      if (when > now) found.push(when)
+    }
+    cursor.setDate(cursor.getDate() + 1)
+  }
+  return found.map((when) => {
+    const day = week[weekIndex(when)]
+    const hh = String(when.getHours()).padStart(2, '0')
+    const mm = String(when.getMinutes()).padStart(2, '0')
+    return `${day.short} ${when.getDate()} ${months[when.getMonth()]}, ${hh}:${mm}`
+  })
+}
+
+function periodText(draft: TaskDraft) {
+  if (draft.period === 'anio') return 'Desde hace un año.'
+  if (draft.period === 'mes') return 'Desde hace un mes.'
+  if (draft.period === 'hoy') return 'A partir de hoy.'
+  if (draft.period === 'historia') return 'Toda la historia.'
+  if (draft.periodFrom && draft.periodTo) {
+    return `Del ${shortDate(draft.periodFrom)} al ${shortDate(draft.periodTo)}.`
+  }
+  return 'Elige las dos fechas.'
+}
+
+function receivers(draft: TaskDraft) {
+  const names = [
+    draft.directedTo,
+    ...(draft.clientRecipients ?? []),
+    ...(draft.analystRecipients ?? []),
+  ]
+    .map((name) => name.trim())
+    .filter(Boolean)
+  return [...new Set(names)]
+}
+
+function Note({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5 border-t border-[#EAEDF2] pt-4">
+      <p className="m-0 text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
+        {label}
+      </p>
+      <div className="text-sm leading-5 text-[#142744]">{children}</div>
+    </div>
+  )
 }
 
 export function TaskWorkLayout({
@@ -84,7 +123,9 @@ export function TaskWorkLayout({
     ? week.map((day) => (saved.searchDays ?? []).includes(day.id))
     : client.days
   const hour = saved?.searchHour || client.hour
-  const summary = taskWorkSummary(draft, days, hour)
+  const searches = nextSearches(days, hour)
+  const people = receivers(draft)
+  const objective = draft.objective.trim() || 'Falta el objetivo.'
 
   return (
     <div className="grid items-start gap-6 min-[1100px]:grid-cols-[minmax(0,1fr)_320px]">
@@ -93,11 +134,44 @@ export function TaskWorkLayout({
         className="min-[1100px]:sticky min-[1100px]:top-20"
         aria-label="Así va a trabajar"
       >
-        <section className="flex flex-col gap-3 rounded-2xl border border-[#D5DBE4] bg-white p-5">
+        <section className="flex flex-col gap-4 rounded-2xl border border-[#D5DBE4] bg-white p-5">
           <h2 className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold text-[#142744]">
             Así va a trabajar
           </h2>
-          <p className="m-0 text-[15px] leading-6 text-[#142744]">{summary}</p>
+          <p className="m-0 text-[15px] leading-6 text-[#142744]">
+            Para {draft.client}. {objective}
+          </p>
+          <Note label="Próximas búsquedas">
+            {searches.length ? (
+              <div className="flex flex-col gap-1 font-[JetBrains_Mono,Menlo,Consolas,monospace] text-[13px] text-[#434E5F]">
+                {searches.map((line) => (
+                  <p key={line} className="m-0">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            ) : (
+              <p className="m-0">Elige al menos un día.</p>
+            )}
+          </Note>
+          <Note label="Periodo">
+            <p className="m-0">{periodText(draft)}</p>
+          </Note>
+          <Note label="Formato">
+            <p className="m-0">{formats[draft.format]}</p>
+          </Note>
+          <Note label="Quién recibe">
+            <p className="m-0">
+              {people.length ? joinNames(people) : 'Nadie todavía.'}
+            </p>
+          </Note>
+          <Note label="Autorización">
+            <p className="m-0">
+              {draft.requiresAuth
+                ? 'Espera en Reportes hasta que el analista lo suelte.'
+                : 'Se envía solo al armarse.'}
+            </p>
+          </Note>
         </section>
       </aside>
     </div>
