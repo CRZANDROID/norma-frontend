@@ -43,7 +43,7 @@ export function TaskNewForm({ onClose }: TaskNewFormProps) {
       open
       title="Nueva tarea"
       description="En la maqueta no se guarda."
-      className="max-h-[min(90vh,860px)] w-[min(92vw,640px)] overflow-y-auto"
+      className="max-h-[min(92vh,960px)] w-[min(96vw,1200px)] overflow-y-auto"
       onOpenChange={(open) => {
         if (!open) onClose()
       }}
