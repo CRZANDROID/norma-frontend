@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { TaskCatalog } from '@/features/tareas/components/task-catalog'
+import { TaskGuide } from '@/features/tareas/components/task-guide'
 import { TaskNewForm } from '@/features/tareas/components/task-new-form'
 import { exampleSearch } from '@/features/tareas/data/example-tasks'
 import { exampleSession } from '@/features/inicio'
@@ -11,6 +12,7 @@ export function TareasPage() {
   const navigate = useNavigate()
   const clear = useAuthStore((state) => state.clear)
   const [creating, setCreating] = useState(false)
+  const [guide, setGuide] = useState(true)
   const read = exampleSearch.lastRound.read
   const total = exampleSearch.lastRound.total
 
@@ -26,6 +28,7 @@ export function TareasPage() {
         tabIndex={-1}
         className="mx-auto flex w-full max-w-[1480px] flex-col gap-8 px-4 py-8 sm:px-8"
       >
+        {guide ? <TaskGuide onDismiss={() => setGuide(false)} /> : null}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
             <h1 className="m-0 font-[Montserrat,Arial,sans-serif] text-[30px] leading-[38px] font-bold tracking-[-0.01em]">
