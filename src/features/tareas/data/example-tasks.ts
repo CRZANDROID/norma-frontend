@@ -23,6 +23,11 @@ export type ExampleTask = {
   objective: string
   reportDays: string[]
   reportHour: string
+  period: 'anio' | 'mes' | 'hoy' | 'rango' | 'historia'
+  periodYear: string
+  periodMonth: string
+  periodFrom: string
+  periodTo: string
   words: string[]
   topics: string[]
   sourceIds: string[]
@@ -108,6 +113,11 @@ export const exampleTasks: ExampleTask[] = [
       'Enterarse a tiempo de las normas que obliguen a cambiar el etiquetado de las bebidas.',
     reportDays: ['vie'],
     reportHour: '18:00',
+    period: 'anio',
+    periodYear: '2026',
+    periodMonth: '11',
+    periodFrom: '',
+    periodTo: '',
     words: ['NOM-051', 'sello', 'azúcares'],
     topics: ['etiquetado', 'bebidas'],
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
@@ -157,6 +167,11 @@ export const exampleTasks: ExampleTask[] = [
       'Saber si cambia la cuota o la base del impuesto a las bebidas saborizadas.',
     reportDays: ['lun', 'jue'],
     reportHour: '09:00',
+    period: 'mes',
+    periodYear: '2026',
+    periodMonth: '11',
+    periodFrom: '',
+    periodTo: '',
     words: ['IEPS', 'cuota', 'litro'],
     topics: ['impuestos', 'bebidas saborizadas'],
     sourceIds: [...allTaskSourceIds],
