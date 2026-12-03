@@ -4,6 +4,7 @@ import {
   TaskFields,
   type TaskDraft,
 } from '@/features/tareas/components/task-fields'
+import { TaskWorkLayout } from '@/features/tareas/components/task-work-summary'
 import { exampleTasks } from '@/features/tareas/data/example-tasks'
 import { exampleSession } from '@/features/inicio'
 import { ProposalShell } from '@/features/shell'
@@ -78,22 +79,24 @@ export function TareaFichaPage() {
                   event.preventDefault()
                 }}
               >
-                <TaskFields
-                  draft={draft}
-                  onChange={setDraft}
-                  idPrefix={task.theme}
-                  clientLocked
-                />
-                {draft.sourceIds.length > 0 ? null : (
-                  <p className="text-xs text-norma-subtle">
-                    Marca al menos una fuente para guardar.
-                  </p>
-                )}
-                <div className="flex justify-end">
-                  <Button type="submit" disabled={draft.sourceIds.length === 0}>
-                    Guardar
-                  </Button>
-                </div>
+                <TaskWorkLayout draft={draft}>
+                  <TaskFields
+                    draft={draft}
+                    onChange={setDraft}
+                    idPrefix={task.theme}
+                    clientLocked
+                  />
+                  {draft.sourceIds.length > 0 ? null : (
+                    <p className="text-xs text-norma-subtle">
+                      Marca al menos una fuente para guardar.
+                    </p>
+                  )}
+                  <div className="flex justify-end">
+                    <Button type="submit" disabled={draft.sourceIds.length === 0}>
+                      Guardar
+                    </Button>
+                  </div>
+                </TaskWorkLayout>
               </form>
             ) : null}
           </>

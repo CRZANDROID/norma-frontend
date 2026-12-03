@@ -3,6 +3,7 @@ import {
   TaskFields,
   type TaskDraft,
 } from '@/features/tareas/components/task-fields'
+import { TaskWorkLayout } from '@/features/tareas/components/task-work-summary'
 import { taskClients } from '@/features/tareas/data/example-tasks'
 import { Button } from '@/shared/ui/button'
 import { Modal } from '@/shared/ui/modal'
@@ -54,20 +55,22 @@ export function TaskNewForm({ onClose }: TaskNewFormProps) {
       }}
     >
       <form className="flex flex-col gap-4" onSubmit={onSubmit}>
-        <TaskFields draft={draft} onChange={setDraft} idPrefix="nueva" />
-        {canSave ? null : (
-          <p className="text-xs text-norma-subtle">
-            Marca al menos una fuente para guardar.
-          </p>
-        )}
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="outline" onClick={onClose}>
-            Cancelar
-          </Button>
-          <Button type="submit" disabled={!canSave}>
-            Agregar tarea
-          </Button>
-        </div>
+        <TaskWorkLayout draft={draft}>
+          <TaskFields draft={draft} onChange={setDraft} idPrefix="nueva" />
+          {canSave ? null : (
+            <p className="text-xs text-norma-subtle">
+              Marca al menos una fuente para guardar.
+            </p>
+          )}
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="outline" onClick={onClose}>
+              Cancelar
+            </Button>
+            <Button type="submit" disabled={!canSave}>
+              Agregar tarea
+            </Button>
+          </div>
+        </TaskWorkLayout>
       </form>
     </Modal>
   )
