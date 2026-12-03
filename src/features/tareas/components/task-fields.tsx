@@ -47,6 +47,36 @@ function chipsOf(value: string) {
     .filter(Boolean)
 }
 
+function Block({
+  id,
+  title,
+  hint,
+  children,
+}: {
+  id: string
+  title: string
+  hint?: string
+  children: ReactNode
+}) {
+  return (
+    <section
+      className="flex flex-col gap-4 rounded-2xl border border-[#D5DBE4] bg-[#F5F7F9] p-5"
+      aria-labelledby={id}
+    >
+      <div className="flex flex-col gap-1">
+        <h2
+          id={id}
+          className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold text-[#142744]"
+        >
+          {title}
+        </h2>
+        {hint ? <p className="m-0 text-[13px] leading-5 text-[#596679]">{hint}</p> : null}
+      </div>
+      {children}
+    </section>
+  )
+}
+
 function Field({
   id,
   label,
@@ -149,6 +179,7 @@ export function TaskFields({
 
   return (
     <div className="flex flex-col gap-4">
+      <Block id={`${idPrefix}-s1`} title="1. Cliente, nombre y objetivo">
       <Field id={`${idPrefix}-nombre`} label="Nombre de la tarea">
         <Input
           id={`${idPrefix}-nombre`}
@@ -188,6 +219,12 @@ export function TaskFields({
         <SuggestionChips label="Palabras" value={draft.words} tone="signal" />
         <SuggestionChips label="Temas" value={draft.topics} tone="accent" />
       </div>
+      </Block>
+      <Block
+        id={`${idPrefix}-s2`}
+        title="2. Dónde buscar"
+        hint="Las fuentes de este cliente. Se desmarcan las que esta tarea no usa."
+      >
       <EntityLinkPicker
         label="Fuentes del cliente"
         options={clientSources.map((source) => ({
@@ -200,6 +237,12 @@ export function TaskFields({
         compact
         defaultOpen
       />
+      </Block>
+      <Block
+        id={`${idPrefix}-s3`}
+        title="3. Horario"
+        hint="El de búsqueda es del cliente. El pre-reporte es solo de esta tarea."
+      >
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-busqueda`}>Horario de búsqueda</Label>
         <label className="flex items-start gap-2 text-xs text-norma-subtle">
@@ -283,31 +326,39 @@ export function TaskFields({
           />
         </Field>
       </div>
-      <section className="flex flex-col gap-4" aria-label="Reporte">
-        <h2 className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold">
-          Reporte
-        </h2>
-        <div className="space-y-2">
-          <Label>Formato</Label>
-          <p className="text-xs text-norma-subtle">Una sola elección para toda la tarea.</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Formato del reporte">
-            {reportFormats.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                size="sm"
-                variant={draft.format === item.id ? 'default' : 'outline'}
-                aria-pressed={draft.format === item.id}
-                onClick={() => patch({ format: item.id })}
-              >
-                {item.label}
-              </Button>
-            ))}
+      </Block>
+      <Block
+        id={`${idPrefix}-s4`}
+        title="4. Reporte y envío"
+        hint="Qué incluye el reporte y quién lo recibe."
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field id={`${idPrefix}-formato`} label="Formato del reporte">
+            <Select
+              id={`${idPrefix}-formato`}
+              value={draft.format}
+              options={reportFormats.map((item) => ({
+                value: item.id,
+                label: item.label,
+              }))}
+              onValueChange={(format) =>
+                patch({ format: format as TaskDraft['format'] })
+              }
+            />
+            <p className="text-xs text-norma-subtle">Una sola elección para toda la tarea.</p>
+          </Field>
+          <div className="space-y-1.5">
+            <Label>Responsable</Label>
+            <div className="flex min-h-10 items-center gap-2">
+              <span className="flex size-8 items-center justify-center rounded-full bg-[linear-gradient(45deg,#395EAD,#883FA0_50%,#D34784)] text-xs font-semibold text-white">
+                {exampleSession.initials}
+              </span>
+              <span className="text-sm font-semibold text-[#142744]">{exampleSession.name}</span>
+            </div>
+            <p className="text-xs text-norma-subtle">
+              Es quien tiene la sesión activa. Solo se muestra.
+            </p>
           </div>
-        </div>
-        <div className="space-y-1.5">
-          <Label>Responsable</Label>
-          <p className="m-0 text-sm text-norma-fg">{exampleSession.name}</p>
         </div>
         <Field id={`${idPrefix}-dirigido`} label="Dirigido a">
           <Select
@@ -315,67 +366,75 @@ export function TaskFields({
             value={draft.directedTo}
             options={clientContacts.map((person) => ({
               value: person.name,
-              label: person.name,
+              label: `${person.name}${person.role ? ` · ${person.role}` : ''}`,
             }))}
             onValueChange={(directedTo) => patch({ directedTo })}
           />
-        </Field>
-        <fieldset className="flex flex-col gap-2 border-0 p-0">
-          <legend className="text-[11px] font-medium tracking-[0.14em] text-norma-subtle uppercase">
-            Contactos del cliente que lo reciben
-          </legend>
-          {clientContacts.map((person) => (
-            <label
-              key={person.name}
-              className="flex min-h-11 items-center gap-3 rounded-lg border border-norma-border px-3 text-sm font-normal"
-            >
-              <input
-                type="checkbox"
-                className="size-4 accent-[#26468A]"
-                checked={(draft.clientRecipients ?? []).includes(person.name)}
-                onChange={() =>
-                  patch({
-                    clientRecipients: toggleName(draft.clientRecipients ?? [], person.name),
-                  })
-                }
-              />
-              <span>
-                {person.name}
-                <span className="text-norma-subtle"> · {person.role}</span>
-              </span>
-            </label>
-          ))}
-        </fieldset>
-        <fieldset className="flex flex-col gap-2 border-0 p-0">
-          <legend className="text-[11px] font-medium tracking-[0.14em] text-norma-subtle uppercase">
-            Analistas que también lo reciben
-          </legend>
-          <p className="m-0 text-xs text-norma-subtle">
-            Incluido el responsable. Solo reciben. No autorizan.
+          <p className="text-xs text-norma-subtle">
+            Su nombre y cargo encabezan el reporte. Siempre lo recibe.
           </p>
-          {taskAnalysts.map((name) => (
-            <label
-              key={name}
-              className="flex min-h-11 items-center gap-3 rounded-lg border border-norma-border px-3 text-sm font-normal"
-            >
-              <input
-                type="checkbox"
-                className="size-4 accent-[#26468A]"
-                checked={(draft.analystRecipients ?? []).includes(name)}
-                onChange={() =>
-                  patch({
-                    analystRecipients: toggleName(draft.analystRecipients ?? [], name),
-                  })
-                }
-              />
-              {name}
-              {name === exampleSession.name ? (
-                <span className="text-norma-subtle"> · responsable</span>
-              ) : null}
-            </label>
-          ))}
-        </fieldset>
-      </section>
+        </Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
+            <legend className="p-0 text-[13px] font-semibold text-[#142744]">
+              Contactos del cliente que lo reciben
+            </legend>
+            {clientContacts.map((person) => (
+              <label key={person.name} className="flex min-h-11 items-start gap-3 py-1 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-1 size-4 accent-[#26468A]"
+                  checked={(draft.clientRecipients ?? []).includes(person.name)}
+                  onChange={() =>
+                    patch({
+                      clientRecipients: toggleName(draft.clientRecipients ?? [], person.name),
+                    })
+                  }
+                />
+                <span className="flex flex-col">
+                  <span>
+                    {person.name}
+                    {person.role ? (
+                      <span className="text-[#596679]"> · {person.role}</span>
+                    ) : null}
+                  </span>
+                  <span className="font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#596679]">
+                    {person.email}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
+            <legend className="p-0 text-[13px] font-semibold text-[#142744]">
+              Analistas que también lo reciben
+            </legend>
+            {taskAnalysts.map((name) => (
+              <label key={name} className="flex min-h-11 items-center gap-3 py-1 text-sm">
+                <input
+                  type="checkbox"
+                  className="size-4 accent-[#26468A]"
+                  checked={(draft.analystRecipients ?? []).includes(name)}
+                  onChange={() =>
+                    patch({
+                      analystRecipients: toggleName(draft.analystRecipients ?? [], name),
+                    })
+                  }
+                />
+                <span>
+                  {name}
+                  {name === exampleSession.name ? (
+                    <span className="text-[#596679]"> (tú)</span>
+                  ) : null}
+                </span>
+              </label>
+            ))}
+            <p className="m-0 text-xs text-[#596679]">
+              Incluido el responsable. Solo reciben. No autorizan.
+            </p>
+          </fieldset>
+        </div>
+      </Block>
     </div>
   )
 }
