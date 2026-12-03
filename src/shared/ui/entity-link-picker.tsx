@@ -129,7 +129,7 @@ export function EntityLinkPicker({
           disabled && 'opacity-60',
         )}
       >
-        <div className="flex min-h-11 items-stretch">
+        <div className="flex min-h-11 flex-col min-[480px]:flex-row min-[480px]:items-stretch">
           <div className="relative min-w-0 flex-1">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-norma-subtle"
@@ -153,44 +153,46 @@ export function EntityLinkPicker({
             />
           </div>
 
-          {!disabled && options.length > 0 ? (
-            <div className="flex shrink-0 items-center gap-0.5 border-l border-norma-border/80 px-1">
-              <button
-                type="button"
-                disabled={filtered.length === 0 || !open}
-                onClick={selectAllVisible}
-                className="rounded-xl px-2 py-1.5 text-[11px] font-medium text-norma-signal transition-colors hover:bg-norma-signal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-norma-accent/45 disabled:opacity-35"
-              >
-                Todas
-              </button>
-              <button
-                type="button"
-                disabled={selectedIds.length === 0}
-                onClick={clearAll}
-                className="rounded-xl px-2 py-1.5 text-[11px] font-medium text-norma-muted transition-colors hover:bg-norma-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-norma-accent/45 disabled:opacity-35"
-              >
-                Limpiar
-              </button>
-            </div>
-          ) : null}
+          <div className="flex shrink-0 items-center border-t border-norma-border/80 min-[480px]:border-t-0 min-[480px]:border-l">
+            {!disabled && options.length > 0 ? (
+              <div className="flex items-center gap-0.5 px-1">
+                <button
+                  type="button"
+                  disabled={filtered.length === 0 || !open}
+                  onClick={selectAllVisible}
+                  className="rounded-xl px-2 py-1.5 text-[11px] font-medium text-norma-signal transition-colors hover:bg-norma-signal/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-norma-accent/45 disabled:opacity-35"
+                >
+                  Todas
+                </button>
+                <button
+                  type="button"
+                  disabled={selectedIds.length === 0}
+                  onClick={clearAll}
+                  className="rounded-xl px-2 py-1.5 text-[11px] font-medium text-norma-muted transition-colors hover:bg-norma-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-norma-accent/45 disabled:opacity-35"
+                >
+                  Limpiar
+                </button>
+              </div>
+            ) : null}
 
-          <button
-            type="button"
-            disabled={disabled || loading}
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpen((v) => !v)}
-            className="inline-flex min-w-11 items-center justify-center border-l border-norma-border/80 text-norma-muted transition-colors hover:bg-norma-surface hover:text-norma-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-norma-accent/45 disabled:opacity-40"
-            aria-label={open ? 'Ocultar catálogo' : 'Mostrar catálogo'}
-          >
-            <motion.span
-              animate={{ rotate: open ? 180 : 0 }}
-              transition={{ duration: duration.fast, ease: easeOut }}
-              className="inline-flex"
+            <button
+              type="button"
+              disabled={disabled || loading}
+              aria-expanded={open}
+              aria-controls={panelId}
+              onClick={() => setOpen((v) => !v)}
+              className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center border-l border-norma-border/80 text-norma-muted transition-colors hover:bg-norma-surface hover:text-norma-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-norma-accent/45 disabled:opacity-40"
+              aria-label={open ? 'Ocultar catálogo' : 'Mostrar catálogo'}
             >
-              <ChevronDown className="size-4" aria-hidden />
-            </motion.span>
-          </button>
+              <motion.span
+                animate={{ rotate: open ? 180 : 0 }}
+                transition={{ duration: duration.fast, ease: easeOut }}
+                className="inline-flex"
+              >
+                <ChevronDown className="size-4" aria-hidden />
+              </motion.span>
+            </button>
+          </div>
         </div>
 
         <AnimatePresence initial={false}>
@@ -341,7 +343,7 @@ export function EntityLinkPicker({
                               <Check className="size-3 stroke-[3]" />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate text-sm font-medium text-norma-fg">
+                              <span className="block text-sm font-medium break-words text-norma-fg">
                                 {opt.title}
                               </span>
                               {opt.subtitle ? (

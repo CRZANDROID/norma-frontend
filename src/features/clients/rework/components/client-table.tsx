@@ -49,21 +49,19 @@ export function ClientTable({
         </div>
       </div>
       <div className="overflow-auto">
-        <table className="w-full min-w-[980px] border-separate border-spacing-0 text-sm">
+        <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-sm min-[1100px]:min-w-0 min-[1100px]:table-fixed">
           <caption className="sr-only">Clientes</caption>
           <thead>
             <tr className="bg-[#F5F7F9] text-left text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
-              <th className="sticky left-0 z-[1] h-11 w-12 bg-[#F5F7F9] px-3 text-center">
-                #
-              </th>
-              <th className="sticky left-12 z-[1] h-11 bg-[#F5F7F9] px-3">
-                Cliente
-              </th>
+              <th className="h-11 w-12 px-3 text-center">#</th>
+              <th className="h-11 px-3">Cliente</th>
               <th className="h-11 px-3">Razón social y RFC</th>
               <th className="h-11 px-3">Giro</th>
               <th className="h-11 px-3">Contacto principal</th>
               <th className="h-11 px-3">Tareas</th>
-              <th className="h-11 px-3 text-center">Opciones</th>
+              <th className="sticky right-0 z-[1] h-11 bg-[#F5F7F9] px-3 text-center shadow-[-8px_0_8px_-8px_rgba(20,39,68,0.18)] min-[1100px]:static min-[1100px]:shadow-none">
+                Opciones
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -71,11 +69,11 @@ export function ClientTable({
               clients.map((client, index) => {
                 const contact = client.contacts[client.principal] ?? client.contacts[0]
                 return (
-                  <tr key={client.key} className="hover:bg-[#F2F7FF]">
-                    <td className="sticky left-0 border-b border-[#EAEDF2] bg-white px-3 py-3 text-center font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#596679]">
+                  <tr key={client.key} className="group hover:bg-[#F2F7FF]">
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 text-center font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#596679]">
                       {index + 1}
                     </td>
-                    <td className="sticky left-12 border-b border-[#EAEDF2] bg-white px-3 py-3">
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 break-words">
                       <Link
                         to={`/clientes/${client.key}`}
                         className="font-semibold text-[#142744] underline decoration-[#B4BECE] underline-offset-3 hover:text-[#26468A]"
@@ -83,21 +81,21 @@ export function ClientTable({
                         {client.name}
                       </Link>
                     </td>
-                    <td className="border-b border-[#EAEDF2] px-3 py-3">
-                      <span className="block max-w-[280px] truncate">
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 break-words">
+                      <span className="block">
                         {client.legalName || 'Sin datos fiscales'}
                       </span>
                       <span className="font-[JetBrains_Mono,Menlo,Consolas,monospace] text-[13px] text-[#596679]">
                         {client.rfc || '—'}
                       </span>
                     </td>
-                    <td className="max-w-[240px] truncate border-b border-[#EAEDF2] px-3 py-3">
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 break-words">
                       {client.giro || '—'}
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3">
                       {contact?.name ? (
                         <>
-                          <span className="block truncate">
+                          <span className="block break-words">
                             {contact.name}
                             {contact.role ? (
                               <span className="text-[#596679]"> · {contact.role}</span>
@@ -114,7 +112,7 @@ export function ClientTable({
                         <span className="text-[#596679]">Sin contactos</span>
                       )}
                     </td>
-                    <td className="max-w-[160px] border-b border-[#EAEDF2] px-3 py-3 text-[#142744]">
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 break-words text-[#142744]">
                       {client.tasks.length === 0 ? (
                         <span className="text-[#596679]">Sin tareas</span>
                       ) : (
@@ -124,13 +122,13 @@ export function ClientTable({
                               ? '1 tarea'
                               : `${client.tasks.length} tareas`}
                           </span>
-                          <span className="block truncate text-[13px] text-[#596679]">
+                          <span className="block break-words text-[13px] text-[#596679]">
                             {client.tasks[0]}
                           </span>
                         </>
                       )}
                     </td>
-                    <td className="border-b border-[#EAEDF2] px-3 py-3 text-center">
+                    <td className="sticky right-0 z-[1] border-b border-[#EAEDF2] bg-white px-3 py-3 text-center shadow-[-8px_0_8px_-8px_rgba(20,39,68,0.18)] group-hover:bg-[#F2F7FF] min-[1100px]:static min-[1100px]:shadow-none">
                       <span className="inline-flex justify-center gap-0.5">
                         <Link
                           to={`/clientes/${client.key}`}
