@@ -25,6 +25,8 @@ export type ExampleTask = {
   sourceIds: string[]
   recipientIds: string[]
   status: TaskStatus
+  active: boolean
+  archived: boolean
   findings: ExampleFinding[]
   rounds: TaskRound[]
 }
@@ -98,6 +100,8 @@ export const exampleTasks: ExampleTask[] = [
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
     recipientIds: ['mariana', 'jorge'],
     status: 'curso',
+    active: true,
+    archived: false,
     rounds: [
       {
         at: '12 nov 2026, 10:15',
@@ -134,6 +138,8 @@ export const exampleTasks: ExampleTask[] = [
     sourceIds: [...allTaskSourceIds],
     recipientIds: ['mariana'],
     status: 'listo',
+    active: true,
+    archived: false,
     rounds: [
       {
         at: '11 nov 2026, 09:00',

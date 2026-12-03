@@ -18,6 +18,8 @@ const paths = {
   edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   hist: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2',
   x: 'M6 6l12 12M18 6L6 18',
+  trash: 'M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M7 7l1 13h8l1-13',
+  restore: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5',
 } as const
 
 export type MenuIconName = keyof typeof paths

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { TaskTraceDrawer } from '@/features/tareas/components/task-trace'
 import {
   exampleTasks,
+  taskClients,
   taskStatusLabel,
   type ExampleTask,
   type TaskStatus,
@@ -30,18 +31,31 @@ const statusClass: Record<TaskStatus, string> = {
 }
 
 export function TaskCatalog() {
+  const [tasks, setTasks] = useState(exampleTasks)
   const [query, setQuery] = useState('')
+  const [client, setClient] = useState('todos')
+  const [archivedView, setArchivedView] = useState(false)
+  const [pendingArchive, setPendingArchive] = useState<string | null>(null)
   const [filter, setFilter] = useState<'todos' | TaskStatus>('todos')
   const [traceTheme, setTraceTheme] = useState<string | null>(null)
-  const traced = exampleTasks.find((task) => task.theme === traceTheme) ?? null
+  const traced = tasks.find((task) => task.theme === traceTheme) ?? null
+  const confirming = tasks.find((task) => task.theme === pendingArchive) ?? null
   const needle = query.trim().toLowerCase()
-  const visible = exampleTasks.filter((task) => {
-    if (filter !== 'todos' && task.status !== filter) return false
+  const pool = tasks.filter((task) => task.archived === archivedView)
+  const visible = pool.filter((task) => {
+    if (!archivedView && filter !== 'todos' && task.status !== filter) return false
+    if (client !== 'todos' && task.client !== client) return false
     if (!needle) return true
-    return `${task.client} ${task.name}`.toLowerCase().includes(needle)
+    return `${task.name} ${task.pdfTitle} ${task.client}`.toLowerCase().includes(needle)
   })
   const count = (status: TaskStatus) =>
-    exampleTasks.filter((task) => task.status === status).length
+    tasks.filter((task) => !task.archived && task.status === status).length
+
+  function patchTask(theme: string, partial: Partial<ExampleTask>) {
+    setTasks((current) =>
+      current.map((task) => (task.theme === theme ? { ...task, ...partial } : task)),
+    )
+  }
 
   return (
     <>
@@ -86,10 +100,41 @@ export function TaskCatalog() {
               id="buscar-tareas"
               className="h-10 w-full rounded-lg border border-[#738095] bg-white pr-3 pl-10 text-sm outline-none placeholder:text-[#738095] focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]"
               value={query}
-              placeholder="Buscar por cliente o nombre"
+              placeholder="Buscar por nombre, título del PDF o cliente"
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
+          <label className="sr-only" htmlFor="filtro-cliente">
+            Cliente
+          </label>
+          <select
+            id="filtro-cliente"
+            className="h-10 w-[220px] rounded-lg border border-[#738095] bg-white px-3 text-sm text-[#142744] outline-none focus:border-[#395EAD] focus:shadow-[0_0_0_3px_#C8DBFF]"
+            value={client}
+            onChange={(event) => setClient(event.target.value)}
+          >
+            <option value="todos">Todos los clientes</option>
+            {taskClients.map((item) => (
+              <option key={item.name} value={item.name}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+          <label className="ml-auto flex items-center gap-2 text-sm text-[#434E5F]">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={archivedView}
+              aria-label="Ver archivadas"
+              className={`flex h-6 w-11 cursor-pointer items-center rounded-full border-0 p-0.5 ${archivedView ? 'bg-[#26468A]' : 'bg-[#738095]'}`}
+              onClick={() => setArchivedView((current) => !current)}
+            >
+              <span
+                className={`size-5 rounded-full bg-white transition-transform ${archivedView ? 'translate-x-5' : ''}`}
+              />
+            </button>
+            Ver archivadas
+          </label>
         </div>
         <div className="overflow-auto">
           <table className="w-full min-w-[720px] border-separate border-spacing-0 text-sm">
@@ -126,11 +171,34 @@ export function TaskCatalog() {
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3">{reportWhen(task)}</td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3">
-                      <span
-                        className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-semibold ${statusClass[task.status]}`}
-                      >
-                        {taskStatusLabel(task.status)}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {task.archived ? (
+                          <span className="text-[13px] text-[#596679]">Archivada</span>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={task.active}
+                              aria-label={`${task.active ? 'Pausar' : 'Activar'} ${task.name}`}
+                              className={`flex h-6 w-11 cursor-pointer items-center rounded-full border-0 p-0.5 ${task.active ? 'bg-[#26468A]' : 'bg-[#738095]'}`}
+                              onClick={() => patchTask(task.theme, { active: !task.active })}
+                            >
+                              <span
+                                className={`size-5 rounded-full bg-white transition-transform ${task.active ? 'translate-x-5' : ''}`}
+                              />
+                            </button>
+                            <span className={task.active ? 'font-semibold' : 'text-[#596679]'}>
+                              {task.active ? 'Activa' : 'Pausada'}
+                            </span>
+                          </>
+                        )}
+                        <span
+                          className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-semibold ${statusClass[task.status]}`}
+                        >
+                          {taskStatusLabel(task.status)}
+                        </span>
+                      </div>
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3 text-center">
                       <span className="inline-flex justify-center gap-0.5">
@@ -151,6 +219,29 @@ export function TaskCatalog() {
                         >
                           <MenuIcon name="hist" size={18} strokeWidth={1.75} />
                         </button>
+                        {task.archived ? (
+                          <button
+                            type="button"
+                            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#26468A] hover:bg-[#E3EDFF]"
+                            aria-label={`Restaurar ${task.name}`}
+                            title="Restaurar"
+                            onClick={() =>
+                              patchTask(task.theme, { archived: false, active: true })
+                            }
+                          >
+                            <MenuIcon name="restore" size={18} strokeWidth={1.75} />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#B92323] hover:bg-[#FFE3DF]"
+                            aria-label={`Eliminar ${task.name}`}
+                            title="Eliminar"
+                            onClick={() => setPendingArchive(task.theme)}
+                          >
+                            <MenuIcon name="trash" size={18} strokeWidth={1.75} />
+                          </button>
+                        )}
                       </span>
                     </td>
                   </tr>
@@ -158,7 +249,9 @@ export function TaskCatalog() {
               ) : (
                 <tr>
                   <td colSpan={7} className="px-8 py-8 text-center font-semibold">
-                    No hay tareas con estos filtros.
+                    {archivedView
+                      ? 'No hay tareas archivadas.'
+                      : 'No hay tareas con estos filtros.'}
                   </td>
                 </tr>
               )}
@@ -166,9 +259,54 @@ export function TaskCatalog() {
           </table>
         </div>
         <div className="border-t border-[#D5DBE4] bg-[#F5F7F9] px-5 py-3 text-[13px] text-[#596679]">
-          Mostrando {visible.length} de {exampleTasks.length} tareas
+          Mostrando {visible.length} de {pool.length} tareas
+          {archivedView ? ' archivadas' : ''}
         </div>
       </section>
+      {confirming ? (
+        <div
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[rgba(13,26,48,0.45)] px-4"
+          onClick={() => setPendingArchive(null)}
+        >
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="archivar-tarea"
+            className="w-full max-w-[460px] rounded-3xl bg-white p-6 text-[#142744] shadow-[0_18px_40px_rgba(20,39,68,0.18)]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2
+              id="archivar-tarea"
+              className="m-0 font-[Montserrat,Arial,sans-serif] text-xl leading-7 font-semibold"
+            >
+              ¿Eliminar la tarea?
+            </h2>
+            <p className="mt-2 text-sm text-[#434E5F]">
+              «{confirming.name}» saldrá del catálogo. No se borra: queda en el
+              historial de archivadas.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                className="inline-flex h-10 items-center rounded-lg border border-[#738095] bg-white px-4 text-sm font-semibold"
+                onClick={() => setPendingArchive(null)}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className="inline-flex h-10 items-center rounded-lg border-0 bg-[#B92323] px-4 text-sm font-semibold text-white"
+                onClick={() => {
+                  patchTask(confirming.theme, { archived: true, active: false })
+                  setPendingArchive(null)
+                }}
+              >
+                Archivar
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {traced ? (
         <TaskTraceDrawer
           name={traced.name}
