@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { MenuIcon } from '@/features/shell'
 import {
   askFindingExample,
   setFindingCategory,
@@ -210,54 +211,69 @@ export function ReportFindings({ report }: { report: ExampleReport }) {
               </span>
             ) : null}
             <p className="m-0 text-sm leading-5 text-[#434E5F]">{finding.detail}</p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-col gap-2">
+              <p className="m-0 text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
+                Fuentes de este hallazgo
+              </p>
               <a
                 href={finding.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center rounded-lg border border-[#738095] bg-white px-3 text-[13px] font-semibold text-[#142744] no-underline hover:bg-[#F5F7F9]"
+                className="flex min-h-11 items-center gap-2.5 rounded-lg border border-[#D5DBE4] px-3 py-1.5 text-[#142744] no-underline hover:bg-[#F2F7FF]"
               >
-                Ver la fuente
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium">{finding.source}</span>
+                  <span className="block truncate font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#26468A]">
+                    {finding.link}
+                  </span>
+                </span>
+                <MenuIcon name="ext" size={18} strokeWidth={1.75} className="shrink-0 text-[#596679]" />
+                <span className="sr-only">abre la fuente original en otra pestaña</span>
               </a>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {locked ? null : (
+                <>
+                  <label className="sr-only" htmlFor={`cat-${finding.id}`}>
+                    Categoría
+                  </label>
+                  <select
+                    id={`cat-${finding.id}`}
+                    className="h-8 w-auto rounded-lg border border-[#738095] bg-white px-3 text-[13px] text-[#142744]"
+                    value={finding.category}
+                    aria-label={`Categoría de ${finding.title}`}
+                    onChange={(event) =>
+                      setFindingCategory(
+                        report.id,
+                        finding.id,
+                        event.target.value as FindingCategory,
+                      )
+                    }
+                  >
+                    <option value="critico">Crítico</option>
+                    <option value="importante">Importante</option>
+                    <option value="posible">Posible interés</option>
+                    <option value="contexto">Contexto</option>
+                  </select>
+                </>
+              )}
               <button
                 type="button"
                 className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-[#738095] bg-white px-3 text-[13px] font-semibold text-[#142744] hover:bg-[#F5F7F9] disabled:opacity-40"
                 disabled={finding.example}
                 onClick={() => askFindingExample(report.id, finding.id)}
               >
-                Preguntarle a Norma
+                Preguntar a NORMA
               </button>
-              <button
-                type="button"
-                className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-[#738095] bg-white px-3 text-[13px] font-semibold text-[#26468A] hover:bg-[#F5F7F9] disabled:cursor-not-allowed disabled:opacity-40"
-                disabled={locked}
-                onClick={() => setFindingsIncluded(report.id, [finding.id], !finding.included)}
-              >
-                {finding.included ? 'Sacar del reporte' : 'Incluir en el reporte'}
-              </button>
-              <label className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#142744]">
-                Clasificación
-                <select
-                  className="h-8 rounded-lg border border-[#738095] bg-white px-2 text-[13px] font-medium disabled:opacity-40"
-                  value={finding.category}
-                  disabled={locked}
-                  aria-label={`Clasificación de ${finding.title}`}
-                  onChange={(event) =>
-                    setFindingCategory(
-                      report.id,
-                      finding.id,
-                      event.target.value as FindingCategory,
-                    )
-                  }
+              {locked ? null : (
+                <button
+                  type="button"
+                  className="inline-flex h-8 cursor-pointer items-center rounded-lg border-0 bg-transparent px-3 text-[13px] font-semibold text-[#26468A] hover:bg-[#F2F7FF]"
+                  onClick={() => setFindingsIncluded(report.id, [finding.id], !finding.included)}
                 >
-                  <option value="critico">Crítico</option>
-                  <option value="importante">Importante</option>
-                  <option value="posible">Posible interés</option>
-                  {finding.category === 'contexto' ? (
-                    <option value="contexto">Contexto</option>
-                  ) : null}
-                </select>
-              </label>
+                  {finding.included ? 'Sacar del reporte' : 'Incluir en el reporte'}
+                </button>
+              )}
             </div>
           </article>
         ))
