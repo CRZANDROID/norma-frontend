@@ -40,29 +40,12 @@ export type TaskDraft = {
 }
 
 const periodOptions = [
-  { id: 'anio', label: 'Por año' },
-  { id: 'mes', label: 'Por mes' },
+  { id: 'anio', label: 'Desde hace un año' },
+  { id: 'mes', label: 'Desde hace un mes' },
   { id: 'hoy', label: 'A partir de hoy' },
   { id: 'rango', label: 'Rango' },
   { id: 'historia', label: 'Toda la historia' },
 ] as const
-
-const periodMonths = [
-  ['1', 'Enero'],
-  ['2', 'Febrero'],
-  ['3', 'Marzo'],
-  ['4', 'Abril'],
-  ['5', 'Mayo'],
-  ['6', 'Junio'],
-  ['7', 'Julio'],
-  ['8', 'Agosto'],
-  ['9', 'Septiembre'],
-  ['10', 'Octubre'],
-  ['11', 'Noviembre'],
-  ['12', 'Diciembre'],
-] as const
-
-const periodYears = ['2024', '2025', '2026']
 
 const reportFormats = [
   { id: 'ejecutivo', label: 'Ejecutivo' },
@@ -293,34 +276,10 @@ export function TaskFields({
           ))}
         </div>
         {draft.period === 'anio' ? (
-          <Field id={`${idPrefix}-periodo-anio`} label="Año">
-            <Select
-              id={`${idPrefix}-periodo-anio`}
-              value={draft.periodYear}
-              options={periodYears.map((year) => ({ value: year, label: year }))}
-              onValueChange={(periodYear) => patch({ periodYear })}
-            />
-          </Field>
+          <p className="m-0 text-xs text-[#596679]">De hace un año hasta hoy.</p>
         ) : null}
         {draft.period === 'mes' ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field id={`${idPrefix}-periodo-mes`} label="Mes">
-              <Select
-                id={`${idPrefix}-periodo-mes`}
-                value={draft.periodMonth}
-                options={periodMonths.map(([value, label]) => ({ value, label }))}
-                onValueChange={(periodMonth) => patch({ periodMonth })}
-              />
-            </Field>
-            <Field id={`${idPrefix}-periodo-anio-mes`} label="Año">
-              <Select
-                id={`${idPrefix}-periodo-anio-mes`}
-                value={draft.periodYear}
-                options={periodYears.map((year) => ({ value: year, label: year }))}
-                onValueChange={(periodYear) => patch({ periodYear })}
-              />
-            </Field>
-          </div>
+          <p className="m-0 text-xs text-[#596679]">De hace un mes hasta hoy.</p>
         ) : null}
         {draft.period === 'rango' ? (
           <div className="grid gap-3 sm:grid-cols-2">
@@ -343,10 +302,9 @@ export function TaskFields({
           </div>
         ) : null}
         <p className="m-0 text-xs leading-5 text-[#596679]">
-          Entran hallazgos cuya fecha publicada cae aquí, si la página todavía
-          los muestra cuando se lee. Si la página ya se actualizó y esa
-          información ya no está, no hay forma de traerla. Toda la historia no
-          filtra por fecha.
+          El periodo se aplica a los hallazgos ya guardados, aunque la página ya
+          no los muestre. Si nunca se guardaron, no aparecen. Toda la historia
+          no filtra por fecha.
         </p>
       </div>
       <div className="space-y-2">
