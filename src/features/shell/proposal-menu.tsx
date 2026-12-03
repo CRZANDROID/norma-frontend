@@ -118,7 +118,8 @@ export function ProposalMenu({
         <div
           className={cn(
             'flex items-center gap-3 rounded-xl bg-white/8 p-3',
-            collapsed && 'min-[900px]:justify-center min-[900px]:p-2',
+            collapsed &&
+              'min-[900px]:flex-col min-[900px]:items-center min-[900px]:gap-1 min-[900px]:p-1',
           )}
         >
           <span
@@ -139,7 +140,7 @@ export function ProposalMenu({
             type="button"
             className={cn(
               'ml-auto flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[#D5DBE4] hover:bg-white/12 hover:text-white focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_#142744,0_0_0_4px_#709AEE]',
-              collapsed && 'min-[900px]:ml-0',
+              collapsed && 'min-[900px]:ml-0 min-[900px]:size-9',
             )}
             aria-label="Cerrar sesión"
             title="Cerrar sesión"

@@ -29,32 +29,28 @@ export const homeModules: HomeModule[] = [
     id: 'agentes',
     title: 'Tareas',
     icon: 'agente',
-    description:
-      'Catálogo de agentes investigadores: qué buscan, en qué fuentes y periodo, cuándo corren y si están activos.',
+    description: 'Qué buscar y cuándo armar el reporte.',
     to: '/tareas',
   },
   {
     id: 'reportes',
     title: 'Reportes',
     icon: 'informes',
-    description:
-      'Revisa, autoriza y envía lo que arman los agentes, con la trazabilidad de cada paso.',
+    description: 'Ver, descargar y enviar.',
     to: '/reportes',
   },
   {
     id: 'clientes',
     title: 'Clientes',
     icon: 'clientes',
-    description:
-      'Las empresas que atiende la consultora y quiénes reciben sus reportes.',
+    description: 'La empresa, sus contactos y su horario.',
     to: '/clientes',
   },
   {
     id: 'fuentes',
     title: 'Fuentes',
     icon: 'fuentes',
-    description:
-      'Páginas web, documentos y canales de YouTube que leen los agentes.',
+    description: 'Páginas y documentos que se leen.',
     to: '/fuentes',
   },
 ]
