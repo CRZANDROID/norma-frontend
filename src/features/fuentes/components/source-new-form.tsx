@@ -1,12 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { MenuIcon } from '@/features/shell'
 
-type SourceNewKind = 'web' | 'pdf' | 'word'
+type SourceNewKind = 'web' | 'documento'
 
 const kinds: { id: SourceNewKind; label: string }[] = [
   { id: 'web', label: 'Página web (enlace)' },
-  { id: 'pdf', label: 'PDF (archivo)' },
-  { id: 'word', label: 'Word (archivo)' },
+  { id: 'documento', label: 'Documento (PDF o Word)' },
 ]
 
 const scopes = ['Federal', 'Presidencia', 'Nuevo León', 'Jalisco', 'Ciudad de México']
@@ -89,7 +88,7 @@ export function SourceNewForm({ onClose }: SourceNewFormProps) {
                 Cargar desde mi equipo
                 <input
                   type="file"
-                  accept={kind === 'pdf' ? '.pdf,application/pdf' : '.doc,.docx,application/msword'}
+                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                   className="sr-only"
                   onChange={(event) => {
                     setFileName(event.target.files?.[0]?.name ?? '')
@@ -99,8 +98,7 @@ export function SourceNewForm({ onClose }: SourceNewFormProps) {
               </label>
             )}
             <span className="text-xs font-medium text-[#596679]">
-              {kind === 'pdf' ? 'PDF' : 'Word'}, hasta 25 MB. Si el documento está en una página,
-              agrégala como página web.
+              PDF o Word, hasta 25 MB. Si el documento está en una página, agrégala como página web.
             </span>
           </div>
           <label className="flex flex-col gap-1.5 text-[13px] font-semibold" htmlFor="nombre-archivo">
