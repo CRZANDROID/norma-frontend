@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import {
   updateClientSearch,
   useExampleClients,
@@ -101,6 +101,7 @@ export function TaskFields({
   clientLocked = false,
 }: TaskFieldsProps) {
   const reportDays = draft.reportDays ?? []
+  const [editingSearch, setEditingSearch] = useState(false)
   useExampleClients()
   const clientRecord = taskClientByName(draft.client)
   const searchDayIds = reportWeek
@@ -119,6 +120,7 @@ export function TaskFields({
   }
 
   function chooseClient(name: string) {
+    setEditingSearch(false)
     const next = taskClientByName(name)
     patch({ client: next.name, sourceIds: [...next.sourceIds] })
   }
@@ -178,9 +180,15 @@ export function TaskFields({
       />
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-busqueda`}>Horario de búsqueda</Label>
-        <p className="text-xs text-norma-subtle">
-          Este horario es del cliente y el cambio vale para todas sus tareas.
-        </p>
+        <label className="flex items-start gap-2 text-xs text-norma-subtle">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-4 accent-[#26468A]"
+            checked={editingSearch}
+            onChange={(event) => setEditingSearch(event.target.checked)}
+          />
+          Modificarlo cambia el inicio de todas las tareas de ese cliente.
+        </label>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Días de búsqueda">
           {reportWeek.map((day, index) => {
             const on = clientRecord.days[index] ?? false
@@ -191,6 +199,7 @@ export function TaskFields({
                 size="sm"
                 variant={on ? 'default' : 'outline'}
                 aria-pressed={on}
+                disabled={!editingSearch}
                 onClick={() =>
                   setClientSearch({
                     searchDays: on
@@ -209,6 +218,7 @@ export function TaskFields({
             id={`${idPrefix}-busqueda`}
             type="time"
             value={clientRecord.hour}
+            disabled={!editingSearch}
             onChange={(event) => setClientSearch({ searchHour: event.target.value })}
           />
         </Field>
