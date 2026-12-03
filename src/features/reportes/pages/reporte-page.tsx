@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ReportChat } from '@/features/reportes/components/report-chat'
+import { ReportLetter } from '@/features/reportes/components/report-letter'
 import { ReportFindings } from '@/features/reportes/components/report-findings'
 import { ReportOrigin } from '@/features/reportes/components/report-origin'
 import { ReportReviewGuide } from '@/features/reportes/components/report-review-guide'
@@ -105,30 +106,7 @@ export function ReportePage() {
               </p>
             )}
             <ReportOrigin report={report} />
-            {preview ? (
-              <section
-                className="flex flex-col gap-3 rounded-2xl border border-[#D5DBE4] bg-[#F5F7F9] p-5"
-                aria-label="Vista previa del PDF"
-              >
-                <p className="m-0 text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
-                  Vista previa
-                </p>
-                <p className="m-0 text-sm text-[#596679]">Así se leería. No es un archivo.</p>
-                <p className="m-0 font-semibold text-[#142744]">{report.title}</p>
-                <ul className="m-0 flex list-none flex-col gap-2 p-0">
-                  {included.length ? (
-                    included.map((finding) => (
-                      <li key={finding.id}>
-                        <p className="m-0 font-semibold">{finding.title}</p>
-                        <p className="m-0 text-sm text-[#434E5F]">{finding.detail}</p>
-                      </li>
-                    ))
-                  ) : (
-                    <li className="text-sm text-[#596679]">Ningún hallazgo entra al reporte.</li>
-                  )}
-                </ul>
-              </section>
-            ) : null}
+            {preview ? <ReportLetter report={report} /> : null}
             <div className="grid items-start gap-6 min-[1100px]:grid-cols-[minmax(0,1fr)_360px]">
               <ReportFindings report={report} />
               <div className="min-[1100px]:sticky min-[1100px]:top-20">
