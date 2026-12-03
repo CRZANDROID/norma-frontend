@@ -54,5 +54,6 @@ export const homeModules: HomeModule[] = [
     icon: 'fuentes',
     description:
       'Páginas web, documentos y canales de YouTube que leen los agentes.',
+    to: '/fuentes',
   },
 ]
