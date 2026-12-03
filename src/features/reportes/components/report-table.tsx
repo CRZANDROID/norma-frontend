@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ReportLetter } from '@/features/reportes/components/report-letter'
 import { ReportTraceDrawer } from '@/features/reportes/components/report-trace'
 import {
   reportRiskLabel,
@@ -78,6 +79,9 @@ export function ReportTable({ reports }: ReportTableProps) {
   })
   const filtering = status !== 'todos' || client !== 'todos' || needle.length > 0
   const traced = reports.find((report) => report.id === traceId) ?? null
+  const previewReport = preview
+    ? (reports.find((report) => report.id === preview.id) ?? preview)
+    : null
 
   return (
     <>
@@ -305,27 +309,15 @@ export function ReportTable({ reports }: ReportTableProps) {
       </section>
 
       <Modal
-        open={preview !== null}
-        title="Vista previa"
+        open={previewReport !== null}
+        title="Vista previa del PDF"
+        description="Simulación. No es un archivo."
+        className="max-h-[min(92vh,980px)] w-[min(96vw,960px)] overflow-y-auto"
         onOpenChange={(open) => {
           if (!open) setPreview(null)
         }}
       >
-        {preview ? (
-          <div className="flex flex-col gap-3 text-sm">
-            <p className="m-0 text-[13px] text-[#596679]">{preview.client}</p>
-            <p className="m-0 font-semibold text-[#142744]">{preview.title}</p>
-            <p className="m-0 text-[#596679]">{preview.task}</p>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0">
-              {preview.findings.map((finding) => (
-                <li key={finding.title}>
-                  <p className="m-0 font-semibold">{finding.title}</p>
-                  <p className="m-0 text-[#434E5F]">{finding.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
+        {previewReport ? <ReportLetter report={previewReport} /> : null}
       </Modal>
 
       <Modal
