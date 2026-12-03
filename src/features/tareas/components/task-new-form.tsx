@@ -42,8 +42,7 @@ export function TaskNewForm({ onClose }: TaskNewFormProps) {
     <Modal
       open
       title="Nueva tarea"
-      description="En la maqueta no se guarda."
-      className="max-h-[min(92vh,960px)] w-[min(96vw,1200px)] overflow-y-auto"
+      className="max-h-[min(92vh,960px)] w-[min(96vw,1200px)] overflow-y-auto border-0 bg-transparent shadow-none"
       onOpenChange={(open) => {
         if (!open) onClose()
       }}

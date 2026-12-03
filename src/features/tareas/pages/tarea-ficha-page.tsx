@@ -66,37 +66,29 @@ export function TareaFichaPage() {
               </h1>
             </div>
             {draft ? (
-              <section className="rounded-2xl border border-[#D5DBE4] bg-white p-6">
-                <form
-                  className="flex flex-col gap-4"
-                  onSubmit={(event: FormEvent) => {
-                    event.preventDefault()
-                  }}
-                >
-                  <TaskFields
-                    draft={draft}
-                    onChange={setDraft}
-                    idPrefix={task.theme}
-                    clientLocked
-                  />
-                  {draft.sourceIds.length > 0 ? null : (
-                    <p className="text-xs text-norma-subtle">
-                      Marca al menos una fuente para guardar.
-                    </p>
-                  )}
-                  <div className="flex justify-end">
-                    <Button
-                      type="submit"
-                      disabled={draft.sourceIds.length === 0}
-                    >
-                      Guardar
-                    </Button>
-                  </div>
-                </form>
-                <p className="mt-3 text-xs text-[#596679]">
-                  En la maqueta se puede ver y editar. Nada se guarda solo. El horario no cambia por tarea.
-                </p>
-              </section>
+              <form
+                className="flex flex-col gap-4"
+                onSubmit={(event: FormEvent) => {
+                  event.preventDefault()
+                }}
+              >
+                <TaskFields
+                  draft={draft}
+                  onChange={setDraft}
+                  idPrefix={task.theme}
+                  clientLocked
+                />
+                {draft.sourceIds.length > 0 ? null : (
+                  <p className="text-xs text-norma-subtle">
+                    Marca al menos una fuente para guardar.
+                  </p>
+                )}
+                <div className="flex justify-end">
+                  <Button type="submit" disabled={draft.sourceIds.length === 0}>
+                    Guardar
+                  </Button>
+                </div>
+              </form>
             ) : null}
           </>
         )}
