@@ -38,6 +38,7 @@ export const homeModules: HomeModule[] = [
     icon: 'informes',
     description:
       'Revisa, autoriza y envía lo que arman los agentes, con la trazabilidad de cada paso.',
+    to: '/reportes',
   },
   {
     id: 'clientes',

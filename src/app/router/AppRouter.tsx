@@ -13,6 +13,7 @@ import { ProtectedRoute } from '@/app/router/ProtectedRoute'
 import { LoginPage } from '@/features/auth'
 import { DashboardPage } from '@/features/dashboard'
 import { ClienteFichaPage, ClientesPage } from '@/features/clients'
+import { ReportePage, ReportesPage } from '@/features/reportes'
 import { TareaFichaPage, TareasPage } from '@/features/tareas'
 import { InicioPage } from '@/features/inicio'
 
@@ -90,6 +91,8 @@ const router = createBrowserRouter([
       { path: '/clientes/:clienteId', element: <ClienteFichaPage /> },
       { path: '/tareas', element: <TareasPage /> },
       { path: '/tareas/:tema', element: <TareaFichaPage /> },
+      { path: '/reportes', element: <ReportesPage /> },
+      { path: '/reportes/:reporteId', element: <ReportePage /> },
       {
         element: <ProtectedRoute />,
         children: [
