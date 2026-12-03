@@ -31,7 +31,6 @@ export type ExampleTask = {
   clientRecipients: string[]
   analystRecipients: string[]
   status: TaskStatus
-  statusLine: string
   active: boolean
   archived: boolean
   findings: ExampleFinding[]
@@ -117,8 +116,6 @@ export const exampleTasks: ExampleTask[] = [
     clientRecipients: ['Mariana Treviño', 'Jorge Salinas'],
     analystRecipients: ['Alejandra Mota', 'Ricardo Ibarra'],
     status: 'curso',
-    statusLine:
-      'Sigue juntando rondas. El viernes a las 18:00 el pre-reporte queda listo.',
     active: true,
     archived: false,
     rounds: [
@@ -168,7 +165,6 @@ export const exampleTasks: ExampleTask[] = [
     clientRecipients: ['Mariana Treviño'],
     analystRecipients: ['Alejandra Mota'],
     status: 'listo',
-    statusLine: 'El corte ya llegó. El pre-reporte espera en Reportes.',
     active: true,
     archived: false,
     rounds: [

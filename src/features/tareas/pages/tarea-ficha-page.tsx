@@ -4,10 +4,7 @@ import {
   TaskFields,
   type TaskDraft,
 } from '@/features/tareas/components/task-fields'
-import {
-  exampleTasks,
-  type TaskStatus,
-} from '@/features/tareas/data/example-tasks'
+import { exampleTasks } from '@/features/tareas/data/example-tasks'
 import { exampleSession } from '@/features/inicio'
 import { ProposalShell } from '@/features/shell'
 import { Button } from '@/shared/ui/button'
@@ -18,7 +15,6 @@ export function TareaFichaPage() {
   const navigate = useNavigate()
   const clear = useAuthStore((state) => state.clear)
   const task = exampleTasks.find((item) => item.theme === tema) ?? null
-  const [status, setStatus] = useState<TaskStatus>(task?.status ?? 'curso')
   const [draft, setDraft] = useState<TaskDraft | null>(
     task
       ? {
@@ -102,32 +98,6 @@ export function TareaFichaPage() {
                 </p>
               </section>
             ) : null}
-            <section className="flex flex-wrap items-center gap-4" aria-labelledby="tarea-estado">
-              <div className="flex flex-col gap-2">
-              <p id="tarea-estado" className="m-0 text-[13px] font-semibold">
-                Estado
-              </p>
-              <div className="inline-flex w-fit gap-1 rounded-[10px] bg-[#EAEDF2] p-1">
-                <button
-                  type="button"
-                  aria-pressed={status === 'curso'}
-                  className={`h-9 cursor-pointer rounded-md border-0 px-3.5 text-[13px] ${status === 'curso' ? 'bg-white font-semibold text-[#142744] shadow-[0_1px_3px_rgba(20,39,68,0.12)]' : 'bg-transparent font-medium text-[#434E5F]'}`}
-                  onClick={() => setStatus('curso')}
-                >
-                  En curso
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={status === 'listo'}
-                  className={`h-9 cursor-pointer rounded-md border-0 px-3.5 text-[13px] ${status === 'listo' ? 'bg-white font-semibold text-[#142744] shadow-[0_1px_3px_rgba(20,39,68,0.12)]' : 'bg-transparent font-medium text-[#434E5F]'}`}
-                  onClick={() => setStatus('listo')}
-                >
-                  Listo
-                </button>
-              </div>
-              </div>
-              <p className="m-0 text-sm leading-[22px] text-[#434E5F]">{task.statusLine}</p>
-            </section>
           </>
         )}
       </main>
