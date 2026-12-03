@@ -124,7 +124,12 @@ const seed: ExampleReport[] = [
       {
         at: '12 nov 2026, 10:18',
         who: 'NORMA',
-        change: 'armó el reporte con dos hallazgos.',
+        change: 'generó el PDF.',
+      },
+      {
+        at: '12 nov 2026, 11:02',
+        who: 'Alejandra Mota',
+        change: 'sacó el hallazgo Foro sobre publicidad de bebidas.',
       },
     ],
   },
@@ -180,12 +185,22 @@ const seed: ExampleReport[] = [
       {
         at: '11 nov 2026, 09:12',
         who: 'NORMA',
-        change: 'armó el reporte.',
+        change: 'generó el PDF.',
+      },
+      {
+        at: '11 nov 2026, 11:40',
+        who: 'Alejandra Mota',
+        change: 'sacó el hallazgo Comentario sobre la base del impuesto.',
       },
       {
         at: '11 nov 2026, 18:00',
         who: 'Alejandra Mota',
-        change: 'lo autorizó y se envió.',
+        change: 'autorizó el envío.',
+      },
+      {
+        at: '11 nov 2026, 18:00',
+        who: 'El correo',
+        change: 'salió.',
       },
     ],
   },
@@ -227,12 +242,17 @@ const seed: ExampleReport[] = [
       {
         at: '7 nov 2026, 08:40',
         who: 'NORMA',
-        change: 'armó el reporte.',
+        change: 'generó el PDF.',
       },
       {
         at: '7 nov 2026, 12:10',
         who: 'Ricardo Ibarra',
-        change: 'lo autorizó para el 16 nov a las 09:00.',
+        change: 'autorizó el envío para el 16 nov a las 09:00.',
+      },
+      {
+        at: '7 nov 2026, 12:10',
+        who: 'El correo',
+        change: 'todavía no sale.',
       },
     ],
   },
@@ -274,12 +294,17 @@ const seed: ExampleReport[] = [
       {
         at: '10 nov 2026, 11:05',
         who: 'NORMA',
-        change: 'armó el reporte.',
+        change: 'generó el PDF.',
       },
       {
         at: '10 nov 2026, 18:00',
         who: 'Alejandra Mota',
-        change: 'lo autorizó, pero el envío falló.',
+        change: 'autorizó el envío.',
+      },
+      {
+        at: '10 nov 2026, 18:00',
+        who: 'El correo',
+        change: 'no salió.',
       },
     ],
   },
@@ -354,7 +379,12 @@ export function authorizeReport(id: string) {
       {
         at: '14 nov 2026, 14:10',
         who: 'Alejandra Mota',
-        change: 'lo autorizó y se envió.',
+        change: 'autorizó el envío.',
+      },
+      {
+        at: '14 nov 2026, 14:10',
+        who: 'El correo',
+        change: 'salió.',
       },
     ],
   }))
@@ -396,11 +426,25 @@ export function setFindingsIncluded(reportId: string, findingIds: string[], incl
   const current = reports.find((report) => report.id === reportId)
   if (!current || current.status !== 'espera') return
   const ids = new Set(findingIds)
+  const changed = current.findings.filter(
+    (finding) => ids.has(finding.id) && finding.included !== included,
+  )
+  if (!changed.length) return
   patchReport(reportId, (report) => ({
     ...report,
     findings: report.findings.map((finding) =>
       ids.has(finding.id) ? { ...finding, included } : finding,
     ),
+    trace: [
+      ...report.trace,
+      ...changed.map((finding) => ({
+        at: '14 nov 2026, 14:15',
+        who: 'Alejandra Mota',
+        change: included
+          ? `volvió a incluir el hallazgo ${finding.title}.`
+          : `sacó el hallazgo ${finding.title}.`,
+      })),
+    ],
   }))
 }
 
@@ -417,7 +461,12 @@ export function retryReport(id: string) {
       {
         at: '14 nov 2026, 14:20',
         who: 'Alejandra Mota',
-        change: 'reintentó el envío y salió.',
+        change: 'reintentó el envío.',
+      },
+      {
+        at: '14 nov 2026, 14:20',
+        who: 'El correo',
+        change: 'salió.',
       },
     ],
   }))

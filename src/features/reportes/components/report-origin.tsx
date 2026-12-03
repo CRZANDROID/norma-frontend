@@ -15,23 +15,38 @@ function Note({ label, children }: { label: string; children: string }) {
   )
 }
 
-export function ReportOrigin({ report }: { report: ExampleReport }) {
+export function ReportOrigin({
+  report,
+  onTrace,
+}: {
+  report: ExampleReport
+  onTrace: () => void
+}) {
   const failed = report.runs.some((run) => run.outcome !== 'bien')
   return (
     <section
       className="flex flex-col gap-4 rounded-2xl border border-[#D5DBE4] bg-white p-5"
       aria-labelledby="generado"
     >
-      <div>
-        <h2
-          id="generado"
-          className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold"
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2
+            id="generado"
+            className="m-0 font-[Montserrat,Arial,sans-serif] text-base leading-6 font-semibold"
+          >
+            Así se generó este reporte
+          </h2>
+          <p className="m-0 text-[13px] text-[#596679]">
+            Contexto para quien revisa. No aparece en el PDF del cliente.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="inline-flex h-8 cursor-pointer items-center rounded-lg border-0 bg-transparent px-3 text-[13px] font-semibold text-[#26468A] hover:bg-[#F2F7FF]"
+          onClick={onTrace}
         >
-          Así se generó este reporte
-        </h2>
-        <p className="m-0 text-[13px] text-[#596679]">
-          Contexto para quien revisa. No aparece en el PDF del cliente.
-        </p>
+          Ver trazabilidad
+        </button>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="flex flex-col gap-2">

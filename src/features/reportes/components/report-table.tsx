@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ReportTraceDrawer } from '@/features/reportes/components/report-trace'
 import {
   reportRiskLabel,
   reportStatusLabel,
@@ -61,7 +62,7 @@ export function ReportTable({ reports }: ReportTableProps) {
   const [client, setClient] = useState('todos')
   const [preview, setPreview] = useState<ExampleReport | null>(null)
   const [download, setDownload] = useState<ExampleReport | null>(null)
-  const [trace, setTrace] = useState<ExampleReport | null>(null)
+  const [traceId, setTraceId] = useState<string | null>(null)
   const clients = useMemo(
     () => [...new Set(reports.map((report) => report.client))],
     [reports],
@@ -76,15 +77,7 @@ export function ReportTable({ reports }: ReportTableProps) {
       .includes(needle)
   })
   const filtering = status !== 'todos' || client !== 'todos' || needle.length > 0
-
-  useEffect(() => {
-    if (!trace) return
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') setTrace(null)
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [trace])
+  const traced = reports.find((report) => report.id === traceId) ?? null
 
   return (
     <>
@@ -277,7 +270,7 @@ export function ReportTable({ reports }: ReportTableProps) {
                           className={iconButton}
                           aria-label={`Ver trazabilidad de ${report.title}`}
                           title="Ver trazabilidad"
-                          onClick={() => setTrace(report)}
+                          onClick={() => setTraceId(report.id)}
                         >
                           <MenuIcon name="hist" size={18} strokeWidth={1.75} />
                         </button>
@@ -347,51 +340,12 @@ export function ReportTable({ reports }: ReportTableProps) {
         </p>
       </Modal>
 
-      {trace ? (
-        <div
-          className="fixed inset-0 z-40 flex justify-end bg-[rgba(13,26,48,0.45)]"
-          onClick={() => setTrace(null)}
-        >
-          <aside
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="trazo-reporte"
-            className="flex h-full w-full max-w-[500px] flex-col gap-5 overflow-y-auto bg-white p-6 text-[#142744] shadow-[0_18px_40px_rgba(20,39,68,0.18)]"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2
-                  id="trazo-reporte"
-                  className="m-0 font-[Montserrat,Arial,sans-serif] text-xl leading-7 font-semibold"
-                >
-                  Trazabilidad
-                </h2>
-                <p className="m-0 font-semibold text-[#434E5F]">{trace.title}</p>
-              </div>
-              <button
-                type="button"
-                className={iconButton}
-                aria-label="Cerrar"
-                onClick={() => setTrace(null)}
-              >
-                <MenuIcon name="x" size={20} strokeWidth={2} />
-              </button>
-            </div>
-            <ol className="m-0 flex list-none flex-col gap-3 p-0">
-              {trace.trace.map((entry) => (
-                <li key={`${entry.at}-${entry.change}`} className="text-sm">
-                  <span className="block font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#596679]">
-                    {entry.at}
-                  </span>
-                  <span>
-                    <span className="font-semibold">{entry.who}</span> {entry.change}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </aside>
-        </div>
+      {traced ? (
+        <ReportTraceDrawer
+          title={traced.title}
+          entries={traced.trace}
+          onClose={() => setTraceId(null)}
+        />
       ) : null}
     </>
   )

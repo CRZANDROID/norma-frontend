@@ -4,6 +4,7 @@ import { ReportChat } from '@/features/reportes/components/report-chat'
 import { ReportLetter } from '@/features/reportes/components/report-letter'
 import { ReportFindings } from '@/features/reportes/components/report-findings'
 import { ReportOrigin } from '@/features/reportes/components/report-origin'
+import { ReportTraceDrawer } from '@/features/reportes/components/report-trace'
 import { ReportReviewGuide } from '@/features/reportes/components/report-review-guide'
 import { ReportSteps } from '@/features/reportes/components/report-steps'
 import {
@@ -33,6 +34,7 @@ export function ReportePage() {
   const [guide, setGuide] = useState(true)
   const [preview, setPreview] = useState(false)
   const [download, setDownload] = useState(false)
+  const [trace, setTrace] = useState(false)
 
   function salir() {
     clear()
@@ -105,7 +107,7 @@ export function ReportePage() {
                     : 'Enviado. Solo se consulta. No se vuelve a mandar.'}
               </p>
             )}
-            <ReportOrigin report={report} />
+            <ReportOrigin report={report} onTrace={() => setTrace(true)} />
             <div className="grid items-start gap-6 min-[1100px]:grid-cols-[minmax(0,1fr)_360px]">
               <ReportFindings report={report} />
               <div className="min-[1100px]:sticky min-[1100px]:top-20">
@@ -123,6 +125,13 @@ export function ReportePage() {
             >
               <ReportLetter report={report} />
             </Modal>
+            {trace ? (
+              <ReportTraceDrawer
+                title={report.title}
+                entries={report.trace}
+                onClose={() => setTrace(false)}
+              />
+            ) : null}
             <Modal
               open={download}
               title="Descargar"
