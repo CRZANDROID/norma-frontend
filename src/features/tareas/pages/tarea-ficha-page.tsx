@@ -102,7 +102,8 @@ export function TareaFichaPage() {
                 </p>
               </section>
             ) : null}
-            <section className="flex flex-col gap-2" aria-labelledby="tarea-estado">
+            <section className="flex flex-wrap items-center gap-4" aria-labelledby="tarea-estado">
+              <div className="flex flex-col gap-2">
               <p id="tarea-estado" className="m-0 text-[13px] font-semibold">
                 Estado
               </p>
@@ -124,6 +125,8 @@ export function TareaFichaPage() {
                   Listo
                 </button>
               </div>
+              </div>
+              <p className="m-0 text-sm leading-[22px] text-[#434E5F]">{task.statusLine}</p>
             </section>
           </>
         )}
