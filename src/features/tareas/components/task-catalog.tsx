@@ -125,7 +125,7 @@ export function TaskCatalog() {
               type="button"
               role="switch"
               aria-checked={archivedView}
-              aria-label="Ver archivadas"
+              aria-label="Ver eliminadas"
               className={`flex h-6 w-11 cursor-pointer items-center rounded-full border-0 p-0.5 ${archivedView ? 'bg-[#26468A]' : 'bg-[#738095]'}`}
               onClick={() => setArchivedView((current) => !current)}
             >
@@ -133,7 +133,7 @@ export function TaskCatalog() {
                 className={`size-5 rounded-full bg-white transition-transform ${archivedView ? 'translate-x-5' : ''}`}
               />
             </button>
-            Ver archivadas
+            Ver eliminadas
           </label>
         </div>
         <div className="overflow-auto">
@@ -158,12 +158,16 @@ export function TaskCatalog() {
                       {index + 1}
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3">
-                      <Link
-                        to={`/tareas/${task.theme}`}
-                        className="font-semibold text-[#142744] underline decoration-[#B4BECE] underline-offset-3 hover:text-[#26468A]"
-                      >
-                        {task.name}
-                      </Link>
+                      {task.archived ? (
+                        <span className="font-semibold">{task.name}</span>
+                      ) : (
+                        <Link
+                          to={`/tareas/${task.theme}`}
+                          className="font-semibold text-[#142744] underline decoration-[#B4BECE] underline-offset-3 hover:text-[#26468A]"
+                        >
+                          {task.name}
+                        </Link>
+                      )}
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3">{task.client}</td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3 font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs">
@@ -173,7 +177,7 @@ export function TaskCatalog() {
                     <td className="border-b border-[#EAEDF2] px-3 py-3">
                       <div className="flex flex-wrap items-center gap-2">
                         {task.archived ? (
-                          <span className="text-[13px] text-[#596679]">Archivada</span>
+                          <span className="text-[13px] text-[#596679]">Eliminada</span>
                         ) : (
                           <>
                             <button
@@ -202,14 +206,16 @@ export function TaskCatalog() {
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3 text-center">
                       <span className="inline-flex justify-center gap-0.5">
-                        <Link
-                          to={`/tareas/${task.theme}`}
-                          className="inline-flex size-9 items-center justify-center rounded-lg text-[#26468A] hover:bg-[#E3EDFF]"
-                          aria-label={`Abrir la tarea ${task.name}`}
-                          title="Abrir tarea"
-                        >
-                          <MenuIcon name="edit" size={18} strokeWidth={1.75} />
-                        </Link>
+                        {task.archived ? null : (
+                          <Link
+                            to={`/tareas/${task.theme}`}
+                            className="inline-flex size-9 items-center justify-center rounded-lg text-[#26468A] hover:bg-[#E3EDFF]"
+                            aria-label={`Abrir la tarea ${task.name}`}
+                            title="Abrir tarea"
+                          >
+                            <MenuIcon name="edit" size={18} strokeWidth={1.75} />
+                          </Link>
+                        )}
                         <button
                           type="button"
                           className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#434E5F] hover:bg-[#E3EDFF] hover:text-[#18336D]"
@@ -219,19 +225,7 @@ export function TaskCatalog() {
                         >
                           <MenuIcon name="hist" size={18} strokeWidth={1.75} />
                         </button>
-                        {task.archived ? (
-                          <button
-                            type="button"
-                            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#26468A] hover:bg-[#E3EDFF]"
-                            aria-label={`Restaurar ${task.name}`}
-                            title="Restaurar"
-                            onClick={() =>
-                              patchTask(task.theme, { archived: false, active: true })
-                            }
-                          >
-                            <MenuIcon name="restore" size={18} strokeWidth={1.75} />
-                          </button>
-                        ) : (
+                        {task.archived ? null : (
                           <button
                             type="button"
                             className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#B92323] hover:bg-[#FFE3DF]"
@@ -250,7 +244,7 @@ export function TaskCatalog() {
                 <tr>
                   <td colSpan={7} className="px-8 py-8 text-center font-semibold">
                     {archivedView
-                      ? 'No hay tareas archivadas.'
+                      ? 'No hay tareas eliminadas.'
                       : 'No hay tareas con estos filtros.'}
                   </td>
                 </tr>
@@ -260,7 +254,7 @@ export function TaskCatalog() {
         </div>
         <div className="border-t border-[#D5DBE4] bg-[#F5F7F9] px-5 py-3 text-[13px] text-[#596679]">
           Mostrando {visible.length} de {pool.length} tareas
-          {archivedView ? ' archivadas' : ''}
+          {archivedView ? ' eliminadas' : ''}
         </div>
       </section>
       {confirming ? (
@@ -271,19 +265,19 @@ export function TaskCatalog() {
           <div
             role="alertdialog"
             aria-modal="true"
-            aria-labelledby="archivar-tarea"
+            aria-labelledby="eliminar-tarea"
             className="w-full max-w-[460px] rounded-3xl bg-white p-6 text-[#142744] shadow-[0_18px_40px_rgba(20,39,68,0.18)]"
             onClick={(event) => event.stopPropagation()}
           >
             <h2
-              id="archivar-tarea"
+              id="eliminar-tarea"
               className="m-0 font-[Montserrat,Arial,sans-serif] text-xl leading-7 font-semibold"
             >
               ¿Eliminar la tarea?
             </h2>
             <p className="mt-2 text-sm text-[#434E5F]">
-              «{confirming.name}» saldrá del catálogo. No se borra: queda en el
-              historial de archivadas.
+              «{confirming.name}» se eliminará y saldrá del catálogo. Quedará en el
+              historial de eliminadas.
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button
@@ -301,7 +295,7 @@ export function TaskCatalog() {
                   setPendingArchive(null)
                 }}
               >
-                Archivar
+                Eliminar
               </button>
             </div>
           </div>

@@ -22,7 +22,7 @@ Una tarea es el perfil de hoy. El hallazgo se marcará con esa tarea. El PDF del
 
 La tabla de `/tareas` ya muestra, con datos de ejemplo: nombre de la tarea, cliente, cuántas fuentes tiene, el horario del pre-reporte (días y hora de esa tarea), si está en curso o listo, y si está activa o pausada. Ver trazabilidad abre las rondas de esa tarea, no la auditoría del cliente. Los logs del agente se muestran en lenguaje de la persona: qué buscó, qué encontró y si falló una fuente.
 
-Cuando se conecte, el back tendrá que activar y pausar una tarea. Eliminar archiva: no borra el registro, y el historial de archivadas se consulta aparte. El buscador es por nombre de la tarea, título del PDF y cliente. El filtro de la tabla es por cliente.
+Cuando se conecte, el back tendrá que activar y pausar una tarea. Eliminar es soft delete: no hay borrado físico. La tarea sale del catálogo y el historial se consulta en Eliminadas. Desde ahí no se reactiva ni se edita: solo se consulta. El buscador es por nombre de la tarea, título del PDF y cliente. El filtro de la tabla es por cliente.
 
 ## 4. Ficha del cliente
 
