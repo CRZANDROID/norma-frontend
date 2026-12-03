@@ -7,6 +7,11 @@ export type ExampleFinding = {
   detail: string
 }
 
+export type TaskRound = {
+  at: string
+  summary: string
+}
+
 export type ExampleTask = {
   theme: string
   name: string
@@ -21,6 +26,7 @@ export type ExampleTask = {
   recipientIds: string[]
   status: TaskStatus
   findings: ExampleFinding[]
+  rounds: TaskRound[]
 }
 
 export const taskSources = [
@@ -92,6 +98,17 @@ export const exampleTasks: ExampleTask[] = [
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
     recipientIds: ['mariana', 'jorge'],
     status: 'curso',
+    rounds: [
+      {
+        at: '12 nov 2026, 10:15',
+        summary:
+          'Empezó la ronda. Leyó 3 de 4 fuentes. El Diario Oficial dejó un acuerdo de etiquetado; la Gaceta, una iniciativa. COFEPRIS respondió incompleto. Jalisco no conectó.',
+      },
+      {
+        at: '10 nov 2026, 10:00',
+        summary: 'Cerró la ronda. Leyó las 4 fuentes y dejó dos hallazgos de etiquetado.',
+      },
+    ],
     findings: [
       {
         title: 'Advertencia de azúcares en la cara principal',
@@ -117,6 +134,13 @@ export const exampleTasks: ExampleTask[] = [
     sourceIds: [...allTaskSourceIds],
     recipientIds: ['mariana'],
     status: 'listo',
+    rounds: [
+      {
+        at: '11 nov 2026, 09:00',
+        summary:
+          'Cerró la ronda. Leyó las 4 fuentes y dejó el hallazgo de la cuota del IEPS.',
+      },
+    ],
     findings: [
       {
         title: 'Cuota del IEPS a bebidas saborizadas',

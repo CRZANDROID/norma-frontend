@@ -1,11 +1,28 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { TaskTraceDrawer } from '@/features/tareas/components/task-trace'
 import {
   exampleTasks,
   taskStatusLabel,
+  type ExampleTask,
   type TaskStatus,
 } from '@/features/tareas/data/example-tasks'
 import { MenuIcon } from '@/features/shell'
+
+const dayLabel: Record<string, string> = {
+  lun: 'Lun',
+  mar: 'Mar',
+  mie: 'Mié',
+  jue: 'Jue',
+  vie: 'Vie',
+  sab: 'Sáb',
+  dom: 'Dom',
+}
+
+function reportWhen(task: ExampleTask) {
+  const days = task.reportDays.map((id) => dayLabel[id] ?? id).join(', ')
+  return `${days} · ${task.reportHour}`
+}
 
 const statusClass: Record<TaskStatus, string> = {
   curso: 'bg-[#FFE3ED] text-[#911152]',
@@ -15,6 +32,8 @@ const statusClass: Record<TaskStatus, string> = {
 export function TaskCatalog() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<'todos' | TaskStatus>('todos')
+  const [traceTheme, setTraceTheme] = useState<string | null>(null)
+  const traced = exampleTasks.find((task) => task.theme === traceTheme) ?? null
   const needle = query.trim().toLowerCase()
   const visible = exampleTasks.filter((task) => {
     if (filter !== 'todos' && task.status !== filter) return false
@@ -78,8 +97,10 @@ export function TaskCatalog() {
             <thead>
               <tr className="bg-[#F5F7F9] text-left text-xs font-semibold tracking-[0.08em] text-[#596679] uppercase">
                 <th className="h-11 w-12 px-3 text-center">#</th>
-                <th className="h-11 px-3">Cliente</th>
                 <th className="h-11 px-3">Nombre</th>
+                <th className="h-11 px-3">Cliente</th>
+                <th className="h-11 px-3">Fuentes</th>
+                <th className="h-11 px-3">Pre-reporte</th>
                 <th className="h-11 px-3">Estado</th>
                 <th className="h-11 px-3 text-center">Opciones</th>
               </tr>
@@ -91,7 +112,6 @@ export function TaskCatalog() {
                     <td className="border-b border-[#EAEDF2] px-3 py-3 text-center font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs text-[#596679]">
                       {index + 1}
                     </td>
-                    <td className="border-b border-[#EAEDF2] px-3 py-3">{task.client}</td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3">
                       <Link
                         to={`/tareas/${task.theme}`}
@@ -100,6 +120,11 @@ export function TaskCatalog() {
                         {task.name}
                       </Link>
                     </td>
+                    <td className="border-b border-[#EAEDF2] px-3 py-3">{task.client}</td>
+                    <td className="border-b border-[#EAEDF2] px-3 py-3 font-[JetBrains_Mono,Menlo,Consolas,monospace] text-xs">
+                      {task.sourceIds.length}
+                    </td>
+                    <td className="border-b border-[#EAEDF2] px-3 py-3">{reportWhen(task)}</td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3">
                       <span
                         className={`inline-flex h-7 items-center rounded-full px-3 text-[13px] font-semibold ${statusClass[task.status]}`}
@@ -108,20 +133,31 @@ export function TaskCatalog() {
                       </span>
                     </td>
                     <td className="border-b border-[#EAEDF2] px-3 py-3 text-center">
-                      <Link
-                        to={`/tareas/${task.theme}`}
-                        className="inline-flex size-9 items-center justify-center rounded-lg text-[#26468A] hover:bg-[#E3EDFF]"
-                        aria-label={`Abrir la tarea ${task.name}`}
-                        title="Abrir tarea"
-                      >
-                        <MenuIcon name="edit" size={18} strokeWidth={1.75} />
-                      </Link>
+                      <span className="inline-flex justify-center gap-0.5">
+                        <Link
+                          to={`/tareas/${task.theme}`}
+                          className="inline-flex size-9 items-center justify-center rounded-lg text-[#26468A] hover:bg-[#E3EDFF]"
+                          aria-label={`Abrir la tarea ${task.name}`}
+                          title="Abrir tarea"
+                        >
+                          <MenuIcon name="edit" size={18} strokeWidth={1.75} />
+                        </Link>
+                        <button
+                          type="button"
+                          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#434E5F] hover:bg-[#E3EDFF] hover:text-[#18336D]"
+                          aria-label={`Ver trazabilidad de ${task.name}`}
+                          title="Ver trazabilidad"
+                          onClick={() => setTraceTheme(task.theme)}
+                        >
+                          <MenuIcon name="hist" size={18} strokeWidth={1.75} />
+                        </button>
+                      </span>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="px-8 py-8 text-center font-semibold">
+                  <td colSpan={7} className="px-8 py-8 text-center font-semibold">
                     No hay tareas con estos filtros.
                   </td>
                 </tr>
@@ -133,6 +169,14 @@ export function TaskCatalog() {
           Mostrando {visible.length} de {exampleTasks.length} tareas
         </div>
       </section>
+      {traced ? (
+        <TaskTraceDrawer
+          name={traced.name}
+          client={traced.client}
+          rounds={traced.rounds}
+          onClose={() => setTraceTheme(null)}
+        />
+      ) : null}
     </>
   )
 }

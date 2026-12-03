@@ -32,17 +32,11 @@ export function TareasPage() {
               Tareas
             </h1>
             <p className="mt-1 text-[#434E5F]">
-              Lo que hay que vigilar para cada cliente, y si sigue en curso o ya está
-              listo.
+              El catálogo de tareas. Cada una define qué busca, en qué fuentes,
+              cuándo arma el pre-reporte y para qué cliente.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="inline-flex h-10 cursor-pointer items-center rounded-lg border border-[#738095] bg-white px-4 text-sm font-semibold text-[#142744] hover:bg-[#F5F7F9]"
-            >
-              Generar PDF
-            </button>
             <button
               type="button"
               className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border-0 bg-[#26468A] px-4 text-sm font-semibold text-white hover:bg-[#18336D]"
@@ -60,7 +54,7 @@ export function TareasPage() {
             En curso
           </span>
           <p className="m-0 min-w-[240px] flex-1 text-sm">
-            <span className="font-semibold">etiquetado</span> está en curso para{' '}
+            <span className="font-semibold">Etiquetado frontal</span> está en curso para{' '}
             {exampleSearch.client}. Leyó {read} de {total} fuentes.
           </p>
           <div
