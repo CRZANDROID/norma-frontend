@@ -18,7 +18,7 @@ export function ReportReviewGuide({ onDismiss }: ReportReviewGuideProps) {
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-[22px] text-[#434E5F]">
           <li>Arriba ves cómo se generó.</li>
           <li>Filtra por categoría, por fuente o solo nuevos, e incluye o saca hallazgos.</li>
-          <li>Cuando esté listo, da clic en Autorizar envío.</li>
+          <li>Cuando esté listo, da clic en Autorizar y enviar.</li>
         </ol>
       </div>
       <button

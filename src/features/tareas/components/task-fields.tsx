@@ -255,14 +255,14 @@ export function TaskFields({
       <Block
         id={`${idPrefix}-s3`}
         title="3. Horario"
-        hint="El de búsqueda es del cliente. El pre-reporte es solo de esta tarea."
+        hint="El de búsqueda es del cliente. El reporte es solo de esta tarea."
       >
       <div className="space-y-3">
-        <p className="m-0 text-[13px] font-semibold text-[#142744]">Periodo del pre-reporte</p>
+        <p className="m-0 text-[13px] font-semibold text-[#142744]">Periodo del reporte</p>
         <div
           className="inline-flex flex-wrap gap-1 self-start rounded-[10px] bg-[#EAEDF2] p-1"
           role="group"
-          aria-label="Periodo del pre-reporte"
+          aria-label="Periodo del reporte"
         >
           {periodOptions.map((item) => (
             <button
@@ -354,12 +354,12 @@ export function TaskFields({
         </Field>
       </div>
       <div className="space-y-2">
-        <Label htmlFor={`${idPrefix}-corte`}>Pre-reporte</Label>
+        <Label htmlFor={`${idPrefix}-corte`}>Reporte</Label>
         <p className="text-xs text-norma-subtle">
           Es solo de esta tarea. Junta los hallazgos de las rondas hasta ese
           corte. No genera el PDF ni envía nada.
         </p>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Días del pre-reporte">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Días del reporte">
           {reportWeek.map((day) => {
             const on = reportDays.includes(day.id)
             return (
@@ -382,7 +382,7 @@ export function TaskFields({
             )
           })}
         </div>
-        <Field id={`${idPrefix}-corte`} label="Hora del pre-reporte">
+        <Field id={`${idPrefix}-corte`} label="Hora del reporte">
           <Input
             id={`${idPrefix}-corte`}
             type="time"

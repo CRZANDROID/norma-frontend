@@ -35,6 +35,7 @@ export function ReportePage() {
   const [preview, setPreview] = useState(false)
   const [download, setDownload] = useState(false)
   const [trace, setTrace] = useState(false)
+  const [confirmSend, setConfirmSend] = useState(false)
 
   function salir() {
     clear()
@@ -84,8 +85,8 @@ export function ReportePage() {
                   Descargar
                 </Button>
                 {report.status === 'espera' ? (
-                  <Button type="button" onClick={() => authorizeReport(report.id)}>
-                    Autorizar envío
+                  <Button type="button" onClick={() => setConfirmSend(true)}>
+                    Autorizar y enviar
                   </Button>
                 ) : null}
               </div>
@@ -132,6 +133,29 @@ export function ReportePage() {
                 onClose={() => setTrace(false)}
               />
             ) : null}
+            <Modal
+              open={confirmSend}
+              title="Autorizar y enviar"
+              description="Se enviará y no se puede revertir."
+              onOpenChange={(open) => {
+                if (!open) setConfirmSend(false)
+              }}
+            >
+              <div className="flex justify-end gap-2">
+                <Button type="button" variant="outline" onClick={() => setConfirmSend(false)}>
+                  Cancelar
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => {
+                    authorizeReport(report.id)
+                    setConfirmSend(false)
+                  }}
+                >
+                  Confirmar
+                </Button>
+              </div>
+            </Modal>
             <Modal
               open={download}
               title="Descargar"

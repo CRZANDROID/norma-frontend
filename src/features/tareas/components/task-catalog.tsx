@@ -145,7 +145,7 @@ export function TaskCatalog() {
                 <th className="h-11 px-3">Nombre</th>
                 <th className="h-11 px-3">Cliente</th>
                 <th className="h-11 px-3">Fuentes</th>
-                <th className="h-11 px-3">Pre-reporte</th>
+                <th className="h-11 px-3">Reporte</th>
                 <th className="h-11 px-3">Estado</th>
                 <th className="h-11 px-3 text-center">Opciones</th>
               </tr>

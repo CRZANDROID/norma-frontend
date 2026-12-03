@@ -18,7 +18,7 @@ export function TaskGuide({ onDismiss }: TaskGuideProps) {
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-[22px] text-[#434E5F]">
           <li>Eliges el cliente y escribes el objetivo. De ahí salen las palabras.</li>
           <li>El agente busca en el horario del cliente.</li>
-          <li>El pre-reporte junta lo publicado en el periodo que elegiste.</li>
+          <li>El reporte junta lo publicado en el periodo que elegiste.</li>
           <li>El reporte se arma en Reportes. Si requiere autorización, espera. Si no, se envía.</li>
         </ol>
       </div>

@@ -36,7 +36,7 @@ export function TareasPage() {
             </h1>
             <p className="mt-1 text-[#434E5F]">
               El catálogo de tareas. Cada una define qué busca, en qué fuentes,
-              cuándo arma el pre-reporte y para qué cliente.
+              cuándo arma el reporte y para qué cliente.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
