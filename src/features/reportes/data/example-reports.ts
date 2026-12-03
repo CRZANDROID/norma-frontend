@@ -4,12 +4,23 @@ export type ReportStatus = 'espera' | 'programado' | 'enviado' | 'fallido'
 
 export type ReportRisk = 'critico' | 'importante' | 'posible'
 
+export type FindingCategory = 'critico' | 'importante' | 'posible' | 'contexto'
+
 export type ExampleFinding = {
+  id: string
   title: string
   detail: string
   source: string
   date: string
   link: string
+  category: FindingCategory
+  nuevo: boolean
+  included: boolean
+}
+
+export type ReportRun = {
+  at: string
+  outcome: 'bien' | 'fallas' | 'no'
 }
 
 export type ReportLog = {
@@ -32,6 +43,10 @@ export type ExampleReport = {
   authorizer: string
   sentAt: string
   status: ReportStatus
+  runs: ReportRun[]
+  sourcesRead: string
+  topics: string
+  delivery: string
   findings: ExampleFinding[]
   trace: ReportLog[]
 }
@@ -51,21 +66,47 @@ const seed: ExampleReport[] = [
     authorizer: '',
     sentAt: '',
     status: 'espera',
+    runs: [
+      { at: '12 nov, 10:15', outcome: 'fallas' },
+      { at: '10 nov, 10:00', outcome: 'bien' },
+    ],
+    sourcesRead: '4 fuentes',
+    topics: 'etiquetado y bebidas',
+    delivery: 'Viernes a las 18:00. Con autorización.',
     findings: [
       {
+        id: 'sello',
         title: 'Advertencia de azúcares en la cara principal',
         detail:
           'El Diario Oficial publica el acuerdo que exige el sello en bebidas con azúcares añadidos.',
         source: 'Diario Oficial de la Federación',
         date: '12 nov 2026',
         link: 'https://www.dof.gob.mx/ejemplo-sello',
+        category: 'critico',
+        nuevo: true,
+        included: true,
       },
       {
+        id: 'iniciativa',
         title: 'Iniciativa para ampliar el sello',
         detail: 'La Gaceta trae una propuesta que agranda el espacio del etiquetado frontal.',
         source: 'Gaceta Parlamentaria, Cámara de Diputados',
         date: '10 nov 2026',
         link: 'https://www.gaceta.diputados.gob.mx/ejemplo-sello',
+        category: 'importante',
+        nuevo: true,
+        included: true,
+      },
+      {
+        id: 'foro',
+        title: 'Foro sobre publicidad de bebidas',
+        detail: 'Un foro de la industria comenta el sello, sin una norma nueva.',
+        source: 'COFEPRIS, comunicados y guías',
+        date: '8 nov 2026',
+        link: 'https://www.gob.mx/cofepris/ejemplo-foro',
+        category: 'contexto',
+        nuevo: false,
+        included: false,
       },
     ],
     trace: [
@@ -84,19 +125,38 @@ const seed: ExampleReport[] = [
     risk: 'importante',
     period: '01–11 nov',
     format: 'Detallado',
-    news: 0,
+    news: 1,
     generated: '11 nov, 09:12',
     responsible: 'Alejandra Mota',
     authorizer: 'Alejandra Mota',
     sentAt: '11 nov, 18:00',
     status: 'enviado',
+    runs: [{ at: '11 nov, 09:00', outcome: 'bien' }],
+    sourcesRead: '4 fuentes',
+    topics: 'impuestos y bebidas saborizadas',
+    delivery: 'Lunes y jueves a las 09:00. Se envió directo.',
     findings: [
       {
+        id: 'cuota',
         title: 'Cuota del IEPS a bebidas saborizadas',
         detail: 'El paquete económico propone ajustar la cuota por litro.',
         source: 'Diario Oficial de la Federación',
         date: '11 nov 2026',
         link: 'https://www.dof.gob.mx/ejemplo-ieps',
+        category: 'importante',
+        nuevo: false,
+        included: true,
+      },
+      {
+        id: 'base',
+        title: 'Comentario sobre la base del impuesto',
+        detail: 'Una nota de prensa habla de la base, sin un texto oficial.',
+        source: 'Gaceta Parlamentaria, Cámara de Diputados',
+        date: '4 nov 2026',
+        link: 'https://www.gaceta.diputados.gob.mx/ejemplo-ieps',
+        category: 'posible',
+        nuevo: true,
+        included: false,
       },
     ],
     trace: [
@@ -126,13 +186,21 @@ const seed: ExampleReport[] = [
     authorizer: 'Ricardo Ibarra',
     sentAt: '16 nov, 09:00',
     status: 'programado',
+    runs: [{ at: '7 nov, 08:40', outcome: 'bien' }],
+    sourcesRead: '2 fuentes',
+    topics: 'comercio electrónico y publicidad',
+    delivery: 'Programado para el 16 nov a las 09:00.',
     findings: [
       {
+        id: 'marketplace',
         title: 'Consulta sobre publicidad en marketplaces',
         detail: 'La autoridad pide comentarios sobre avisos de productos de salud.',
         source: 'COFEPRIS, comunicados y guías',
         date: '6 nov 2026',
         link: 'https://www.gob.mx/cofepris/ejemplo-marketplace',
+        category: 'posible',
+        nuevo: false,
+        included: true,
       },
     ],
     trace: [
@@ -156,19 +224,27 @@ const seed: ExampleReport[] = [
     risk: 'importante',
     period: '01–10 nov',
     format: 'Ejecutivo',
-    news: 0,
+    news: 1,
     generated: '10 nov, 11:05',
     responsible: 'Alejandra Mota',
     authorizer: 'Alejandra Mota',
     sentAt: '10 nov, 18:00',
     status: 'fallido',
+    runs: [{ at: '10 nov, 11:05', outcome: 'fallas' }],
+    sourcesRead: '2 fuentes · una corrida no leyó COFEPRIS',
+    topics: 'suplementos y etiquetado',
+    delivery: 'El envío de las 18:00 falló.',
     findings: [
       {
+        id: 'suplemento',
         title: 'Aviso sobre suplementos alimenticios',
         detail: 'Un comunicado pide declarar el contenido en la etiqueta.',
         source: 'Diario Oficial de la Federación',
         date: '9 nov 2026',
         link: 'https://www.dof.gob.mx/ejemplo-suplemento',
+        category: 'importante',
+        nuevo: true,
+        included: true,
       },
     ],
     trace: [
@@ -189,6 +265,7 @@ const seed: ExampleReport[] = [
 function copyReport(report: ExampleReport): ExampleReport {
   return {
     ...report,
+    runs: report.runs.map((run) => ({ ...run })),
     findings: report.findings.map((finding) => ({ ...finding })),
     trace: report.trace.map((entry) => ({ ...entry })),
   }
@@ -257,6 +334,19 @@ export function authorizeReport(id: string) {
         change: 'lo autorizó y se envió.',
       },
     ],
+  }))
+}
+
+/** Solo mientras espera se puede incluir o sacar un hallazgo. */
+export function setFindingsIncluded(reportId: string, findingIds: string[], included: boolean) {
+  const current = reports.find((report) => report.id === reportId)
+  if (!current || current.status !== 'espera') return
+  const ids = new Set(findingIds)
+  patchReport(reportId, (report) => ({
+    ...report,
+    findings: report.findings.map((finding) =>
+      ids.has(finding.id) ? { ...finding, included } : finding,
+    ),
   }))
 }
 
