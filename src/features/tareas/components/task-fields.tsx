@@ -302,10 +302,9 @@ export function TaskFields({
           </div>
         ) : null}
         <p className="m-0 text-xs leading-5 text-[#596679]">
-          Entran hallazgos cuya fecha publicada cae aquí, si la página todavía los
-          muestra cuando se lee. Si la página ya se actualizó y esa información
-          ya no está, no hay forma de traerla. Toda la historia no filtra por
-          fecha.
+          Solo se incluyen los hallazgos publicados durante el periodo seleccionado
+          que aún estén disponibles en la página. Si la información fue
+          eliminada o reemplazada, no se podrá recuperar.
         </p>
       </div>
       <div className="space-y-2">
