@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { MenuIcon } from '@/features/shell'
 
 type SourceNewKind = 'web' | 'documento'
+type SourceOrigin = 'oficial' | 'noticiero'
 
 const kinds: { id: SourceNewKind; label: string }[] = [
   { id: 'web', label: 'Página web (enlace)' },
@@ -19,6 +20,7 @@ type SourceNewFormProps = {
 
 export function SourceNewForm({ onClose }: SourceNewFormProps) {
   const [kind, setKind] = useState<SourceNewKind>('web')
+  const [origin, setOrigin] = useState<SourceOrigin>('oficial')
   const [name, setName] = useState('')
   const [link, setLink] = useState('')
   const [scope, setScope] = useState(scopes[0])
@@ -68,6 +70,30 @@ export function SourceNewForm({ onClose }: SourceNewFormProps) {
           ))}
         </select>
       </label>
+      <fieldset className="m-0 flex flex-col gap-1.5 border-0 p-0">
+        <legend className="p-0 text-[13px] font-semibold">Es</legend>
+        <div className="flex w-fit gap-1 rounded-[10px] bg-[#EAEDF2] p-1" role="group" aria-label="Oficial o noticiero">
+          {(
+            [
+              ['oficial', 'Oficial'],
+              ['noticiero', 'Noticiero'],
+            ] as const
+          ).map(([id, label]) => {
+            const on = origin === id
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={on}
+                className={`h-9 cursor-pointer rounded-[7px] border-0 px-3 text-[13px] ${on ? 'bg-white font-semibold text-[#142744] shadow-[0_1px_3px_rgba(20,39,68,0.12)]' : 'bg-transparent font-medium text-[#434E5F]'}`}
+                onClick={() => setOrigin(id)}
+              >
+                {label}
+              </button>
+            )
+          })}
+        </div>
+      </fieldset>
       {isFile ? (
         <div className="grid gap-4 md:grid-cols-3">
           <div className="flex flex-col gap-1.5 text-[13px] font-semibold">

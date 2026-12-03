@@ -52,4 +52,4 @@ La ficha (`/reportes/:id`) muestra los pasos del estado, cómo se generó, previ
 
 No necesita back.
 
-El menú abre `/fuentes`. El catálogo de ejemplo sigue la tabla del maquetado: fuente, tipo, alcance, cuántas tareas la usan, vigencia o última lectura, y estado. Web, PDF y Word se leen. YouTube, redes, video y audio se muestran y dicen que todavía no se leen. Nueva fuente es de ejemplo y no guarda. El alta ofrece página web o Documento, y el documento acepta PDF o Word. No hay multimedia, redes, video ni audio. Cuando se conecte, el back solo enciende la lectura de web, PDF y Word.
+El menú abre `/fuentes`. El catálogo de ejemplo sigue la tabla del maquetado: fuente, tipo, alcance, cuántas tareas la usan, vigencia o última lectura, y estado. Web, PDF y Word se leen. YouTube, redes, video y audio se muestran y dicen que todavía no se leen. Nueva fuente es de ejemplo y no guarda. El alta ofrece página web o Documento, y el documento acepta PDF o Word. En los dos se elige si es Oficial o Noticiero. No hay multimedia, redes, video ni audio. Cuando se conecte, Oficial o Noticiero se guarda con la fuente y el back solo enciende la lectura de web, PDF y Word.
