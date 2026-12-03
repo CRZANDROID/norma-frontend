@@ -153,17 +153,43 @@ export function ProposalMenu({
           className="flex flex-col gap-1 border-t border-white/12 pt-4 max-[900px]:flex-row max-[900px]:flex-wrap"
           aria-label="Cuenta"
         >
-          {accountMenu.map((item) => (
-            <button key={item.id} type="button" className={itemClass} title={item.label}>
-              <MenuIcon
-                name={item.icon}
-                size={20}
-                strokeWidth={1.75}
-                className="shrink-0 text-[#B4BECE]"
-              />
-              <span className={hideLabel}>{item.label}</span>
-            </button>
-          ))}
+          {accountMenu.map((item) =>
+            item.to ? (
+              <NavLink
+                key={item.id}
+                to={item.to}
+                title={item.label}
+                className={({ isActive }) =>
+                  cn(itemClass, isActive && 'bg-[#1C3357] font-semibold text-white')
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <MenuIcon
+                      name={item.icon}
+                      size={20}
+                      strokeWidth={1.75}
+                      className={cn(
+                        'shrink-0',
+                        isActive ? 'text-[#FF9CC0]' : 'text-[#B4BECE]',
+                      )}
+                    />
+                    <span className={hideLabel}>{item.label}</span>
+                  </>
+                )}
+              </NavLink>
+            ) : (
+              <button key={item.id} type="button" className={itemClass} title={item.label}>
+                <MenuIcon
+                  name={item.icon}
+                  size={20}
+                  strokeWidth={1.75}
+                  className="shrink-0 text-[#B4BECE]"
+                />
+                <span className={hideLabel}>{item.label}</span>
+              </button>
+            ),
+          )}
         </nav>
       </div>
     </aside>

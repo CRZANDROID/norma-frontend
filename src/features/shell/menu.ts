@@ -15,5 +15,5 @@ export const primaryMenu: MenuItem[] = [
 ]
 
 export const accountMenu: MenuItem[] = [
-  { id: 'config', label: 'Configuración', icon: 'ajustes' },
+  { id: 'config', label: 'Configuración', icon: 'ajustes', to: '/configuracion' },
 ]
