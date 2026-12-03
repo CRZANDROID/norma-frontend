@@ -43,7 +43,7 @@ const periodOptions = [
   { id: 'anio', label: 'Por año' },
   { id: 'mes', label: 'Por mes' },
   { id: 'hoy', label: 'A partir de hoy' },
-  { id: 'rango', label: 'Rango de fechas' },
+  { id: 'rango', label: 'Rango' },
   { id: 'historia', label: 'Toda la historia' },
 ] as const
 
@@ -273,6 +273,82 @@ export function TaskFields({
         title="3. Horario"
         hint="El de búsqueda es del cliente. El pre-reporte es solo de esta tarea."
       >
+      <div className="space-y-3">
+        <p className="m-0 text-[13px] font-semibold text-[#142744]">Periodo del pre-reporte</p>
+        <div
+          className="inline-flex flex-wrap gap-1 self-start rounded-[10px] bg-[#EAEDF2] p-1"
+          role="group"
+          aria-label="Periodo del pre-reporte"
+        >
+          {periodOptions.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={draft.period === item.id}
+              className={`h-9 cursor-pointer rounded-[7px] border-0 px-3.5 text-[13px] ${draft.period === item.id ? 'bg-white font-semibold text-[#142744] shadow-[0_1px_3px_rgba(20,39,68,0.12)]' : 'bg-transparent font-medium text-[#434E5F]'}`}
+              onClick={() => patch({ period: item.id })}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        {draft.period === 'anio' ? (
+          <Field id={`${idPrefix}-periodo-anio`} label="Año">
+            <Select
+              id={`${idPrefix}-periodo-anio`}
+              value={draft.periodYear}
+              options={periodYears.map((year) => ({ value: year, label: year }))}
+              onValueChange={(periodYear) => patch({ periodYear })}
+            />
+          </Field>
+        ) : null}
+        {draft.period === 'mes' ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field id={`${idPrefix}-periodo-mes`} label="Mes">
+              <Select
+                id={`${idPrefix}-periodo-mes`}
+                value={draft.periodMonth}
+                options={periodMonths.map(([value, label]) => ({ value, label }))}
+                onValueChange={(periodMonth) => patch({ periodMonth })}
+              />
+            </Field>
+            <Field id={`${idPrefix}-periodo-anio-mes`} label="Año">
+              <Select
+                id={`${idPrefix}-periodo-anio-mes`}
+                value={draft.periodYear}
+                options={periodYears.map((year) => ({ value: year, label: year }))}
+                onValueChange={(periodYear) => patch({ periodYear })}
+              />
+            </Field>
+          </div>
+        ) : null}
+        {draft.period === 'rango' ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field id={`${idPrefix}-periodo-desde`} label="Desde">
+              <Input
+                id={`${idPrefix}-periodo-desde`}
+                type="date"
+                value={draft.periodFrom}
+                onChange={(event) => patch({ periodFrom: event.target.value })}
+              />
+            </Field>
+            <Field id={`${idPrefix}-periodo-hasta`} label="Hasta">
+              <Input
+                id={`${idPrefix}-periodo-hasta`}
+                type="date"
+                value={draft.periodTo}
+                onChange={(event) => patch({ periodTo: event.target.value })}
+              />
+            </Field>
+          </div>
+        ) : null}
+        <p className="m-0 text-xs leading-5 text-[#596679]">
+          Entran hallazgos cuya fecha publicada cae aquí, si la página todavía
+          los muestra cuando se lee. Si la página ya se actualizó y esa
+          información ya no está, no hay forma de traerla. Toda la historia no
+          filtra por fecha.
+        </p>
+      </div>
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-busqueda`}>Horario de búsqueda</Label>
         <label className="flex items-start gap-2 text-xs text-norma-subtle">
@@ -355,75 +431,6 @@ export function TaskFields({
             onChange={(event) => patch({ reportHour: event.target.value })}
           />
         </Field>
-        <Field id={`${idPrefix}-periodo`} label="Periodo del pre-reporte">
-          <Select
-            id={`${idPrefix}-periodo`}
-            value={draft.period}
-            options={periodOptions.map((item) => ({
-              value: item.id,
-              label: item.label,
-            }))}
-            onValueChange={(period) =>
-              patch({ period: period as TaskDraft['period'] })
-            }
-          />
-        </Field>
-        {draft.period === 'anio' ? (
-          <Field id={`${idPrefix}-periodo-anio`} label="Año">
-            <Select
-              id={`${idPrefix}-periodo-anio`}
-              value={draft.periodYear}
-              options={periodYears.map((year) => ({ value: year, label: year }))}
-              onValueChange={(periodYear) => patch({ periodYear })}
-            />
-          </Field>
-        ) : null}
-        {draft.period === 'mes' ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field id={`${idPrefix}-periodo-mes`} label="Mes">
-              <Select
-                id={`${idPrefix}-periodo-mes`}
-                value={draft.periodMonth}
-                options={periodMonths.map(([value, label]) => ({ value, label }))}
-                onValueChange={(periodMonth) => patch({ periodMonth })}
-              />
-            </Field>
-            <Field id={`${idPrefix}-periodo-anio-mes`} label="Año">
-              <Select
-                id={`${idPrefix}-periodo-anio-mes`}
-                value={draft.periodYear}
-                options={periodYears.map((year) => ({ value: year, label: year }))}
-                onValueChange={(periodYear) => patch({ periodYear })}
-              />
-            </Field>
-          </div>
-        ) : null}
-        {draft.period === 'rango' ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field id={`${idPrefix}-periodo-desde`} label="Desde">
-              <Input
-                id={`${idPrefix}-periodo-desde`}
-                type="date"
-                value={draft.periodFrom}
-                onChange={(event) => patch({ periodFrom: event.target.value })}
-              />
-            </Field>
-            <Field id={`${idPrefix}-periodo-hasta`} label="Hasta">
-              <Input
-                id={`${idPrefix}-periodo-hasta`}
-                type="date"
-                value={draft.periodTo}
-                onChange={(event) => patch({ periodTo: event.target.value })}
-              />
-            </Field>
-          </div>
-        ) : null}
-        <p className="m-0 text-xs leading-5 text-norma-subtle">
-          Entran hallazgos cuya fecha publicada cae aquí, si la página todavía
-          los muestra cuando se lee. Si la página ya se actualizó y esa
-          información ya no está, no hay forma de traerla. Toda la historia no
-          filtra por fecha.
-        </p>
       </div>
       </Block>
       <Block
