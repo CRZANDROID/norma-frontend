@@ -32,6 +32,7 @@ export type ExampleTask = {
   topics: string[]
   sourceIds: string[]
   format: 'ejecutivo' | 'detallado' | 'corto'
+  requiresAuth: boolean
   directedTo: string
   clientRecipients: string[]
   analystRecipients: string[]
@@ -122,6 +123,7 @@ export const exampleTasks: ExampleTask[] = [
     topics: ['etiquetado', 'bebidas'],
     sourceIds: ['dof', 'gaceta', 'cofepris', 'jal'],
     format: 'ejecutivo',
+    requiresAuth: true,
     directedTo: 'Mariana Treviño',
     clientRecipients: ['Mariana Treviño', 'Jorge Salinas'],
     analystRecipients: ['Alejandra Mota', 'Ricardo Ibarra'],
@@ -176,6 +178,7 @@ export const exampleTasks: ExampleTask[] = [
     topics: ['impuestos', 'bebidas saborizadas'],
     sourceIds: [...allTaskSourceIds],
     format: 'detallado',
+    requiresAuth: false,
     directedTo: 'Mariana Treviño',
     clientRecipients: ['Mariana Treviño'],
     analystRecipients: ['Alejandra Mota'],

@@ -33,6 +33,7 @@ export function TareaFichaPage() {
           topics: task.topics.join(', '),
           sourceIds: task.sourceIds,
           format: task.format,
+          requiresAuth: task.requiresAuth,
           directedTo: task.directedTo,
           clientRecipients: task.clientRecipients,
           analystRecipients: task.analystRecipients,

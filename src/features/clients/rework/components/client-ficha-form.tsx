@@ -180,24 +180,6 @@ export function ClientFichaForm({ client }: ClientFichaFormProps) {
             onChange={(event) => patch({ giro: event.target.value })}
           />
         </label>
-        <div className="flex items-center justify-between gap-4 rounded-xl border border-[#D5DBE4] px-4 py-3 md:col-span-2">
-          <div>
-            <p className="m-0 text-sm font-semibold">Cliente automático</p>
-            <p className="m-0 text-[13px] text-[#596679]">Apagado al inicio. Nada se envía solo.</p>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={form.automatic}
-            aria-label="Cliente automático"
-            className={`flex h-6 w-11 cursor-pointer items-center rounded-full border-0 p-0.5 ${form.automatic ? 'bg-[#26468A]' : 'bg-[#738095]'}`}
-            onClick={() => patch({ automatic: !form.automatic })}
-          >
-            <span
-              className={`size-5 rounded-full bg-white transition-transform ${form.automatic ? 'translate-x-5' : ''}`}
-            />
-          </button>
-        </div>
       </section>
 
       <section className="flex flex-col gap-3 rounded-xl border border-[#D5DBE4] p-4">

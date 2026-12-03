@@ -34,6 +34,7 @@ export type TaskDraft = {
   topics: string
   sourceIds: string[]
   format: 'ejecutivo' | 'detallado' | 'corto'
+  requiresAuth: boolean
   directedTo: string
   clientRecipients: string[]
   analystRecipients: string[]
@@ -394,8 +395,30 @@ export function TaskFields({
       <Block
         id={`${idPrefix}-s4`}
         title="4. Reporte y envío"
-        hint="Qué incluye el reporte y quién lo recibe."
+        hint="Qué incluye el reporte, quién lo recibe y si necesita autorización antes de salir."
       >
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-[#D5DBE4] bg-white px-4 py-3">
+          <div>
+            <p className="m-0 text-sm font-semibold text-[#142744]">Requiere autorización</p>
+            <p className="m-0 text-[13px] leading-5 text-[#596679]">
+              {draft.requiresAuth
+                ? 'El reporte espera en Reportes hasta que el analista de la sesión lo suelta.'
+                : 'Se envía solo al armarse.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={draft.requiresAuth}
+            aria-label="Requiere autorización"
+            className={`flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-0 p-0.5 ${draft.requiresAuth ? 'bg-[#26468A]' : 'bg-[#738095]'}`}
+            onClick={() => patch({ requiresAuth: !draft.requiresAuth })}
+          >
+            <span
+              className={`size-5 rounded-full bg-white transition-transform ${draft.requiresAuth ? 'translate-x-5' : ''}`}
+            />
+          </button>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id={`${idPrefix}-formato`} label="Formato del reporte">
             <Select

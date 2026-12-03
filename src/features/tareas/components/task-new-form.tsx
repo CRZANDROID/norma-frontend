@@ -27,6 +27,7 @@ const emptyDraft: TaskDraft = {
   topics: '',
   sourceIds: [...taskClients[0].sourceIds],
   format: 'ejecutivo',
+  requiresAuth: true,
   directedTo: 'Mariana Treviño',
   clientRecipients: ['Mariana Treviño', 'Jorge Salinas'],
   analystRecipients: ['Alejandra Mota'],
