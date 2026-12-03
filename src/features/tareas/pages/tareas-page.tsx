@@ -24,7 +24,7 @@ export function TareasPage() {
       <main
         id="vista"
         tabIndex={-1}
-        className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-4 py-8 sm:px-8"
+        className="mx-auto flex w-full max-w-[1480px] flex-col gap-8 px-4 py-8 sm:px-8"
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
