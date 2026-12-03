@@ -302,9 +302,10 @@ export function TaskFields({
           </div>
         ) : null}
         <p className="m-0 text-xs leading-5 text-[#596679]">
-          El periodo se aplica a los hallazgos ya guardados, aunque la página ya
-          no los muestre. Si nunca se guardaron, no aparecen. Toda la historia
-          no filtra por fecha.
+          Entran hallazgos cuya fecha publicada cae aquí, si la página todavía los
+          muestra cuando se lee. Si la página ya se actualizó y esa información
+          ya no está, no hay forma de traerla. Toda la historia no filtra por
+          fecha.
         </p>
       </div>
       <div className="space-y-2">
